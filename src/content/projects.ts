@@ -6,7 +6,7 @@ export const projects = [
     title: 'Forma',
     category: 'Developer toolkit',
     summary:
-      'A sample concept for a developer toolkit that brings reusable interface patterns and clear documentation together.',
+      'A component toolkit for building consistent interfaces with clear, accessible documentation.',
     role: 'Concept direction · Interface architecture',
     period: 'Sample concept',
     cover: {
@@ -26,7 +26,7 @@ export const projects = [
     title: 'Atlas',
     category: 'Analytics platform',
     summary:
-      'A sample analytics concept exploring how a focused dashboard can make complex operational data easier to understand.',
+      'A focused analytics dashboard that turns operational data into a clearer story.',
     role: 'Concept direction · Data and interface design',
     period: 'Sample concept',
     cover: {
@@ -55,7 +55,7 @@ export const projects = [
     title: 'Fieldnotes',
     category: 'Editorial website',
     summary:
-      'A sample publishing concept with a quiet reading experience, structured content, and room for thoughtful long-form work.',
+      'An editorial concept built around calm reading and thoughtful long-form content.',
     role: 'Concept direction · Content architecture',
     period: 'Sample concept',
     cover: {

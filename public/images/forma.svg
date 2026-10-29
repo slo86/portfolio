@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#171D27"/><stop offset=".55" stop-color="#363E55"/><stop offset="1" stop-color="#111721"/></linearGradient>
+    <linearGradient id="glow" x1="650" y1="110" x2="1020" y2="670" gradientUnits="userSpaceOnUse"><stop stop-color="#B2AED7" stop-opacity=".65"/><stop offset="1" stop-color="#5C83B1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="preview" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7F5F2"/><stop offset="1" stop-color="#D9DCE4"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="28"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="785" cy="410" r="350" fill="url(#glow)" filter="url(#shadow)"/>
+  <g opacity=".14" stroke="#E3E5F0"><path d="M0 120H1200M0 240H1200M0 360H1200M0 480H1200M0 600H1200M0 720H1200M120 0V800M240 0V800M360 0V800M480 0V800M600 0V800M720 0V800M840 0V800M960 0V800M1080 0V800"/></g>
+  <g transform="translate(455 105) rotate(2 355 260)">
+    <rect x="8" y="14" width="755" height="568" rx="15" fill="#05080D" opacity=".55" filter="url(#shadow)"/>
+    <rect width="755" height="568" rx="14" fill="#11151C" stroke="#666E80" stroke-width="2"/>
+    <path d="M14 0H741Q755 0 755 14V52H0V14Q0 0 14 0Z" fill="#1F242D"/>
+    <circle cx="25" cy="26" r="5" fill="#EF837A"/><circle cx="43" cy="26" r="5" fill="#D8BD72"/><circle cx="61" cy="26" r="5" fill="#80B99B"/>
+    <rect x="298" y="18" width="160" height="16" rx="8" fill="#363D49"/>
+    <rect x="0" y="52" width="151" height="516" fill="#1A1F29"/>
+    <text x="28" y="96" fill="#F4F4F5" font-family="Arial,sans-serif" font-size="20" font-weight="bold">forma</text>
+    <rect x="24" y="127" width="90" height="7" rx="3" fill="#7F8BA0"/>
+    <rect x="24" y="157" width="104" height="23" rx="5" fill="#555D70"/>
+    <rect x="34" y="165" width="61" height="6" rx="3" fill="#E8EAF0"/>
+    <g fill="#687387"><rect x="33" y="206" width="64" height="6" rx="3"/><rect x="33" y="238" width="84" height="6" rx="3"/><rect x="33" y="270" width="71" height="6" rx="3"/><rect x="33" y="302" width="79" height="6" rx="3"/></g>
+    <rect x="151" y="52" width="604" height="516" fill="url(#preview)"/>
+    <text x="191" y="116" fill="#4E5668" font-family="Arial,sans-serif" font-size="12" font-weight="bold" letter-spacing="3">COMPONENT LIBRARY / 01</text>
+    <text x="188" y="170" fill="#171C28" font-family="Arial,sans-serif" font-size="44" font-weight="bold">Build with clarity.</text>
+    <rect x="190" y="197" width="378" height="8" rx="4" fill="#9299A8"/><rect x="190" y="215" width="291" height="8" rx="4" fill="#B4BAC5"/>
+    <rect x="190" y="258" width="233" height="226" rx="12" fill="#FEFEFD" stroke="#C5CAD4"/>
+    <rect x="450" y="258" width="258" height="226" rx="12" fill="#E2E4EC" stroke="#C5CAD4"/>
+    <text x="214" y="295" fill="#6D7585" font-family="Arial,sans-serif" font-size="13" font-weight="bold">BUTTONS</text>
+    <rect x="214" y="323" width="112" height="42" rx="8" fill="#323B56"/><text x="244" y="350" fill="white" font-family="Arial,sans-serif" font-size="13">Primary</text>
+    <rect x="338" y="323" width="64" height="42" rx="8" fill="#EFF0F4" stroke="#A4ABBA"/>
+    <rect x="214" y="393" width="184" height="8" rx="4" fill="#D4D7DF"/><rect x="214" y="413" width="135" height="8" rx="4" fill="#E1E3E9"/>
+    <text x="473" y="295" fill="#6D7585" font-family="Arial,sans-serif" font-size="13" font-weight="bold">FORM FIELDS</text>
+    <rect x="472" y="324" width="214" height="43" rx="7" fill="#F8F8F9" stroke="#AEB5C2"/><rect x="485" y="341" width="86" height="7" rx="3" fill="#9AA2B0"/>
+    <rect x="472" y="382" width="214" height="43" rx="7" fill="#F8F8F9" stroke="#AEB5C2"/><rect x="485" y="399" width="111" height="7" rx="3" fill="#9AA2B0"/>
+    <rect x="190" y="516" width="518" height="12" rx="6" fill="#C9CDD6"/>
+  </g>
+  <g transform="translate(230 310) rotate(-8 165 100)">
+    <rect x="10" y="14" width="330" height="210" rx="15" fill="#05080D" opacity=".45" filter="url(#shadow)"/>
+    <rect width="330" height="210" rx="13" fill="#171D28" stroke="#71809B" stroke-width="2"/>
+    <circle cx="20" cy="20" r="4" fill="#D88283"/><circle cx="35" cy="20" r="4" fill="#D8BC70"/><circle cx="50" cy="20" r="4" fill="#7DAC9D"/>
+    <path d="M0 36H330" stroke="#4C596E"/>
+    <g font-family="monospace" font-size="12"><text x="23" y="70" fill="#ACB6C8">const <tspan fill="#CFB7DE">Button</tspan> = (props) =&gt; {</text><text x="39" y="96" fill="#AFC8DB">return <tspan fill="#D0E1B1">&lt;button</tspan></text><text x="55" y="122" fill="#B9A8D1">className</text><text x="133" y="122" fill="#E7BEA5">="primary"</text><text x="39" y="149" fill="#D0E1B1">&lt;/button&gt;</text><text x="23" y="176" fill="#ACB6C8">}</text></g>
+  </g>
+</svg>
