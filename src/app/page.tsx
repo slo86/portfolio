@@ -6,5 +6,15 @@ import { About } from '@/components/sections/About';
 import { Contact } from '@/components/sections/Contact';
 
 export default function HomePage() {
-  return <main id="main-content"><Container><Hero /><Projects /><Skills /><About /><Contact /></Container></main>;
+  return (
+    <main id="main-content" className="home-page">
+      <Hero />
+      <Container>
+        <Projects />
+        <Skills />
+        <About />
+        <Contact />
+      </Container>
+    </main>
+  );
 }

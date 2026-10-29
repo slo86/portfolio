@@ -1,43 +1,56 @@
 import Image from 'next/image';
 import { siteConfig } from '@/content/site';
-import { ArrowRight, Sparkle } from '@/components/layout/Icons';
-
-function BuilderCanvas() {
-  return (
-    <div className="builder-canvas" aria-hidden="true">
-      <div className="canvas-orbit orbit-one" /><div className="canvas-orbit orbit-two" />
-      <span className="canvas-caption">A LITTLE DESIGN. A LOT OF POSSIBILITY.</span>
-      <div className="design-window">
-        <div className="window-toolbar"><span className="window-dots"><i /><i /><i /></span><span>something-good.tsx</span><span>↗</span></div>
-        <div className="window-content">
-          <span className="code-comment">{'// Start with a good question.'}</span>
-          <p><span className="code-purple">const</span> idea <span className="code-purple">=</span> {'{'}</p>
-          <p className="code-indent">purpose: <span className="code-green">{"'make it useful'"}</span>,</p>
-          <p className="code-indent">details: <span className="code-green">{"'make them count'"}</span>,</p>
-          <p className="code-indent">possibilities: <span className="code-peach">Infinity</span></p>
-          <p>{'};'}</p>
-          <p className="code-last"><span className="code-purple">build</span>(idea)<span className="code-cursor" /></p>
-        </div>
-        <div className="window-status"><span><i />All systems curious</span><span>UTF-8</span></div>
-      </div>
-      <div className="canvas-note"><Sparkle width="22" height="22" /><span>Small details.<br /><strong>Big difference.</strong></span></div>
-      <div className="canvas-glyph">{'{ }'}</div>
-      <div className="canvas-bottom"><span className="canvas-cross">+</span><span>DESIGN × ENGINEERING</span><span className="canvas-cross">+</span></div>
-    </div>
-  );
-}
+import { ArrowUpRight } from '@/components/layout/Icons';
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="hero">
-      <div className="hero-copy">
-        <p className="eyebrow"><span className="status-dot" />{siteConfig.role}</p>
-        <h1 id="hero-title">Thoughtful code.<br /><span>Useful products.</span></h1>
-        <p className="hero-description">Exploring the space between thoughtful design and reliable engineering. One useful product at a time.</p>
-        <div className="hero-actions"><a href="#work" className="button button-dark">Explore my work<ArrowRight width="18" height="18" /></a><a href="#about" className="button button-light">A little about me</a></div>
-        <p className="hero-footnote"><span>↓</span> Always curious. Always building.</p>
+      <Image
+        src="/images/hero-portrait.webp"
+        alt=""
+        fill
+        preload
+        sizes="100vw"
+        className="hero-image"
+      />
+      <div className="hero-shade" aria-hidden="true" />
+      <div className="site-container hero-inner">
+        <div className="hero-copy">
+          <p className="hero-kicker">
+            <span className="hero-rule" aria-hidden="true" />
+            {siteConfig.role} <span className="hero-kicker-divider">/</span>{' '}
+            {new Date().getFullYear()}
+          </p>
+          <h1 id="hero-title">
+            Hello<span>.</span>
+          </h1>
+          <p className="hero-description">
+            I build thoughtful interfaces and reliable experiences for the web.
+          </p>
+          <p className="hero-detail">
+            Exploring the space between thoughtful design and reliable
+            engineering. One useful product at a time.
+          </p>
+          <a href="#work" className="hero-work-link">
+            <span>Explore my work</span>
+            <span className="hero-link-icon">
+              <ArrowUpRight width="25" height="25" />
+            </span>
+          </a>
+        </div>
+        <div className="hero-side-note" aria-hidden="true">
+          <span />
+          Design minded · Engineering driven
+        </div>
+        <div className="hero-bottom">
+          <span>
+            01 / 04 <span className="hero-bottom-rule">—</span> The introduction
+          </span>
+          <a href="#work" className="hero-scroll-link">
+            Scroll to explore <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
-      {siteConfig.portrait ? <div className="hero-portrait"><Image {...siteConfig.portrait} alt={siteConfig.portrait.alt} preload sizes="(max-width: 767px) calc(100vw - 32px), 440px" /></div> : <BuilderCanvas />}
     </section>
   );
 }
