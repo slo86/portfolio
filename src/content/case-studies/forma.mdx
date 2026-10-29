@@ -1,0 +1,40 @@
+## A calmer starting point for interface work
+
+**Sample concept.** Forma is an illustrative project created for this portfolio. It is not a released product or a client engagement, and the decisions below describe a proposed direction.
+
+### The problem
+
+Starting a small web product often means repeating the same setup: typography, spacing, form controls, and basic page structure. Copying a whole application can save time at first, but it also brings assumptions that are difficult to see or remove.
+
+Forma explores a smaller starting point: an understandable set of interface patterns, each accompanied by its purpose, accessibility requirements, and limits.
+
+### Role and constraints
+
+The concept covers product framing, interface architecture, and documentation structure. The intended audience is a developer building a small TypeScript application.
+
+- Examples should be readable without learning a custom framework.
+- Content and navigation should work before client-side JavaScript loads.
+- A pattern should explain its interaction model, not just show a screenshot.
+- Installation and release tooling are outside this concept's scope.
+
+### Architecture and decisions
+
+The proposed website uses Next.js for documentation routes and React for examples that need local state. Most pages remain server-rendered. An interactive preview is a separate component, so a single demonstration does not make an entire article a client component.
+
+Pattern metadata would describe the title, category, and intended use. MDX would hold the explanation and examples. Keeping those concerns separate allows the directory and navigation to read small records without loading every article.
+
+CSS variables provide a small vocabulary for spacing, color, and typography. Components consume those values while keeping their own layout rules close to their markup. The aim is to make a pattern easy to inspect and adapt.
+
+### Interaction and accessibility
+
+Examples would begin with native controls and semantic HTML. A disclosure should work from the keyboard, a field should have a visible label, and feedback should not depend on color alone. Each pattern would explain these requirements next to the example.
+
+A copy-code button is useful, but the code itself remains selectable text. This makes the enhancement optional and preserves the essential content when JavaScript is unavailable.
+
+### Result and next steps
+
+This concept produces an architecture brief and a visual direction, not a measured business outcome. The next useful step would be a small prototype containing a form, a disclosure, and a project card. Keyboard testing and feedback from developers would determine whether the documentation is clear enough to expand.
+
+### Lessons to carry forward
+
+A reusable component is only part of a useful toolkit. Its boundaries, expected content, and interaction rules need to be equally clear. A deliberately small collection makes those decisions easier to review before a larger system grows around them.

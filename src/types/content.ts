@@ -1,0 +1,69 @@
+export type SkillCategoryId = 'frontend' | 'backend' | 'tooling' | 'design';
+
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+  kind: 'source' | 'demo';
+}
+
+export interface ProjectPresentation {
+  size: 'wide' | 'standard';
+  surface: 'dark' | 'light' | 'lavender';
+}
+
+export interface Project {
+  slug: string;
+  title: string;
+  category: string;
+  summary: string;
+  role: string;
+  period: string;
+  cover: ProjectImage;
+  skillIds: readonly string[];
+  links: readonly ProjectLink[];
+  order: number;
+  presentation: ProjectPresentation;
+  sample: boolean;
+}
+
+export interface SkillCategory {
+  id: SkillCategoryId;
+  name: string;
+  order: number;
+}
+
+export interface Skill {
+  id: string;
+  name: string;
+  shortName: string;
+  categoryId: SkillCategoryId;
+  description: string;
+}
+
+export interface SkillView extends Skill {
+  projects: readonly {
+    title: string;
+    href: string;
+    thumbnail: ProjectImage;
+  }[];
+}
+
+export interface SiteConfig {
+  name: string;
+  role: string;
+  description: string;
+  language: string;
+  url: string;
+  email?: string;
+  cvUrl?: string;
+  portrait?: ProjectImage;
+  socialLinks: readonly { label: string; href: string }[];
+}

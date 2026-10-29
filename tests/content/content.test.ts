@@ -1,0 +1,122 @@
+import { existsSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { caseStudySlugs } from '../../src/content/case-studies/registry';
+import { projects } from '../../src/content/projects';
+import { categories, skills } from '../../src/content/skills';
+import { getProjectBySlug, getProjects, getSkills } from '../../src/lib/catalog';
+import { resolveSiteUrl, validateContent } from '../../src/lib/validation';
+
+const catalog = { projects, skills, categories, caseStudySlugs };
+
+describe('authored portfolio content', () => {
+  it('has unique identities, complete case studies, and valid references', () => {
+    expect(() => validateContent(catalog)).not.toThrow();
+  });
+
+  it('has a local MDX file and cover asset for every registered project', () => {
+    for (const slug of caseStudySlugs) {
+      expect(
+        existsSync(new URL(`../../src/content/case-studies/${slug}.mdx`, import.meta.url)),
+        `${slug} must have a case study file`,
+      ).toBe(true);
+    }
+
+    for (const project of projects) {
+      expect(
+        existsSync(new URL(`../../public${project.cover.src}`, import.meta.url)),
+        `${project.title} must have a local cover image`,
+      ).toBe(true);
+    }
+  });
+
+  it('returns projects in editorial order and handles an unknown slug', () => {
+    expect(getProjects().map(({ slug }) => slug)).toEqual(['forma', 'atlas', 'fieldnotes']);
+    expect(getProjectBySlug('atlas')?.title).toBe('Atlas');
+    expect(getProjectBySlug('missing-project')).toBeUndefined();
+  });
+
+  it('derives project examples from the actual skill references', () => {
+    const skillViews = getSkills();
+
+    expect(skillViews.find(({ id }) => id === 'postgres')?.projects.map(({ href }) => href)).toEqual([
+      '/projects/atlas',
+    ]);
+    expect(skillViews.find(({ id }) => id === 'figma')?.projects.map(({ href }) => href)).toEqual([
+      '/projects/atlas',
+      '/projects/fieldnotes',
+    ]);
+    expect(skillViews.find(({ id }) => id === 'typescript')?.projects).toHaveLength(3);
+  });
+});
+
+describe('content validation failures', () => {
+  it('rejects ambiguous project, skill, and category identities', () => {
+    expect(() => validateContent({ ...catalog, projects: [...projects, projects[0]] })).toThrow(
+      /duplicate project slug/i,
+    );
+    expect(() => validateContent({ ...catalog, skills: [...skills, skills[0]] })).toThrow(
+      /duplicate skill id/i,
+    );
+    expect(() => validateContent({ ...catalog, categories: [...categories, categories[0]] })).toThrow(
+      /duplicate category id/i,
+    );
+  });
+
+  it('rejects a project referencing a missing skill', () => {
+    const changedProject = { ...projects[0], skillIds: ['missing-skill'] };
+
+    expect(() =>
+      validateContent({ ...catalog, projects: [changedProject, ...projects.slice(1)] }),
+    ).toThrow(/unknown skill/i);
+  });
+
+  it('rejects a skill whose category was removed', () => {
+    expect(() =>
+      validateContent({
+        ...catalog,
+        categories: categories.filter(({ id }) => id !== 'frontend'),
+      }),
+    ).toThrow(/unknown category/i);
+  });
+
+  it('rejects missing case studies and cases without project metadata', () => {
+    expect(() =>
+      validateContent({ ...catalog, caseStudySlugs: caseStudySlugs.slice(1) }),
+    ).toThrow(/missing case study/i);
+    expect(() =>
+      validateContent({ ...catalog, caseStudySlugs: [...caseStudySlugs, 'orphan-case'] }),
+    ).toThrow(/no project metadata/i);
+  });
+
+  it('requires meaningful alternative text and valid image dimensions', () => {
+    for (const cover of [
+      { ...projects[0].cover, alt: ' ' },
+      { ...projects[0].cover, width: 0 },
+    ]) {
+      expect(() =>
+        validateContent({
+          ...catalog,
+          projects: [{ ...projects[0], cover }, ...projects.slice(1)],
+        }),
+      ).toThrow(/alt text and positive dimensions/i);
+    }
+  });
+});
+
+describe('public site origin', () => {
+  it('uses an explicit placeholder until the deployment origin is configured', () => {
+    expect(resolveSiteUrl(undefined)).toBe('https://example.com');
+    expect(resolveSiteUrl('https://portfolio.example/')).toBe('https://portfolio.example');
+    expect(resolveSiteUrl('http://localhost:3000')).toBe('http://localhost:3000');
+  });
+
+  it.each([
+    'not-a-url',
+    'ftp://portfolio.example',
+    'https://user:password@portfolio.example',
+    'https://portfolio.example/subpath',
+    'https://portfolio.example?preview=true',
+  ])('rejects an invalid or non-origin value: %s', (value) => {
+    expect(() => resolveSiteUrl(value)).toThrow(/NEXT_PUBLIC_SITE_URL/);
+  });
+});

@@ -1,0 +1,42 @@
+## Making an operational overview easier to read
+
+**Sample concept.** Atlas is an illustrative analytics product, not a deployed platform. All interface imagery is conceptual; no customer data, production results, or measured improvements are claimed.
+
+### The problem
+
+An overview can contain many charts while still making a simple question difficult to answer: what changed, and where should someone look next?
+
+Atlas explores a dashboard organized around that question. The proposed screen would connect a small set of summary measures with their time range, supporting data, and a clear path to more detail.
+
+### Role and constraints
+
+The concept covers information hierarchy, a proposed reporting model, and responsive interface behavior.
+
+- Every measure needs a definition, unit, and visible date range.
+- A chart should have a readable text summary and access to its underlying values.
+- Empty, loading, and failed states must be distinguishable from a value of zero.
+- Production ingestion, authentication, and multi-tenant isolation require separate design before deployment.
+
+### Architecture and decisions
+
+The proposed interface uses Next.js and TypeScript. Initial summaries would be prepared on the server; date selection and drill-down controls would be small client components. Keeping reporting queries behind a server boundary avoids shipping database access or large raw datasets to the browser.
+
+PostgreSQL is the proposed store for structured event records and reporting relationships. An initial schema would distinguish event time from ingestion time and define the time zone used for reports. Those choices affect the meaning of a result and belong in the data model before a chart is built.
+
+For an early version, ordinary bounded queries would be easier to inspect than a separate caching or streaming system. Aggregation jobs would only be introduced once representative data demonstrated a need. This concept does not include a running backend.
+
+### Interaction and accessibility
+
+The overview would preserve a consistent reading order as cards move into a single column. A chart's essential information would also be available as text and a table, so understanding a trend would not depend on color, hover, or pointer precision.
+
+Changing the date range would retain focus on the initiating control and make the new range explicit. If data could not be loaded, the interface would explain what is unavailable and offer a retry without presenting old values as current.
+
+### Result and next steps
+
+The outcome is a proposed information architecture and a set of implementation questions. A useful next step would be a prototype backed by clearly labeled synthetic data. It would test whether someone can explain a displayed measure, identify the reporting period, and reach the supporting records.
+
+No speed, conversion, or reliability results are asserted: those would require an implemented system and a defined evaluation method.
+
+### Lessons to carry forward
+
+Data presentation depends on definitions as much as visual design. Establishing units, time boundaries, and failure states early makes a dashboard easier to trust and exposes ambiguity before it reaches the interface.

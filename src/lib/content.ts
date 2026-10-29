@@ -1,0 +1,37 @@
+import 'server-only';
+
+import type { MDXContent } from 'mdx/types';
+import {
+  caseStudySlugs,
+  type CaseStudySlug,
+} from '../content/case-studies/registry';
+import { projects } from '../content/projects';
+import { categories, skills } from '../content/skills';
+import { validateContent } from './validation';
+
+const caseStudyLoaders = {
+  forma: () => import('../content/case-studies/forma.mdx'),
+  atlas: () => import('../content/case-studies/atlas.mdx'),
+  fieldnotes: () => import('../content/case-studies/fieldnotes.mdx'),
+} satisfies Record<CaseStudySlug, () => Promise<{ default: MDXContent }>>;
+
+validateContent({ projects, skills, categories, caseStudySlugs });
+
+export {
+  getProjects,
+  getProjectBySlug,
+  getSkills,
+  getCategories,
+} from './catalog';
+
+export async function getCaseStudy(
+  slug: string,
+): Promise<MDXContent | undefined> {
+  if (!Object.hasOwn(caseStudyLoaders, slug)) {
+    return undefined;
+  }
+
+  const load = caseStudyLoaders[slug as keyof typeof caseStudyLoaders];
+  const caseStudy = await load();
+  return caseStudy.default;
+}
