@@ -9,4 +9,30 @@ export const siteConfig: SiteConfig = {
   language: 'en',
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   socialLinks: [],
+  contactLinks: [
+    {
+      label: 'Telegram',
+      value: '@your_username',
+      href: 'https://example.com/contact/telegram',
+      kind: 'telegram',
+    },
+    {
+      label: 'Email',
+      value: 'hello@example.com',
+      href: 'mailto:hello@example.com',
+      kind: 'email',
+    },
+    {
+      label: 'WhatsApp',
+      value: '+0 000 000 00 00',
+      href: 'https://example.com/contact/whatsapp',
+      kind: 'whatsapp',
+    },
+    {
+      label: 'Discord',
+      value: 'your_username',
+      href: 'https://example.com/contact/discord',
+      kind: 'discord',
+    },
+  ],
 };

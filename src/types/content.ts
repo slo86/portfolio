@@ -1,4 +1,5 @@
-export type SkillCategoryId = 'frontend' | 'backend' | 'tooling' | 'design' | 'testing';
+export type SkillCategoryId =
+  'frontend' | 'backend' | 'tooling' | 'design' | 'testing';
 
 export interface ProjectImage {
   src: string;
@@ -56,6 +57,15 @@ export interface SkillView extends Skill {
   }[];
 }
 
+export type ContactLinkKind = 'telegram' | 'email' | 'whatsapp' | 'discord';
+
+export interface ContactLink {
+  label: string;
+  value: string;
+  href: string;
+  kind: ContactLinkKind;
+}
+
 export interface SiteConfig {
   name: string;
   role: string;
@@ -66,4 +76,5 @@ export interface SiteConfig {
   cvUrl?: string;
   portrait?: ProjectImage;
   socialLinks: readonly { label: string; href: string }[];
+  contactLinks: readonly ContactLink[];
 }

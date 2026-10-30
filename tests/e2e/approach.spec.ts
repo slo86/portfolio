@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test('the Approach section presents the working process and About link', async ({
+test('the Approach section presents the working process and Contact link', async ({
   page,
 }) => {
   await page.goto('/');
@@ -19,10 +19,9 @@ test('the Approach section presents the working process and About link', async (
     ).toBeVisible();
   }
 
-  await expect(section.getByRole('link', { name: 'About me' })).toHaveAttribute(
-    'href',
-    '#about',
-  );
+  await expect(
+    section.getByRole('link', { name: "Let's talk" }),
+  ).toHaveAttribute('href', '#contact');
 });
 
 test('the Approach section fits narrow and wide viewports', async ({
@@ -73,8 +72,8 @@ test('the Approach section remains available without JavaScript', async ({
       section.getByRole('heading', { name: 'From idea to impact.' }),
     ).toBeVisible();
     await expect(section.getByRole('listitem')).toHaveCount(4);
-    await section.getByRole('link', { name: 'About me' }).click();
-    await expect(page).toHaveURL(/#about$/);
+    await section.getByRole('link', { name: "Let's talk" }).click();
+    await expect(page).toHaveURL(/#contact$/);
   } finally {
     await context.close();
   }

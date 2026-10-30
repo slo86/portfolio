@@ -105,8 +105,8 @@ export function Approach() {
             and user experience. I enjoy turning complex problems into clear,
             dependable experiences.
           </p>
-          <a className="approach-cta" href="#about">
-            About me <ArrowRight width="24" height="24" />
+          <a className="approach-cta" href="#contact">
+            Let&apos;s talk <ArrowRight width="24" height="24" />
           </a>
         </header>
 
