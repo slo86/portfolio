@@ -70,4 +70,24 @@ export const projects = [
     presentation: { size: 'standard', surface: 'light' },
     sample: true,
   },
+  {
+    slug: 'fieldnotes2',
+    title: 'Fieldnotes',
+    category: 'Editorial website',
+    summary:
+      'An editorial concept built around calm reading and thoughtful long-form content.',
+    role: 'Concept direction · Content architecture',
+    period: 'Sample concept',
+    cover: {
+      src: '/images/forma.svg',
+      alt: 'Concept illustration of the Forma developer toolkit with a code panel and interface previews.',
+      width: 1200,
+      height: 800,
+    },
+    skillIds: ['typescript', 'react', 'nextjs', 'css', 'git', 'figma'],
+    links: [],
+    order: 3,
+    presentation: { size: 'standard', surface: 'light' },
+    sample: true,
+  },
 ] as const satisfies readonly Project[];

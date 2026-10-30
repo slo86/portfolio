@@ -18,8 +18,8 @@ export function Hero() {
         <div className="hero-copy">
           <p className="hero-kicker">
             <span className="hero-rule" aria-hidden="true" />
-            {siteConfig.role} <span className="hero-kicker-divider">/</span>{' '}
-            {new Date().getFullYear()}
+            Senior {siteConfig.role} <span className="hero-kicker-divider">/</span>{' '}
+            12+ years
           </p>
           <h1 id="hero-title">
             Hello<span>.</span>

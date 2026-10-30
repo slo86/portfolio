@@ -27,13 +27,13 @@ Useful checks currently available:
 
 ## Coding Style & Naming Conventions
 
-Use strict TypeScript and descriptive PascalCase component names. Follow the committed Prettier configuration with two-space indentation and the Next.js ESLint rules. Keep components server-rendered by default; isolate interactive state within the skills client boundary. Do not import server-only content loaders into client modules.
+Use strict TypeScript and descriptive PascalCase component names. Follow the committed Prettier configuration with two-space indentation and the Next.js ESLint rules. Keep components server-rendered by default. Do not import server-only content loaders into client modules.
 
 Use the typed content models and `satisfies` for metadata. Project-to-skill relationships originate from `Project.skillIds`. Add MDX files using explicit loader imports and keep sample content identified as sample content. Do not invent personal achievements, contacts, or client work. Reuse design tokens and semantic HTML; preserve visible keyboard focus and reduced-motion behavior.
 
 ## Testing Guidelines
 
-Use Vitest for content integrity and meaningful pure logic, and Playwright for browser behavior. Cover valid data and invalid references, case navigation and 404s, skill selection and filtering, focus restoration, motion controls, responsive overflow, and content without JavaScript. Run axe on representative pages and interactive states. Automated accessibility tests do not replace keyboard and screen-reader checks.
+Use Vitest for content integrity and meaningful pure logic, and Playwright for browser behavior. Cover valid data and invalid references, case navigation and 404s, the Skills showcase, responsive overflow, and content without JavaScript. Run axe on representative pages. Automated accessibility tests do not replace keyboard and screen-reader checks.
 
 Run checks appropriate to the change and record their results. Do not claim unperformed manual checks or Lighthouse scores. When content changes, verify the affected case study and the build. Avoid tests that simply duplicate implementation details.
 

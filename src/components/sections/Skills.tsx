@@ -1,15 +1,63 @@
-import Link from 'next/link';
-import { getCategories, getSkills } from '@/lib/content';
-import { SkillsExplorer } from '@/components/skills/SkillsExplorer';
+import Image from 'next/image';
+import { ArrowRight } from '@/components/layout/Icons';
+import '../skills/skills.css';
 
 export function Skills() {
-  const skills = getSkills();
   return (
-    <section id="skills" aria-labelledby="skills-title" className="section-block skills-section">
-      <div className="section-heading"><div><p className="eyebrow section-index">02 / THE TOOLBOX</p><h2 id="skills-title">A curious mind. A useful toolkit.</h2></div></div>
-      <p className="section-description">Pick a skill. Explore the thinking and the projects behind it.</p>
-      <SkillsExplorer skills={skills} categories={getCategories()} />
-      <noscript><style>{'.skills-explorer { display: none !important; }'}</style><div className="skills-fallback"><p>Explore the toolkit and related concept projects.</p>{skills.map((skill) => <details key={skill.id}><summary>{skill.name}</summary><p>{skill.description}</p><ul>{skill.projects.map((project) => <li key={project.href}><Link href={project.href}>{project.title}</Link></li>)}</ul></details>)}</div></noscript>
+    <section
+      id="skills"
+      aria-labelledby="skills-title"
+      className="section-block skills-section"
+    >
+      <div className="skills-shell">
+        <div className="skills-feature">
+          <div className="skills-intro">
+            <p className="skills-kicker">
+              <span aria-hidden="true" />
+              About my work
+            </p>
+            <h2 id="skills-title">
+              More than <em>code.</em>
+            </h2>
+            <p className="skills-lede">
+              I work where design meets engineering — building experiences that
+              feel effortless and systems that are reliable, scalable and a joy
+              to use.
+            </p>
+            <a className="skills-cta" href="#contact">
+              LET’S TALK <ArrowRight width="25" height="25" />
+            </a>
+          </div>
+
+          <div className="skills-art">
+            <div className="skills-note" aria-hidden="true">
+              <span>
+                Tools,
+                <br />
+                technologies
+                <br />I use
+              </span>
+              <svg viewBox="0 0 70 70" fill="none">
+                <path
+                  d="M10 5c4 26 16 39 44 41m0 0-13-10m13 10-11 9"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+            <Image
+              src="/images/skills-mosaic-reference.png"
+              alt="A single illustration of layered technology tiles, including React, TypeScript, Node.js, PostgreSQL and Git."
+              width={1448}
+              height={1086}
+              sizes="(max-width: 680px) 120vw, (max-width: 1100px) 54vw, 58vw"
+              className="skill-mosaic-image"
+            />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

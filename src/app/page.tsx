@@ -10,8 +10,8 @@ export default function HomePage() {
     <main id="main-content" className="home-page">
       <Hero />
       <Projects />
+      <Skills />
       <Container>
-        <Skills />
         <About />
         <Contact />
       </Container>
