@@ -1,3 +1,3 @@
-export const caseStudySlugs = ['forma', 'atlas', 'fieldnotes', 'fieldnotes2'] as const;
+export const caseStudySlugs = ['forma', 'atlas', 'fieldnotes', 'shopify-theme'] as const;
 
 export type CaseStudySlug = (typeof caseStudySlugs)[number];

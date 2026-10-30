@@ -41,7 +41,7 @@ export function ProjectCard({
           <h3>{project.title}</h3>
           <p>{project.summary}</p>
           <div className="project-tags">
-            {skillNames.slice(0, 4).map((name) => (
+            {skillNames.slice(0, 5).map((name) => (
               <span key={name}>{name}</span>
             ))}
           </div>

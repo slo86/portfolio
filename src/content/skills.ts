@@ -5,6 +5,7 @@ export const categories = [
   { id: 'backend', name: 'Backend', order: 2 },
   { id: 'tooling', name: 'Developer tools', order: 3 },
   { id: 'design', name: 'Design', order: 4 },
+  { id: 'testing', name: 'Testing', order: 5 },
 ] as const satisfies readonly SkillCategory[];
 
 export const skills = [
@@ -71,5 +72,29 @@ export const skills = [
     categoryId: 'design',
     description:
       'Interface exploration helps clarify hierarchy, layout, and interaction before implementation. Atlas and Fieldnotes show the kinds of decisions a design prototype would help test.',
+  },
+  {
+    id: 'liquid',
+    name: 'Liquid',
+    shortName: 'Li',
+    categoryId: 'backend',
+    description:
+      'A simple, expressive, extensible Liquid template engine for JavaScript.',
+  },
+  {
+    id: 'vite',
+    name: 'Vite',
+    shortName: 'Vi',
+    categoryId: 'tooling',
+    description:
+      'Vite is a blazing fast frontend build tool powering the next generation of web applications.',
+  },
+  {
+    id: 'playwrite',
+    name: 'Playwrite',
+    shortName: 'Pl',
+    categoryId: 'testing',
+    description:
+      'Playwright enables reliable web automation for testing, scripting, and AI agents.',
   },
 ] as const satisfies readonly Skill[];

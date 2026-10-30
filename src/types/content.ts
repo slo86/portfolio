@@ -1,4 +1,4 @@
-export type SkillCategoryId = 'frontend' | 'backend' | 'tooling' | 'design';
+export type SkillCategoryId = 'frontend' | 'backend' | 'tooling' | 'design' | 'testing';
 
 export interface ProjectImage {
   src: string;

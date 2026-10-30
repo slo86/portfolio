@@ -124,6 +124,7 @@
   width: clamp(45px, 4vw, 80px);
   height: clamp(45px, 4vw, 80px);
   margin-bottom: -42px;
+  margin-left: -52px;
   transform: scaleX(-1);
 }
 
@@ -199,13 +200,13 @@
   }
   .skills-note {
     top: -20px;
-    right: 0;
+    right: 30px;
     font-size: 14px;
   }
   .skills-note svg {
     width: 44px;
     height: 44px;
-    margin-bottom: -25px;
+    margin-bottom: -35px;
   }
   .skill-mosaic-image {
     width: 120%;

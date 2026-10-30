@@ -20,9 +20,10 @@ export function Skills() {
               More than <em>code.</em>
             </h2>
             <p className="skills-lede">
-              I work where design meets engineering — building experiences that
-              feel effortless and systems that are reliable, scalable and a joy
-              to use.
+              My approach focuses on clean architecture, scalable solutions, and
+              attention to detail — building reliable, maintainable products
+              that deliver real value, perform exceptionally, and evolve with
+              changing needs.
             </p>
             <a className="skills-cta" href="#contact">
               LET’S TALK <ArrowRight width="25" height="25" />
