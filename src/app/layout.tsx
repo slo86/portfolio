@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Google_Sans_Flex } from 'next/font/google';
 import localFont from 'next/font/local';
 import { siteConfig } from '@/content/site';
 import { Header } from '@/components/layout/Header';
@@ -12,6 +13,13 @@ const manrope = localFont({
   variable: '--font-manrope',
   display: 'swap',
   weight: '200 800',
+});
+
+const googleSansFlex = Google_Sans_Flex({
+  subsets: ['latin'],
+  variable: '--font-google-sans-flex',
+  display: 'swap',
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -45,7 +53,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={siteConfig.language} className={manrope.variable}>
+    <html
+      lang={siteConfig.language}
+      className={`${manrope.variable} ${googleSansFlex.variable}`}
+    >
       <body id="top">
         <a href="#main-content" className="skip-link">
           Skip to content

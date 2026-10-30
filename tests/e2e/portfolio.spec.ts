@@ -13,6 +13,31 @@ test('the homepage has a clear main landmark and a working skip link', async ({ 
   await expect(page.getByRole('main')).toBeFocused();
 });
 
+for (const { label, sectionId } of [
+  { label: 'Work', sectionId: 'work' },
+  { label: 'Skills', sectionId: 'skills' },
+  { label: 'About', sectionId: 'about' },
+]) {
+  test(`the ${label} menu link scrolls to the start of its section`, async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page
+      .getByRole('navigation')
+      .getByRole('link', { name: label })
+      .click();
+
+    await expect(page).toHaveURL(new RegExp(`#${sectionId}$`));
+    await expect
+      .poll(() =>
+        page
+          .locator(`#${sectionId}`)
+          .evaluate((section) => Math.abs(section.getBoundingClientRect().top)),
+      )
+      .toBeLessThan(1);
+  });
+}
+
 test('a project card opens its case study', async ({ page }) => {
   await page.goto('/');
   await page.locator('a[href="/projects/forma"]').first().click();

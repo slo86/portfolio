@@ -1,6 +1,6 @@
 import { getProjects, getSkills } from '@/lib/content';
-import { ProjectGrid } from '@/components/projects/ProjectGrid';
 import { ArrowRight } from '@/components/layout/Icons';
+import { ProjectGrid } from '@/components/projects/ProjectGrid';
 
 export function Projects() {
   return (
@@ -24,8 +24,8 @@ export function Projects() {
             A collection of concept projects exploring useful products, clear
             interfaces, and thoughtful engineering.
           </p>
-          <a className="projects-view-all" href="#project-list">
-            View the projects <ArrowRight width="23" height="23" />
+          <a className="approach-cta" href="#skills">
+            About my work <ArrowRight width="24" height="24" />
           </a>
         </header>
         <ProjectGrid projects={getProjects()} skills={getSkills()} />

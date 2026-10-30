@@ -48,11 +48,12 @@ export function Skills() {
               </svg>
             </div>
             <Image
-              src="/images/skills-mosaic-reference.png"
-              alt="A single illustration of layered technology tiles, including React, TypeScript, Node.js, PostgreSQL and Git."
-              width={1448}
-              height={1086}
+              src="/images/skills-mosaic-reference-v3.png"
+              alt="Layered technology tiles featuring React, TypeScript, Node.js, Vue, PostgreSQL, GitHub, Docker, OpenAI, Vite, Tailwind CSS and Linux."
+              width={1446}
+              height={1088}
               sizes="(max-width: 680px) 120vw, (max-width: 1100px) 54vw, 58vw"
+              loading="eager"
               className="skill-mosaic-image"
             />
           </div>
