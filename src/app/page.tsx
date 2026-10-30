@@ -3,10 +3,12 @@ import { Projects } from '@/components/sections/Projects';
 import { Skills } from '@/components/sections/Skills';
 import { Approach } from '@/components/sections/Approach';
 import { Contact } from '@/components/sections/Contact';
+import { ScrollReveal } from '@/components/motion/ScrollReveal';
 
 export default function HomePage() {
   return (
     <main id="main-content" className="home-page">
+      <ScrollReveal />
       <Hero />
       <Projects />
       <Skills />

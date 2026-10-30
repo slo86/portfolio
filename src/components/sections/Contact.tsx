@@ -96,23 +96,32 @@ export function Contact() {
 
       <div className="contact-inner">
         <header className="contact-copy">
-          <p className="contact-kicker">
+          <p className="contact-kicker" data-reveal>
             <span aria-hidden="true" />
             Contact
           </p>
-          <h2 id="contact-title" aria-label="Let's build something great.">
+          <h2
+            id="contact-title"
+            aria-label="Let's build something great."
+            data-reveal
+            data-reveal-delay="1"
+          >
             Let&apos;s build
             <em>something great.</em>
           </h2>
-          <p className="contact-intro">
+          <p className="contact-intro" data-reveal data-reveal-delay="2">
             Have an interesting project, opportunity, or just want to say hello?
             I&apos;d love to hear about it.
           </p>
         </header>
 
         <ul className="contact-list" aria-label="Contact options">
-          {siteConfig.contactLinks.map((link) => (
-            <li key={link.label}>
+          {siteConfig.contactLinks.map((link, index) => (
+            <li
+              key={link.label}
+              data-reveal
+              data-reveal-delay={String(index + 1)}
+            >
               <a className="contact-link" href={link.href}>
                 <span className="contact-link-icon">
                   <ContactIcon kind={link.kind} />
@@ -127,7 +136,7 @@ export function Contact() {
           ))}
         </ul>
 
-        <p className="contact-note">
+        <p className="contact-note" data-reveal>
           Good things start
           <br /> with a conversation.
         </p>

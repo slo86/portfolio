@@ -32,13 +32,19 @@ test('the header hides on scroll down and returns with blur on scroll up', async
   );
   await expect(header).toHaveClass(/site-header--hidden/);
 
-  await page.evaluate(() =>
-    window.scrollTo({ top: 1600, behavior: 'instant' }),
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        window.scrollTo({ top: 1600, behavior: 'instant' });
+        window.requestAnimationFrame(() =>
+          window.requestAnimationFrame(() => resolve()),
+        );
+      }),
   );
   await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
   await expect(header).not.toHaveClass(/site-header--hidden/);
   await expect(header).toHaveClass(/site-header--scrolled/);
-  await expect(header).toHaveCSS('background-color', 'rgba(12, 13, 15, 0.66)');
+  await expect(header).toHaveCSS('background-color', 'rgba(8, 9, 11, 0.84)');
   await expect
     .poll(() =>
       header.evaluate(
@@ -46,6 +52,37 @@ test('the header hides on scroll down and returns with blur on scroll up', async
       ),
     )
     .toBe(true);
+});
+
+test('the header initializes after scrolling before hydration', async ({
+  page,
+}) => {
+  let releaseScripts = () => {};
+  const scriptsBlocked = new Promise<void>((resolve) => {
+    releaseScripts = resolve;
+  });
+
+  await page.route(/\/_next\/static\/.*\.js$/, async (route) => {
+    await scriptsBlocked;
+    await route.continue();
+  });
+
+  await page.goto('/', { waitUntil: 'commit' });
+  const header = page.locator('.site-header');
+  await header.waitFor({ state: 'attached' });
+  const headerHeight = await header.evaluate(
+    (element) => element.getBoundingClientRect().height,
+  );
+
+  await page.evaluate(
+    (offset) => window.scrollTo({ top: offset, behavior: 'instant' }),
+    headerHeight * 2,
+  );
+  await expect(header).toHaveClass(/site-header--hidden/);
+  releaseScripts();
+  await page.waitForLoadState('load');
+
+  await expect(header).toHaveClass(/site-header--hidden/);
 });
 
 test('the mobile menu opens as a drawer and restores the page on close', async ({

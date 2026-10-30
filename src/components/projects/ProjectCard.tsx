@@ -16,6 +16,8 @@ export function ProjectCard({
     <Link
       href={`/projects/${project.slug}`}
       className={`project-card project-${project.presentation.surface} project-${project.presentation.size}`}
+      data-reveal
+      data-reveal-delay={String(Math.min(index, 4))}
     >
       <div className="project-art">
         <Image

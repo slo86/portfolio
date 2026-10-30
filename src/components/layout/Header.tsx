@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { siteConfig } from '@/content/site';
 import { ArrowRight, CloseIcon, MenuIcon } from './Icons';
 import { Container } from './Container';
@@ -12,6 +12,10 @@ const navigationItems = [
   { href: '/#skills', label: 'Skills' },
   { href: '/#about', label: 'About' },
 ] as const;
+
+type HeaderBootstrapWindow = Window & {
+  __portfolioHeaderScrollCleanup?: () => void;
+};
 
 export function Header() {
   const pathname = usePathname();
@@ -23,14 +27,19 @@ export function Header() {
   const drawerRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const directionAnchorYRef = useRef(0);
+  const lastObservedScrollYRef = useRef(0);
+  const scrollDirectionRef = useRef(0);
   const isInitialDepartureRef = useRef(true);
   const menuOpenRef = useRef(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     menuOpenRef.current = isMenuOpen;
   }, [isMenuOpen]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const bootstrapWindow = window as HeaderBootstrapWindow;
+    bootstrapWindow.__portfolioHeaderScrollCleanup?.();
+
     let frameId = 0;
 
     const setHeaderOffset = (offset: number, immediate: boolean) => {
@@ -84,6 +93,19 @@ export function Header() {
     };
 
     const handleScroll = () => {
+      const currentScrollY = Math.max(0, window.scrollY);
+      const eventDelta = currentScrollY - lastObservedScrollYRef.current;
+
+      if (eventDelta !== 0) {
+        const nextDirection = Math.sign(eventDelta);
+
+        if (nextDirection !== scrollDirectionRef.current) {
+          directionAnchorYRef.current = lastObservedScrollYRef.current;
+          scrollDirectionRef.current = nextDirection;
+        }
+        lastObservedScrollYRef.current = currentScrollY;
+      }
+
       if (frameId === 0) {
         frameId = window.requestAnimationFrame(updateHeader);
       }
@@ -93,10 +115,13 @@ export function Header() {
     const headerHeight = headerRef.current?.offsetHeight ?? 0;
 
     directionAnchorYRef.current = initialScrollY;
+    lastObservedScrollYRef.current = initialScrollY;
+    scrollDirectionRef.current = 0;
     isInitialDepartureRef.current = initialScrollY <= headerHeight;
 
     if (!isInitialDepartureRef.current) {
-      setHeaderOffset(0, true);
+      setHeaderOffset(headerHeight, true);
+      setIsVisible(false);
       setIsScrolled(true);
     }
 
@@ -172,6 +197,8 @@ export function Header() {
 
     isInitialDepartureRef.current = currentScrollY <= 0;
     directionAnchorYRef.current = currentScrollY;
+    lastObservedScrollYRef.current = currentScrollY;
+    scrollDirectionRef.current = 0;
     headerRef.current?.style.setProperty('--header-translate-y', '0px');
     headerRef.current?.style.setProperty(
       '--header-transition-duration',
@@ -185,6 +212,7 @@ export function Header() {
   return (
     <header
       ref={headerRef}
+      suppressHydrationWarning
       className={[
         'site-header',
         !isVisible && 'site-header--hidden',

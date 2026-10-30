@@ -91,28 +91,38 @@ export function Approach() {
       <div className="approach-inner">
         <header className="approach-heading">
           <div className="approach-heading-main">
-            <p className="approach-kicker">
+            <p className="approach-kicker" data-reveal>
               <span aria-hidden="true" />
               Approach
             </p>
-            <h2 id="approach-title">
+            <h2 id="approach-title" data-reveal data-reveal-delay="1">
               From idea
               <br /> to <em>impact.</em>
             </h2>
           </div>
-          <p className="approach-intro">
+          <p className="approach-intro" data-reveal data-reveal-delay="2">
             I care about the full picture — product, performance, scalability
             and user experience. I enjoy turning complex problems into clear,
             dependable experiences.
           </p>
-          <a className="approach-cta" href="#contact">
+          <a
+            className="approach-cta"
+            href="#contact"
+            data-reveal
+            data-reveal-delay="3"
+          >
             Let&apos;s talk <ArrowRight width="24" height="24" />
           </a>
         </header>
 
         <ol className="approach-steps">
           {approachSteps.map(({ title, description, Icon }, index) => (
-            <li className="approach-step" key={title}>
+            <li
+              className="approach-step"
+              key={title}
+              data-reveal
+              data-reveal-delay={String(index + 1)}
+            >
               <div className="approach-step-top">
                 <span className="approach-step-number" aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}

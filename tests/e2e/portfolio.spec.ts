@@ -47,6 +47,96 @@ test('a project card opens its case study', async ({ page }) => {
   await expect(page.getByRole('main').getByRole('heading', { level: 2 }).first()).toBeVisible();
 });
 
+test('section copy and calls to action reveal as they enter the viewport', async ({
+  page,
+}) => {
+  const consoleErrors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') consoleErrors.push(message.text());
+  });
+  await page.goto('/');
+
+  await expect(page.locator('html')).toHaveClass(/reveal-ready/);
+  const heroTitle = page.getByRole('heading', { name: 'Hello.' });
+  await expect
+    .poll(() =>
+      heroTitle.evaluate((element) =>
+        element
+          .getAnimations()
+          .some(
+            (animation) =>
+              animation.id === 'reveal-slide-up' ||
+              (animation instanceof CSSAnimation &&
+                animation.animationName === 'reveal-slide-up'),
+          ),
+      ),
+    )
+    .toBe(true);
+  await expect
+    .poll(() =>
+      heroTitle.evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).opacity),
+      ),
+    )
+    .toBe(1);
+  await expect
+    .poll(() =>
+      page
+        .getByRole('link', { name: /view the projects/i })
+        .evaluate((element) =>
+          Number.parseFloat(getComputedStyle(element).opacity),
+        ),
+    )
+    .toBe(1);
+  expect(
+    consoleErrors.some((message) => message.includes('hydrated')),
+  ).toBe(false);
+
+  const skillsTitle = page.getByRole('heading', { name: 'More than code.' });
+  await skillsTitle.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      skillsTitle.evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).opacity),
+      ),
+    )
+    .toBe(1);
+  await expect
+    .poll(() =>
+      page
+        .getByRole('link', { name: /let’s talk/i })
+        .evaluate((element) =>
+          Number.parseFloat(getComputedStyle(element).opacity),
+        ),
+    )
+    .toBe(1);
+});
+
+test('the initial viewport reveals when hydration is unavailable', async ({
+  page,
+}) => {
+  await page.route(/\/_next\/static\/.*\.js$/, (route) => route.abort());
+  await page.goto('/');
+
+  const heroTitle = page.getByRole('heading', { name: 'Hello.' });
+  await expect
+    .poll(() =>
+      heroTitle.evaluate((element) =>
+        element
+          .getAnimations()
+          .some((animation) => animation.id === 'reveal-slide-up'),
+      ),
+    )
+    .toBe(true);
+  await expect
+    .poll(() =>
+      heroTitle.evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).opacity),
+      ),
+    )
+    .toBe(1);
+});
+
 for (const slug of ['forma', 'atlas', 'fieldnotes']) {
   test(`the ${slug} case supports direct navigation`, async ({ page }) => {
     const response = await page.goto(`/projects/${slug}`);
