@@ -20,6 +20,33 @@ export interface ProjectPresentation {
   surface: 'dark' | 'light' | 'lavender';
 }
 
+export interface ProjectOverview {
+  title: string;
+  accent: string;
+}
+
+export interface ProjectResult {
+  value: string;
+  label: string;
+  kind: 'target' | 'measured';
+}
+
+export interface ProjectCaseStudy {
+  overview: ProjectOverview;
+  outcome: string;
+  showcase: {
+    desktop: ProjectImage;
+    mobile: ProjectImage;
+  };
+  resultsLabel: string;
+  results: readonly [
+    ProjectResult,
+    ProjectResult,
+    ProjectResult,
+    ProjectResult,
+  ];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -32,6 +59,7 @@ export interface Project {
   links: readonly ProjectLink[];
   order: number;
   presentation: ProjectPresentation;
+  caseStudy: ProjectCaseStudy;
   sample: boolean;
 }
 

@@ -19,6 +19,25 @@ function assertUnique(values: readonly string[], label: string): void {
   }
 }
 
+function assertValidImage(
+  image: Project['cover'],
+  projectSlug: string,
+  label: string,
+): void {
+  if (
+    !image.src ||
+    !image.alt.trim() ||
+    !Number.isFinite(image.width) ||
+    !Number.isFinite(image.height) ||
+    image.width <= 0 ||
+    image.height <= 0
+  ) {
+    throw new Error(
+      `Project "${projectSlug}" needs ${label} with alt text and positive dimensions.`,
+    );
+  }
+}
+
 export function validateContent({
   projects,
   skills,
@@ -61,17 +80,47 @@ export function validateContent({
       }
     }
 
+    assertValidImage(project.cover, project.slug, 'a cover');
+    assertValidImage(
+      project.caseStudy.showcase.desktop,
+      project.slug,
+      'a desktop showcase image',
+    );
+    assertValidImage(
+      project.caseStudy.showcase.mobile,
+      project.slug,
+      'a mobile showcase image',
+    );
+
     if (
-      !project.cover.src ||
-      !project.cover.alt.trim() ||
-      !Number.isFinite(project.cover.width) ||
-      !Number.isFinite(project.cover.height) ||
-      project.cover.width <= 0 ||
-      project.cover.height <= 0
+      !project.caseStudy.overview.title.trim() ||
+      !project.caseStudy.overview.accent.trim() ||
+      !project.caseStudy.outcome.trim() ||
+      !project.caseStudy.resultsLabel.trim()
     ) {
       throw new Error(
-        `Project "${project.slug}" needs a cover with alt text and positive dimensions.`,
+        `Project "${project.slug}" needs complete case study copy.`,
       );
+    }
+
+    if (project.caseStudy.results.length !== 4) {
+      throw new Error(
+        `Project "${project.slug}" needs exactly four case study results.`,
+      );
+    }
+
+    for (const result of project.caseStudy.results) {
+      if (!result.value.trim() || !result.label.trim()) {
+        throw new Error(
+          `Project "${project.slug}" has an incomplete case study result.`,
+        );
+      }
+
+      if (project.sample && result.kind === 'measured') {
+        throw new Error(
+          `Sample project "${project.slug}" cannot claim measured results.`,
+        );
+      }
     }
   }
 

@@ -4,9 +4,12 @@ import localFont from 'next/font/local';
 import { siteConfig } from '@/content/site';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { SmoothScroll } from '@/components/motion/SmoothScroll';
+import 'lenis/dist/lenis.css';
 import '@/styles/globals.css';
 import '@/styles/hero.css';
 import '@/styles/projects.css';
+import '@/styles/case-study.css';
 
 const manrope = localFont({
   src: '../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2',
@@ -222,6 +225,7 @@ export default function RootLayout({
   return (
     <html
       lang={siteConfig.language}
+      data-scroll-behavior="smooth"
       className={`${manrope.variable} ${googleSansFlex.variable} reveal-ready`}
     >
       <head>
@@ -238,6 +242,7 @@ export default function RootLayout({
         </noscript>
       </head>
       <body id="top">
+        <SmoothScroll />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>

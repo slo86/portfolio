@@ -8,6 +8,7 @@ export function Skills() {
       id="skills"
       aria-labelledby="skills-title"
       className="section-block skills-section"
+      data-hash-section
     >
       <div className="skills-shell">
         <div className="skills-feature">

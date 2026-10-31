@@ -20,6 +20,7 @@ type HeaderBootstrapWindow = Window & {
 export function Header() {
   const pathname = usePathname();
   const isHome = pathname === '/';
+  const isProject = pathname.startsWith('/projects/');
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -219,6 +220,7 @@ export function Header() {
         isScrolled &&
           'site-header--scrolled backdrop-blur-xl backdrop-saturate-125',
         isHome && 'site-header--home',
+        isProject && 'site-header--project',
       ]
         .filter(Boolean)
         .join(' ')}

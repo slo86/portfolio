@@ -84,9 +84,10 @@ const approachSteps = [
 export function Approach() {
   return (
     <section
-      id="approach"
+      id="about"
       aria-labelledby="approach-title"
       className="approach-section"
+      data-hash-section
     >
       <div className="approach-inner">
         <header className="approach-heading">

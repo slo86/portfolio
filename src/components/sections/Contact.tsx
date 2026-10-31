@@ -84,6 +84,7 @@ export function Contact() {
       id="contact"
       aria-labelledby="contact-title"
       className="contact-section"
+      data-hash-section
     >
       <Image
         className="contact-image"

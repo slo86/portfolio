@@ -1,7 +1,24 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test('the homepage has a clear main landmark and a working skip link', async ({ page }) => {
+const projectSlugs = ['forma', 'atlas', 'fieldnotes', 'shopify-theme'] as const;
+
+test('Lenis enhances wheel scrolling after hydration', async ({ page }) => {
+  await page.goto('/');
+
+  const root = page.locator('html');
+  await expect(root).toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
+
+  await page.mouse.wheel(0, 600);
+  await expect(root).toHaveClass(/lenis-smooth/);
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(0);
+});
+
+test('the homepage has a clear main landmark and a working skip link', async ({
+  page,
+}) => {
   await page.goto('/');
 
   await expect(page.getByRole('main')).toHaveCount(1);
@@ -38,13 +55,32 @@ for (const { label, sectionId } of [
   });
 }
 
+test('the homepage hash follows the active section while scrolling', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/$/);
+
+  await page.locator('#skills').evaluate((section) => {
+    section.scrollIntoView({ block: 'start' });
+  });
+  await expect(page).toHaveURL(/#skills$/);
+
+  await page.locator('#contact').evaluate((section) => {
+    section.scrollIntoView({ block: 'start' });
+  });
+  await expect(page).toHaveURL(/#contact$/);
+});
+
 test('a project card opens its case study', async ({ page }) => {
   await page.goto('/');
   await page.locator('a[href="/projects/forma"]').first().click();
 
   await expect(page).toHaveURL('/projects/forma');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Forma');
-  await expect(page.getByRole('main').getByRole('heading', { level: 2 }).first()).toBeVisible();
+  await expect(
+    page.getByRole('main').getByRole('heading', { level: 2 }).first(),
+  ).toBeVisible();
 });
 
 test('section copy and calls to action reveal as they enter the viewport', async ({
@@ -88,9 +124,9 @@ test('section copy and calls to action reveal as they enter the viewport', async
         ),
     )
     .toBe(1);
-  expect(
-    consoleErrors.some((message) => message.includes('hydrated')),
-  ).toBe(false);
+  expect(consoleErrors.some((message) => message.includes('hydrated'))).toBe(
+    false,
+  );
 
   const skillsTitle = page.getByRole('heading', { name: 'More than code.' });
   await skillsTitle.scrollIntoViewIfNeeded();
@@ -108,6 +144,44 @@ test('section copy and calls to action reveal as they enter the viewport', async
         .evaluate((element) =>
           Number.parseFloat(getComputedStyle(element).opacity),
         ),
+    )
+    .toBe(1);
+});
+
+test('project copy and calls to action reveal as they enter the viewport', async ({
+  page,
+}) => {
+  await page.goto('/projects/forma');
+
+  const projectTitle = page.getByRole('heading', { level: 1, name: 'Forma' });
+  await expect(projectTitle).toHaveAttribute('data-reveal', '');
+  await expect
+    .poll(() =>
+      projectTitle.evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).opacity),
+      ),
+    )
+    .toBe(1);
+
+  const problemHeading = page.getByRole('heading', { name: 'The problem' });
+  await problemHeading.scrollIntoViewIfNeeded();
+  await expect(problemHeading).toHaveAttribute('data-reveal', '');
+  await expect
+    .poll(() =>
+      problemHeading.evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).opacity),
+      ),
+    )
+    .toBe(1);
+
+  const contactButton = page.getByRole('link', { name: "Let's talk" }).last();
+  await contactButton.scrollIntoViewIfNeeded();
+  await expect(contactButton).toHaveAttribute('data-reveal', '');
+  await expect
+    .poll(() =>
+      contactButton.evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).opacity),
+      ),
     )
     .toBe(1);
 });
@@ -137,13 +211,16 @@ test('the initial viewport reveals when hydration is unavailable', async ({
     .toBe(1);
 });
 
-for (const slug of ['forma', 'atlas', 'fieldnotes']) {
+for (const slug of projectSlugs) {
   test(`the ${slug} case supports direct navigation`, async ({ page }) => {
     const response = await page.goto(`/projects/${slug}`);
 
     expect(response?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      /\S/,
+    );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       new RegExp(`/projects/${slug}$`),
@@ -151,34 +228,92 @@ for (const slug of ['forma', 'atlas', 'fieldnotes']) {
   });
 }
 
+test('the shared project layout exposes its core sections and project links', async ({
+  page,
+}) => {
+  await page.goto('/projects/shopify-theme');
+
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Shopify Theme Store' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('main').getByText('02', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.locator('.case-showcase .case-section-label'),
+  ).toContainText('Visual showcase');
+  await expect(
+    page.getByText('Illustrative targets', { exact: true }),
+  ).toBeVisible();
+  const projectLinks = page.getByLabel('Project links');
+  await expect(projectLinks).toBeVisible();
+  await expect(
+    projectLinks.getByRole('link', { name: /view live demo/i }),
+  ).toHaveAttribute('href', '#demo-placeholder');
+  await expect(
+    projectLinks.getByRole('link', { name: /view source/i }),
+  ).toHaveAttribute('href', '#source-placeholder');
+  await expect(
+    page.getByRole('link', { name: /let's talk/i }).last(),
+  ).toHaveAttribute('href', '/#contact');
+
+  await page.locator('#showcase').scrollIntoViewIfNeeded();
+  await expect(page).toHaveURL(/#showcase$/);
+});
+
+test('project content remains available without client-side JavaScript', async ({
+  page,
+}) => {
+  await page.route(/\/_next\/static\/.*\.js$/, (route) => route.abort());
+  await page.goto('/projects/shopify-theme');
+
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Shopify Theme Store' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /built for modern brands/i }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/commerce teams need enough freedom/i),
+  ).toBeVisible();
+});
+
 test('an unknown case responds with 404', async ({ page }) => {
   const response = await page.goto('/projects/not-a-real-project');
 
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByRole('main').getByRole('link', { name: /home/i })).toBeVisible();
+  await expect(
+    page.getByRole('main').getByRole('link', { name: /home/i }),
+  ).toBeVisible();
 });
 
 for (const width of [320, 768, 1024, 1440]) {
   test(`homepage and case fit the ${width}px viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
 
-    for (const path of ['/', '/projects/forma']) {
+    for (const path of [
+      '/',
+      ...projectSlugs.map((slug) => `/projects/${slug}`),
+    ]) {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
         content: document.documentElement.scrollWidth,
       }));
-      expect(dimensions.content, `${path} has no horizontal overflow`).toBeLessThanOrEqual(
-        dimensions.viewport,
-      );
+      expect(
+        dimensions.content,
+        `${path} has no horizontal overflow`,
+      ).toBeLessThanOrEqual(dimensions.viewport);
     }
   });
 }
 
-for (const path of ['/', '/projects/forma']) {
-  test(`${path} has no automatically detectable accessibility violations`, async ({ page }) => {
+for (const path of ['/', '/projects/forma', '/projects/shopify-theme']) {
+  test(`${path} has no automatically detectable accessibility violations`, async ({
+    page,
+  }) => {
     await page.goto(path);
 
     const result = await new AxeBuilder({ page })

@@ -90,8 +90,8 @@ export const skills = [
       'Vite is a blazing fast frontend build tool powering the next generation of web applications.',
   },
   {
-    id: 'playwrite',
-    name: 'Playwrite',
+    id: 'playwright',
+    name: 'Playwright',
     shortName: 'Pl',
     categoryId: 'testing',
     description:

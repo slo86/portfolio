@@ -4,7 +4,12 @@ import { ArrowRight } from '@/components/layout/Icons';
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="hero">
+    <section
+      id="home"
+      aria-labelledby="hero-title"
+      className="hero"
+      data-hash-section
+    >
       <Image
         src="/images/hero-portrait-v2.webp"
         alt=""

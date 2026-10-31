@@ -8,6 +8,7 @@ export function Projects() {
       id="work"
       aria-labelledby="work-title"
       className="projects-section"
+      data-hash-section
     >
       <div className="projects-inner">
         <header className="projects-heading">

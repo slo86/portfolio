@@ -3,7 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { caseStudySlugs } from '../../src/content/case-studies/registry';
 import { projects } from '../../src/content/projects';
 import { categories, skills } from '../../src/content/skills';
-import { getProjectBySlug, getProjects, getSkills } from '../../src/lib/catalog';
+import {
+  getProjectBySlug,
+  getProjects,
+  getSkills,
+} from '../../src/lib/catalog';
 import { resolveSiteUrl, validateContent } from '../../src/lib/validation';
 
 const catalog = { projects, skills, categories, caseStudySlugs };
@@ -16,21 +20,37 @@ describe('authored portfolio content', () => {
   it('has a local MDX file and cover asset for every registered project', () => {
     for (const slug of caseStudySlugs) {
       expect(
-        existsSync(new URL(`../../src/content/case-studies/${slug}.mdx`, import.meta.url)),
+        existsSync(
+          new URL(
+            `../../src/content/case-studies/${slug}.mdx`,
+            import.meta.url,
+          ),
+        ),
         `${slug} must have a case study file`,
       ).toBe(true);
     }
 
     for (const project of projects) {
-      expect(
-        existsSync(new URL(`../../public${project.cover.src}`, import.meta.url)),
-        `${project.title} must have a local cover image`,
-      ).toBe(true);
+      for (const [label, image] of [
+        ['cover', project.cover],
+        ['desktop showcase', project.caseStudy.showcase.desktop],
+        ['mobile showcase', project.caseStudy.showcase.mobile],
+      ] as const) {
+        expect(
+          existsSync(new URL(`../../public${image.src}`, import.meta.url)),
+          `${project.title} must have a local ${label} image`,
+        ).toBe(true);
+      }
     }
   });
 
   it('returns projects in editorial order and handles an unknown slug', () => {
-    expect(getProjects().map(({ slug }) => slug)).toEqual(['forma', 'atlas', 'fieldnotes']);
+    expect(getProjects().map(({ slug }) => slug)).toEqual([
+      'forma',
+      'atlas',
+      'fieldnotes',
+      'shopify-theme',
+    ]);
     expect(getProjectBySlug('atlas')?.title).toBe('Atlas');
     expect(getProjectBySlug('missing-project')).toBeUndefined();
   });
@@ -38,35 +58,61 @@ describe('authored portfolio content', () => {
   it('derives project examples from the actual skill references', () => {
     const skillViews = getSkills();
 
-    expect(skillViews.find(({ id }) => id === 'postgres')?.projects.map(({ href }) => href)).toEqual([
-      '/projects/atlas',
-    ]);
-    expect(skillViews.find(({ id }) => id === 'figma')?.projects.map(({ href }) => href)).toEqual([
-      '/projects/atlas',
-      '/projects/fieldnotes',
-    ]);
-    expect(skillViews.find(({ id }) => id === 'typescript')?.projects).toHaveLength(3);
+    expect(
+      skillViews
+        .find(({ id }) => id === 'postgres')
+        ?.projects.map(({ href }) => href),
+    ).toEqual(['/projects/atlas']);
+    expect(
+      skillViews
+        .find(({ id }) => id === 'figma')
+        ?.projects.map(({ href }) => href),
+    ).toEqual(['/projects/atlas', '/projects/fieldnotes']);
+    expect(
+      skillViews.find(({ id }) => id === 'typescript')?.projects,
+    ).toHaveLength(4);
+    expect(
+      skillViews
+        .find(({ id }) => id === 'playwright')
+        ?.projects.map(({ href }) => href),
+    ).toEqual(['/projects/shopify-theme']);
+  });
+
+  it('keeps sample project results explicitly illustrative', () => {
+    for (const project of projects) {
+      expect(project.caseStudy.results).toHaveLength(4);
+      expect(project.caseStudy.resultsLabel).toBe('Illustrative targets');
+      expect(
+        project.caseStudy.results.every(({ kind }) => kind === 'target'),
+      ).toBe(true);
+    }
   });
 });
 
 describe('content validation failures', () => {
   it('rejects ambiguous project, skill, and category identities', () => {
-    expect(() => validateContent({ ...catalog, projects: [...projects, projects[0]] })).toThrow(
-      /duplicate project slug/i,
-    );
-    expect(() => validateContent({ ...catalog, skills: [...skills, skills[0]] })).toThrow(
-      /duplicate skill id/i,
-    );
-    expect(() => validateContent({ ...catalog, categories: [...categories, categories[0]] })).toThrow(
-      /duplicate category id/i,
-    );
+    expect(() =>
+      validateContent({ ...catalog, projects: [...projects, projects[0]] }),
+    ).toThrow(/duplicate project slug/i);
+    expect(() =>
+      validateContent({ ...catalog, skills: [...skills, skills[0]] }),
+    ).toThrow(/duplicate skill id/i);
+    expect(() =>
+      validateContent({
+        ...catalog,
+        categories: [...categories, categories[0]],
+      }),
+    ).toThrow(/duplicate category id/i);
   });
 
   it('rejects a project referencing a missing skill', () => {
     const changedProject = { ...projects[0], skillIds: ['missing-skill'] };
 
     expect(() =>
-      validateContent({ ...catalog, projects: [changedProject, ...projects.slice(1)] }),
+      validateContent({
+        ...catalog,
+        projects: [changedProject, ...projects.slice(1)],
+      }),
     ).toThrow(/unknown skill/i);
   });
 
@@ -84,7 +130,10 @@ describe('content validation failures', () => {
       validateContent({ ...catalog, caseStudySlugs: caseStudySlugs.slice(1) }),
     ).toThrow(/missing case study/i);
     expect(() =>
-      validateContent({ ...catalog, caseStudySlugs: [...caseStudySlugs, 'orphan-case'] }),
+      validateContent({
+        ...catalog,
+        caseStudySlugs: [...caseStudySlugs, 'orphan-case'],
+      }),
     ).toThrow(/no project metadata/i);
   });
 
@@ -101,13 +150,43 @@ describe('content validation failures', () => {
       ).toThrow(/alt text and positive dimensions/i);
     }
   });
+
+  it('rejects measured results on sample projects', () => {
+    const measuredResult = {
+      ...projects[0].caseStudy.results[0],
+      kind: 'measured' as const,
+    };
+    const changedProject = {
+      ...projects[0],
+      caseStudy: {
+        ...projects[0].caseStudy,
+        results: [
+          measuredResult,
+          projects[0].caseStudy.results[1],
+          projects[0].caseStudy.results[2],
+          projects[0].caseStudy.results[3],
+        ] as const,
+      },
+    };
+
+    expect(() =>
+      validateContent({
+        ...catalog,
+        projects: [changedProject, ...projects.slice(1)],
+      }),
+    ).toThrow(/cannot claim measured results/i);
+  });
 });
 
 describe('public site origin', () => {
   it('uses an explicit placeholder until the deployment origin is configured', () => {
     expect(resolveSiteUrl(undefined)).toBe('https://example.com');
-    expect(resolveSiteUrl('https://portfolio.example/')).toBe('https://portfolio.example');
-    expect(resolveSiteUrl('http://localhost:3000')).toBe('http://localhost:3000');
+    expect(resolveSiteUrl('https://portfolio.example/')).toBe(
+      'https://portfolio.example',
+    );
+    expect(resolveSiteUrl('http://localhost:3000')).toBe(
+      'http://localhost:3000',
+    );
   });
 
   it.each([

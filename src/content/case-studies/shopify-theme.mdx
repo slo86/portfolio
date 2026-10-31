@@ -1,42 +1,36 @@
-## A quiet home for long-form writing
-
-**Sample concept.** Fieldnotes is an illustrative editorial website created for this portfolio. It is not an operating publication, and the artwork and article layouts are sample material.
+**Sample concept.** Shopify Theme Store is an illustrative storefront system created for this portfolio. It is not a released theme or a client engagement, and the interface imagery uses sample products and brands.
 
 ### The problem
 
-A personal publication needs a reading experience that gives text room to breathe. It also needs a maintainable way to publish new work without copying page markup or changing components for each article.
+Commerce teams need enough freedom to shape campaigns and collections without turning every storefront update into a custom development task. At the same time, that flexibility cannot come at the cost of performance, accessibility, or a coherent visual system.
 
-Fieldnotes explores a content-first website where the article model, visual rhythm, and navigation all support that task.
+This concept explores a reusable Shopify theme foundation for fashion, lifestyle, and product-led brands. The same section vocabulary supports distinct storefront identities while preserving predictable behavior across screen sizes.
 
 ### Role and constraints
 
-The concept covers content modeling, responsive page design, and a proposed publishing workflow.
+The concept covers theme architecture, responsive interface behavior, and a proposed quality-assurance workflow.
 
-- Authors should be able to add an article without editing the page template.
-- Long titles, captions, and lists need to remain readable on narrow screens.
-- Images must have intentional alternative text and known dimensions.
-- Search accounts, subscriptions, and a hosted CMS are outside the initial concept.
+- Merchants should be able to compose pages from documented sections and blocks.
+- Product discovery and checkout paths need to remain clear on narrow screens.
+- Images must reserve their layout space and use appropriate responsive sizes.
+- Store administration, payment configuration, and production analytics are outside this concept.
 
 ### Architecture and decisions
 
-Typed metadata would describe each article's slug, title, summary, date, and cover. MDX would hold the body. A shared Next.js route would combine the record with the article content, while the archive would use metadata alone.
+Liquid templates provide the server-rendered storefront structure, while reusable section schemas define the content merchants can configure. CSS handles the shared layout and visual tokens, and TypeScript is reserved for focused enhancements that genuinely need browser behavior.
 
-The proposed publishing flow keeps articles in Git alongside the templates. This makes wording and layout changes reviewable together. A future CMS could replace the source of content without requiring the article layout to understand a provider-specific response.
-
-The visual system uses a restrained set of text sizes, generous spacing, and a narrower measure for body copy than for large images. Images would reserve their space before loading, and only the image that matters for the initial view would receive loading priority.
+The proposed build keeps section code close to its styles and configuration. Vite would prepare local assets, while the final theme remains compatible with Shopify's rendering model. Progressive enhancement keeps navigation, product links, and core content available before optional scripts run.
 
 ### Interaction and accessibility
 
-The page should be useful with no browser-side JavaScript. Navigation uses ordinary links; headings form a clear outline; the reading column follows the document's natural order.
+Native controls and links remain the default. Menus expose their state, focus stays visible, and product information does not depend on hover alone. On mobile, content follows the same reading order instead of being visually rearranged away from the document structure.
 
-Captions provide context below images rather than appearing only on hover. Inline links have a visible treatment beyond a subtle color change. At larger text sizes, the layout would grow vertically instead of clipping the article or forcing horizontal scrolling.
+Playwright scenarios would cover navigation, responsive overflow, keyboard interaction, and representative product journeys. Performance values shown on this page are illustrative targets, not measured production results.
 
 ### Result and next steps
 
-This concept establishes a publishing model and visual direction. The next step would be a prototype with several deliberately different articles: a short note, a long essay, and an image-led entry. Those examples would expose layout assumptions before the system expands.
-
-No readership or performance results are claimed. Production performance would need to be checked using real content, images, and the chosen hosting environment.
+The concept establishes a reusable section model, two visual storefront directions, and a responsive presentation system. The next step would be a working development store populated with representative products, long titles, missing media, and realistic collection sizes.
 
 ### Lessons to carry forward
 
-Editorial flexibility does not require an unlimited set of page components. A small vocabulary of headings, paragraphs, lists, figures, and callouts can support varied writing while keeping the reading experience consistent.
+Theme flexibility works best when configuration choices are deliberate. A smaller, well-documented section vocabulary is easier for merchants to understand and easier for developers to test than an unlimited set of one-off options.
