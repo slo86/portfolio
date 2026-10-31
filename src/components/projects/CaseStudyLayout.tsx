@@ -1,10 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight } from '@/components/layout/Icons';
+import { ArrowRight } from '@/components/layout/Icons';
 import { SectionHashSync } from '@/components/layout/SectionHashSync';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import type { Project, SkillView } from '@/types/content';
+import { CaseHeroContent } from './CaseHeroContent';
+import { CaseHeroSlideshow } from './CaseHeroSlideshow';
+import { CaseShowcaseCarousel } from './CaseShowcaseCarousel';
 
 function SectionLabel({
   index,
@@ -36,52 +39,45 @@ export function CaseStudyLayout({
     .map((id) => skillNames.get(id) ?? id)
     .join(' · ');
   const projectNumber = String(project.order).padStart(2, '0');
+  const primaryCover = project.cover[0];
+  const facts = [
+    { label: 'Role', value: project.role },
+    { label: 'Stack', value: stack },
+    { label: 'Period', value: project.period },
+    { label: 'Outcome', value: project.caseStudy.outcome },
+  ] as const;
 
   return (
     <article className="project-case-page">
       <SectionHashSync />
       <ScrollReveal />
       <header id="project" className="case-hero" data-hash-section>
-        <figure className="case-hero-media">
-          <Image
-            src={project.cover.src}
-            alt={project.cover.alt}
-            width={project.cover.width}
-            height={project.cover.height}
-            preload
-            sizes="100vw"
+        {project.cover.length > 1 ? (
+          <CaseHeroSlideshow
+            covers={project.cover}
+            autoplay={project.coverAutoplay}
+            projectNumber={projectNumber}
+            projectTitle={project.title}
           />
-        </figure>
-        <div className="case-hero-shade" aria-hidden="true" />
-        <div className="case-shell case-hero-content">
-          <Link href="/#work" className="case-back" data-reveal>
-            <span aria-hidden="true">←</span> All projects
-          </Link>
-          <div className="case-hero-copy">
-            <SectionLabel index={projectNumber}>Project</SectionLabel>
-            <h1 data-reveal data-reveal-delay="1">
-              {project.title}
-            </h1>
-            <p className="case-summary" data-reveal data-reveal-delay="2">
-              {project.summary}
-            </p>
-            {project.links.length > 0 ? (
-              <div className="case-links" aria-label="Project links">
-                {project.links.map((link, index) => (
-                  <a
-                    key={`${link.kind}-${link.label}`}
-                    href={link.href}
-                    className={index === 0 ? 'case-button' : 'case-text-link'}
-                    data-reveal
-                    data-reveal-delay={index + 3}
-                  >
-                    {link.label} <ArrowUpRight width="16" height="16" />
-                  </a>
-                ))}
-              </div>
-            ) : null}
-          </div>
-        </div>
+        ) : (
+          <>
+            <figure className="case-hero-media">
+              <Image
+                src={primaryCover.src}
+                alt={primaryCover.alt}
+                width={primaryCover.width}
+                height={primaryCover.height}
+                preload
+                sizes="100vw"
+              />
+            </figure>
+            <div className="case-hero-shade" aria-hidden="true" />
+            <CaseHeroContent
+              cover={primaryCover}
+              projectNumber={projectNumber}
+            />
+          </>
+        )}
       </header>
 
       <section
@@ -92,22 +88,12 @@ export function CaseStudyLayout({
       >
         <div className="case-shell">
           <dl className="case-facts">
-            <div data-reveal>
-              <dt>Role</dt>
-              <dd>{project.role}</dd>
-            </div>
-            <div data-reveal data-reveal-delay="1">
-              <dt>Stack</dt>
-              <dd>{stack}</dd>
-            </div>
-            <div data-reveal data-reveal-delay="2">
-              <dt>Period</dt>
-              <dd>{project.period}</dd>
-            </div>
-            <div data-reveal data-reveal-delay="3">
-              <dt>Outcome</dt>
-              <dd>{project.caseStudy.outcome}</dd>
-            </div>
+            {facts.map(({ label, value }, index) => (
+              <div key={label} data-reveal data-reveal-delay={String(index)}>
+                <dt className="case-fact-label">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
           </dl>
         </div>
       </section>
@@ -136,26 +122,14 @@ export function CaseStudyLayout({
       >
         <div className="case-shell">
           <SectionLabel index="03">Visual showcase</SectionLabel>
-          <div className="case-showcase-grid">
-            <figure className="case-showcase-desktop">
-              <Image
-                src={project.caseStudy.showcase.desktop.src}
-                alt={project.caseStudy.showcase.desktop.alt}
-                width={project.caseStudy.showcase.desktop.width}
-                height={project.caseStudy.showcase.desktop.height}
-                sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 62vw, 930px"
-              />
-            </figure>
-            <figure className="case-showcase-mobile">
-              <Image
-                src={project.caseStudy.showcase.mobile.src}
-                alt={project.caseStudy.showcase.mobile.alt}
-                width={project.caseStudy.showcase.mobile.width}
-                height={project.caseStudy.showcase.mobile.height}
-                sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 34vw, 490px"
-              />
-            </figure>
-          </div>
+          <CaseShowcaseCarousel
+            images={[
+              project.caseStudy.showcase.desktop,
+              project.caseStudy.showcase.mobile,
+              project.cover[0],
+            ]}
+            projectTitle={project.title}
+          />
         </div>
       </section>
 
@@ -167,9 +141,6 @@ export function CaseStudyLayout({
         <div className="case-shell">
           <div className="case-results-heading">
             <SectionLabel index="04">Results</SectionLabel>
-            <p data-reveal data-reveal-delay="1">
-              {project.caseStudy.resultsLabel}
-            </p>
           </div>
           <dl className="case-results-grid">
             {project.caseStudy.results.map((result, index) => (

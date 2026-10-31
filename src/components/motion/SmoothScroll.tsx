@@ -14,6 +14,7 @@ export function SmoothScroll() {
       lenis = new Lenis({
         anchors: true,
         autoRaf: true,
+        lerp: 0.16,
         stopInertiaOnNavigate: true,
       });
     });

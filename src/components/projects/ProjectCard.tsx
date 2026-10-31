@@ -12,6 +12,9 @@ export function ProjectCard({
   skillNames: readonly string[];
   index: number;
 }) {
+  const primaryCover = project.cover[0];
+  const secondaryCover = project.cover[1];
+
   return (
     <Link
       href={`/projects/${project.slug}`}
@@ -21,11 +24,21 @@ export function ProjectCard({
     >
       <div className="project-art">
         <Image
-          src={project.cover.src}
+          src={primaryCover.src}
           alt=""
           fill
-          sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 50vw, 900px"
+          className="project-art-primary"
+          sizes="(max-width: 700px) calc(100vw - 32px), 50vw"
         />
+        {secondaryCover ? (
+          <Image
+            src={secondaryCover.src}
+            alt=""
+            fill
+            className="project-art-secondary"
+            sizes="(max-width: 700px) calc(100vw - 32px), 50vw"
+          />
+        ) : null}
       </div>
       <div className="project-card-shade" aria-hidden="true" />
       <div className="project-card-top">

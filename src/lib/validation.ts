@@ -1,4 +1,9 @@
-import type { Project, Skill, SkillCategory } from '../types/content';
+import type {
+  Project,
+  ProjectImage,
+  Skill,
+  SkillCategory,
+} from '../types/content';
 
 interface ContentToValidate {
   projects: readonly Project[];
@@ -20,7 +25,7 @@ function assertUnique(values: readonly string[], label: string): void {
 }
 
 function assertValidImage(
-  image: Project['cover'],
+  image: ProjectImage,
   projectSlug: string,
   label: string,
 ): void {
@@ -80,7 +85,38 @@ export function validateContent({
       }
     }
 
-    assertValidImage(project.cover, project.slug, 'a cover');
+    if (project.cover.length === 0) {
+      throw new Error(`Project "${project.slug}" needs at least one cover.`);
+    }
+
+    for (const [index, cover] of project.cover.entries()) {
+      assertValidImage(cover, project.slug, `cover ${index + 1}`);
+
+      if (!cover.title.trim() || !cover.summary.trim()) {
+        throw new Error(
+          `Project "${project.slug}" needs complete copy for cover ${index + 1}.`,
+        );
+      }
+
+      for (const link of cover.links) {
+        if (!link.label.trim() || !link.href.trim()) {
+          throw new Error(
+            `Project "${project.slug}" has an incomplete cover link.`,
+          );
+        }
+      }
+    }
+
+    if (
+      project.coverAutoplay &&
+      (!Number.isFinite(project.coverAutoplay.delay) ||
+        project.coverAutoplay.delay <= 0)
+    ) {
+      throw new Error(
+        `Project "${project.slug}" needs a positive cover autoplay delay.`,
+      );
+    }
+
     assertValidImage(
       project.caseStudy.showcase.desktop,
       project.slug,

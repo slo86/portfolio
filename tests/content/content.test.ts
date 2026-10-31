@@ -9,6 +9,7 @@ import {
   getSkills,
 } from '../../src/lib/catalog';
 import { resolveSiteUrl, validateContent } from '../../src/lib/validation';
+import type { Project } from '../../src/types/content';
 
 const catalog = { projects, skills, categories, caseStudySlugs };
 
@@ -31,8 +32,14 @@ describe('authored portfolio content', () => {
     }
 
     for (const project of projects) {
+      for (const [index, cover] of project.cover.entries()) {
+        expect(
+          existsSync(new URL(`../../public${cover.src}`, import.meta.url)),
+          `${project.title} must have local cover ${index + 1}`,
+        ).toBe(true);
+      }
+
       for (const [label, image] of [
-        ['cover', project.cover],
         ['desktop showcase', project.caseStudy.showcase.desktop],
         ['mobile showcase', project.caseStudy.showcase.mobile],
       ] as const) {
@@ -44,12 +51,27 @@ describe('authored portfolio content', () => {
     }
   });
 
+  it('supports cover slides with independent copy, links, and autoplay', () => {
+    const [firstCover, secondCover] = projects[0].cover;
+
+    expect(firstCover.title).toBe('Forma');
+    expect(secondCover.title).toBe('Built with clarity.');
+    expect(secondCover.links[0]?.href).toBe('#results');
+    expect(projects[0].coverAutoplay).toEqual({
+      delay: 5000,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+    });
+  });
+
   it('returns projects in editorial order and handles an unknown slug', () => {
     expect(getProjects().map(({ slug }) => slug)).toEqual([
       'forma',
       'atlas',
       'fieldnotes',
       'shopify-theme',
+      'relay',
+      'lumen',
     ]);
     expect(getProjectBySlug('atlas')?.title).toBe('Atlas');
     expect(getProjectBySlug('missing-project')).toBeUndefined();
@@ -62,20 +84,25 @@ describe('authored portfolio content', () => {
       skillViews
         .find(({ id }) => id === 'postgres')
         ?.projects.map(({ href }) => href),
-    ).toEqual(['/projects/atlas']);
+    ).toEqual(['/projects/atlas', '/projects/relay']);
     expect(
       skillViews
         .find(({ id }) => id === 'figma')
         ?.projects.map(({ href }) => href),
-    ).toEqual(['/projects/atlas', '/projects/fieldnotes']);
+    ).toEqual([
+      '/projects/atlas',
+      '/projects/fieldnotes',
+      '/projects/relay',
+      '/projects/lumen',
+    ]);
     expect(
       skillViews.find(({ id }) => id === 'typescript')?.projects,
-    ).toHaveLength(4);
+    ).toHaveLength(6);
     expect(
       skillViews
         .find(({ id }) => id === 'playwright')
         ?.projects.map(({ href }) => href),
-    ).toEqual(['/projects/shopify-theme']);
+    ).toEqual(['/projects/shopify-theme', '/projects/lumen']);
   });
 
   it('keeps sample project results explicitly illustrative', () => {
@@ -139,16 +166,48 @@ describe('content validation failures', () => {
 
   it('requires meaningful alternative text and valid image dimensions', () => {
     for (const cover of [
-      { ...projects[0].cover, alt: ' ' },
-      { ...projects[0].cover, width: 0 },
+      { ...projects[0].cover[0], alt: ' ' },
+      { ...projects[0].cover[0], width: 0 },
     ]) {
+      const changedCovers = [
+        cover,
+        ...projects[0].cover.slice(1),
+      ] as Project['cover'];
+
       expect(() =>
         validateContent({
           ...catalog,
-          projects: [{ ...projects[0], cover }, ...projects.slice(1)],
+          projects: [
+            { ...projects[0], cover: changedCovers },
+            ...projects.slice(1),
+          ],
         }),
       ).toThrow(/alt text and positive dimensions/i);
     }
+  });
+
+  it('requires complete slide copy and a positive autoplay delay', () => {
+    const coverWithoutTitle = { ...projects[0].cover[0], title: ' ' };
+
+    expect(() =>
+      validateContent({
+        ...catalog,
+        projects: [
+          { ...projects[0], cover: [coverWithoutTitle] },
+          ...projects.slice(1),
+        ],
+      }),
+    ).toThrow(/complete copy/i);
+
+    expect(() =>
+      validateContent({
+        ...catalog,
+        projects: [
+          { ...projects[0], coverAutoplay: { delay: 0 } },
+          ...projects.slice(1),
+        ],
+      }),
+    ).toThrow(/positive cover autoplay delay/i);
   });
 
   it('rejects measured results on sample projects', () => {

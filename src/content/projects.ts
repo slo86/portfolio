@@ -9,17 +9,44 @@ export const projects = [
       'A component toolkit for building consistent interfaces with clear, accessible documentation.',
     role: 'Concept direction · Interface architecture',
     period: 'Sample concept',
-    cover: {
-      src: '/images/forma.svg',
-      alt: 'Concept illustration of the Forma developer toolkit with a code panel and interface previews.',
-      width: 1200,
-      height: 800,
+    cover: [
+      {
+        src: '/images/forma.svg',
+        alt: 'Concept illustration of the Forma developer toolkit with a code panel and interface previews.',
+        width: 1200,
+        height: 800,
+        title: 'Forma',
+        summary:
+          'A component toolkit for building consistent interfaces with clear, accessible documentation.',
+        links: [
+          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
+          {
+            label: 'View source',
+            href: '#source-placeholder',
+            kind: 'source',
+          },
+        ],
+      },
+      {
+        src: '/images/projects/forma/showcase-desktop.webp',
+        alt: 'Forma component toolkit displayed on a laptop in a dark graphite studio.',
+        width: 1586,
+        height: 992,
+        title: 'Built with clarity.',
+        summary:
+          'Reusable patterns for a consistent, accessible component workflow.',
+        links: [
+          { label: 'View highlights', href: '#results', kind: 'demo' },
+          { label: 'Read overview', href: '#overview', kind: 'source' },
+        ],
+      },
+    ],
+    coverAutoplay: {
+      delay: 5000,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
     },
     skillIds: ['typescript', 'react', 'nextjs', 'css', 'nodejs', 'git'],
-    links: [
-      { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
-      { label: 'View source', href: '#source-placeholder', kind: 'source' },
-    ],
     order: 1,
     presentation: { size: 'wide', surface: 'dark' },
     caseStudy: {
@@ -57,12 +84,25 @@ export const projects = [
       'A focused analytics dashboard that turns operational data into a clearer story.',
     role: 'Concept direction · Data and interface design',
     period: 'Sample concept',
-    cover: {
-      src: '/images/atlas.svg',
-      alt: 'Concept illustration of the Atlas analytics dashboard with chart panels and a data table.',
-      width: 1200,
-      height: 800,
-    },
+    cover: [
+      {
+        src: '/images/atlas.svg',
+        alt: 'Concept illustration of the Atlas analytics dashboard with chart panels and a data table.',
+        width: 1200,
+        height: 800,
+        title: 'Atlas',
+        summary:
+          'A focused analytics dashboard that turns operational data into a clearer story.',
+        links: [
+          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
+          {
+            label: 'View source',
+            href: '#source-placeholder',
+            kind: 'source',
+          },
+        ],
+      },
+    ],
     skillIds: [
       'typescript',
       'react',
@@ -72,10 +112,6 @@ export const projects = [
       'postgres',
       'git',
       'figma',
-    ],
-    links: [
-      { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
-      { label: 'View source', href: '#source-placeholder', kind: 'source' },
     ],
     order: 2,
     presentation: { size: 'standard', surface: 'lavender' },
@@ -118,17 +154,26 @@ export const projects = [
       'An editorial concept built around calm reading and thoughtful long-form content.',
     role: 'Concept direction · Content architecture',
     period: 'Sample concept',
-    cover: {
-      src: '/images/fieldnotes.svg',
-      alt: 'Concept illustration of the Fieldnotes editorial website with an article layout and warm landscape artwork.',
-      width: 1200,
-      height: 800,
-    },
-    skillIds: ['typescript', 'react', 'nextjs', 'css', 'git', 'figma'],
-    links: [
-      { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
-      { label: 'View source', href: '#source-placeholder', kind: 'source' },
+    cover: [
+      {
+        src: '/images/fieldnotes.svg',
+        alt: 'Concept illustration of the Fieldnotes editorial website with an article layout and warm landscape artwork.',
+        width: 1200,
+        height: 800,
+        title: 'Fieldnotes',
+        summary:
+          'An editorial concept built around calm reading and thoughtful long-form content.',
+        links: [
+          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
+          {
+            label: 'View source',
+            href: '#source-placeholder',
+            kind: 'source',
+          },
+        ],
+      },
     ],
+    skillIds: ['typescript', 'react', 'nextjs', 'css', 'git', 'figma'],
     order: 3,
     presentation: { size: 'standard', surface: 'light' },
     caseStudy: {
@@ -166,17 +211,26 @@ export const projects = [
       'A flexible Shopify theme concept for modern commerce brands, designed around reusable sections and responsive storefronts.',
     role: 'Frontend engineering · Theme architecture',
     period: 'Sample concept',
-    cover: {
-      src: '/images/shopify-theme.png',
-      alt: 'Shopify theme concept showing responsive fashion and pet-accessory storefronts.',
-      width: 1672,
-      height: 941,
-    },
-    skillIds: ['typescript', 'css', 'liquid', 'vite', 'playwright'],
-    links: [
-      { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
-      { label: 'View source', href: '#source-placeholder', kind: 'source' },
+    cover: [
+      {
+        src: '/images/shopify-theme.png',
+        alt: 'Shopify theme concept showing responsive fashion and pet-accessory storefronts.',
+        width: 1672,
+        height: 941,
+        title: 'Shopify Theme Store',
+        summary:
+          'A flexible Shopify theme concept for modern commerce brands, designed around reusable sections and responsive storefronts.',
+        links: [
+          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
+          {
+            label: 'View source',
+            href: '#source-placeholder',
+            kind: 'source',
+          },
+        ],
+      },
     ],
+    skillIds: ['typescript', 'css', 'liquid', 'vite', 'playwright'],
     order: 4,
     presentation: { size: 'standard', surface: 'light' },
     caseStudy: {
@@ -199,9 +253,140 @@ export const projects = [
       resultsLabel: 'Illustrative targets',
       results: [
         { value: '90+', label: 'Lighthouse target', kind: 'target' },
-        { value: '<2.5s', label: 'LCP target', kind: 'target' },
+        { value: '2.5s', label: 'LCP target', kind: 'target' },
         { value: '100%', label: 'Responsive templates', kind: 'target' },
         { value: 'AA', label: 'Accessibility target', kind: 'target' },
+      ],
+    },
+    sample: true,
+  },
+  {
+    slug: 'relay',
+    title: 'Relay',
+    category: 'Collaboration workspace',
+    summary:
+      'A focused team workspace that brings project updates, priorities, and decisions into one clear view.',
+    role: 'Concept direction · Product interface design',
+    period: 'Sample concept',
+    cover: [
+      {
+        src: '/images/relay.svg',
+        alt: 'Concept illustration of the Relay collaboration workspace with a project board, activity feed, and priority cards.',
+        width: 1200,
+        height: 800,
+        title: 'Relay',
+        summary:
+          'A focused team workspace that brings project updates, priorities, and decisions into one clear view.',
+        links: [
+          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
+          {
+            label: 'View source',
+            href: '#source-placeholder',
+            kind: 'source',
+          },
+        ],
+      },
+    ],
+    skillIds: [
+      'typescript',
+      'react',
+      'nextjs',
+      'css',
+      'nodejs',
+      'postgres',
+      'git',
+      'figma',
+    ],
+    order: 5,
+    presentation: { size: 'standard', surface: 'dark' },
+    caseStudy: {
+      overview: { title: 'Team context,', accent: 'kept together.' },
+      outcome: 'Clearer coordination',
+      showcase: {
+        desktop: {
+          src: '/images/relay.svg',
+          alt: 'Relay collaboration workspace with a project board, activity feed, and priority cards.',
+          width: 1200,
+          height: 800,
+        },
+        mobile: {
+          src: '/images/relay.svg',
+          alt: 'Responsive concept view of the Relay collaboration workspace.',
+          width: 1200,
+          height: 800,
+        },
+      },
+      resultsLabel: 'Illustrative targets',
+      results: [
+        { value: '3', label: 'Core workspace views', kind: 'target' },
+        { value: '<2m', label: 'Update capture target', kind: 'target' },
+        { value: '100%', label: 'Keyboard workflow target', kind: 'target' },
+        { value: 'AA', label: 'Accessibility target', kind: 'target' },
+      ],
+    },
+    sample: true,
+  },
+  {
+    slug: 'lumen',
+    title: 'Lumen',
+    category: 'Event discovery platform',
+    summary:
+      'A calm event discovery concept that helps people browse, compare, and save local experiences.',
+    role: 'Concept direction · Experience design',
+    period: 'Sample concept',
+    cover: [
+      {
+        src: '/images/lumen.svg',
+        alt: 'Concept illustration of the Lumen event discovery platform with event cards, filters, and a city guide.',
+        width: 1200,
+        height: 800,
+        title: 'Lumen',
+        summary:
+          'A calm event discovery concept that helps people browse, compare, and save local experiences.',
+        links: [
+          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
+          {
+            label: 'View source',
+            href: '#source-placeholder',
+            kind: 'source',
+          },
+        ],
+      },
+    ],
+    skillIds: [
+      'typescript',
+      'react',
+      'nextjs',
+      'css',
+      'git',
+      'figma',
+      'playwright',
+    ],
+    order: 6,
+    presentation: { size: 'standard', surface: 'lavender' },
+    caseStudy: {
+      overview: { title: 'Local plans,', accent: 'easy to explore.' },
+      outcome: 'Calmer discovery',
+      showcase: {
+        desktop: {
+          src: '/images/lumen.svg',
+          alt: 'Lumen event discovery platform with event cards, filters, and a city guide.',
+          width: 1200,
+          height: 800,
+        },
+        mobile: {
+          src: '/images/lumen.svg',
+          alt: 'Responsive concept view of the Lumen event discovery platform.',
+          width: 1200,
+          height: 800,
+        },
+      },
+      resultsLabel: 'Illustrative targets',
+      results: [
+        { value: '3', label: 'Primary discovery paths', kind: 'target' },
+        { value: '<3', label: 'Steps to save an event', kind: 'target' },
+        { value: '100%', label: 'Responsive views target', kind: 'target' },
+        { value: 'AA', label: 'Contrast target', kind: 'target' },
       ],
     },
     sample: true,

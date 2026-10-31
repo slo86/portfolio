@@ -14,6 +14,8 @@ const caseStudyLoaders = {
   atlas: () => import('../content/case-studies/atlas.mdx'),
   fieldnotes: () => import('../content/case-studies/fieldnotes.mdx'),
   'shopify-theme': () => import('../content/case-studies/shopify-theme.mdx'),
+  relay: () => import('../content/case-studies/relay.mdx'),
+  lumen: () => import('../content/case-studies/lumen.mdx'),
 } satisfies Record<CaseStudySlug, () => Promise<{ default: MDXContent }>>;
 
 validateContent({ projects, skills, categories, caseStudySlugs });

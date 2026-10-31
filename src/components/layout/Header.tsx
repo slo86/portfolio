@@ -8,10 +8,21 @@ import { ArrowRight, CloseIcon, MenuIcon } from './Icons';
 import { Container } from './Container';
 
 const navigationItems = [
+  { href: '/#home', label: 'Home' },
   { href: '/#work', label: 'Work' },
-  { href: '/#skills', label: 'Skills' },
-  { href: '/#about', label: 'About' },
+  { href: '/#skills', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ] as const;
+
+const scrollLockKeys = new Set([
+  'ArrowDown',
+  'ArrowUp',
+  'End',
+  'Home',
+  'PageDown',
+  'PageUp',
+  ' ',
+]);
 
 type HeaderBootstrapWindow = Window & {
   __portfolioHeaderScrollCleanup?: () => void;
@@ -140,14 +151,45 @@ export function Header() {
   useEffect(() => {
     if (!isMenuOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
+    const lockedScrollX = window.scrollX;
+    const lockedScrollY = window.scrollY;
+    const root = document.documentElement;
+    const body = document.body;
+    const previousRootMinHeight = root.style.minHeight;
+    const previousBodyPosition = body.style.position;
+    const previousBodyTop = body.style.top;
+    const previousBodyRight = body.style.right;
+    const previousBodyLeft = body.style.left;
+    const previousBodyWidth = body.style.width;
+    const previousScrollLock = document.body.dataset.scrollLocked;
+    const lockedBodyWidth = body.getBoundingClientRect().width;
     const drawer = drawerRef.current;
     const focusableElements = drawer?.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled])',
     );
 
-    document.body.style.overflow = 'hidden';
+    root.style.minHeight = `${root.scrollHeight}px`;
+    body.style.position = 'fixed';
+    body.style.top = `${-lockedScrollY}px`;
+    body.style.right = 'auto';
+    body.style.left = `${-lockedScrollX}px`;
+    body.style.width = `${lockedBodyWidth}px`;
+    body.dataset.scrollLocked = 'true';
     focusableElements?.[0]?.focus();
+
+    const preventScroll = (event: Event) => event.preventDefault();
+    const restoreScrollPosition = () => {
+      if (
+        window.scrollX !== lockedScrollX ||
+        window.scrollY !== lockedScrollY
+      ) {
+        window.scrollTo({
+          left: lockedScrollX,
+          top: lockedScrollY,
+          behavior: 'instant',
+        });
+      }
+    };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -156,25 +198,66 @@ export function Header() {
         return;
       }
 
-      if (event.key !== 'Tab' || !focusableElements?.length) return;
+      if (event.key === 'Tab' && focusableElements?.length) {
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
 
-      const firstElement = focusableElements[0];
-      const lastElement = focusableElements[focusableElements.length - 1];
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement.focus();
+        }
+      }
 
-      if (event.shiftKey && document.activeElement === firstElement) {
+      const target = event.target;
+      const isEditableTarget =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        (target instanceof HTMLElement && target.isContentEditable);
+      const isButtonActivation =
+        event.key === ' ' && target instanceof HTMLButtonElement;
+
+      if (
+        scrollLockKeys.has(event.key) &&
+        !isEditableTarget &&
+        !isButtonActivation
+      ) {
         event.preventDefault();
-        lastElement.focus();
-      } else if (!event.shiftKey && document.activeElement === lastElement) {
-        event.preventDefault();
-        firstElement.focus();
       }
     };
 
     document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('scroll', restoreScrollPosition, { passive: true });
+    window.addEventListener('touchmove', preventScroll, { passive: false });
+    window.addEventListener('wheel', preventScroll, { passive: false });
 
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('scroll', restoreScrollPosition);
+      window.removeEventListener('touchmove', preventScroll);
+      window.removeEventListener('wheel', preventScroll);
+
+      root.style.minHeight = previousRootMinHeight;
+      body.style.position = previousBodyPosition;
+      body.style.top = previousBodyTop;
+      body.style.right = previousBodyRight;
+      body.style.left = previousBodyLeft;
+      body.style.width = previousBodyWidth;
+
+      if (previousScrollLock === undefined) {
+        delete body.dataset.scrollLocked;
+      } else {
+        body.dataset.scrollLocked = previousScrollLock;
+      }
+
+      window.scrollTo({
+        left: lockedScrollX,
+        top: lockedScrollY,
+        behavior: 'instant',
+      });
     };
   }, [isMenuOpen]);
 
@@ -211,66 +294,69 @@ export function Header() {
   };
 
   return (
-    <header
-      ref={headerRef}
-      suppressHydrationWarning
-      className={[
-        'site-header',
-        !isVisible && 'site-header--hidden',
-        isScrolled &&
-          'site-header--scrolled backdrop-blur-xl backdrop-saturate-125',
-        isHome && 'site-header--home',
-        isProject && 'site-header--project',
-      ]
-        .filter(Boolean)
-        .join(' ')}
-    >
-      <Container className="header-inner">
-        <Link
-          href="/"
-          className="wordmark"
-          aria-label={`${siteConfig.name}, home`}
-        >
-          <span className="wordmark-symbol" aria-hidden="true">
-            O.
-          </span>
-          <span className="wordmark-text">
-            <strong>{siteConfig.name}</strong>
-            <span>{siteConfig.role}</span>
-          </span>
-        </Link>
-        <nav aria-label="Main navigation" className="main-nav">
-          {navigationItems.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <Link className="header-cta" href="/#contact">
-          Let&apos;s talk <ArrowRight width="17" height="17" />
-        </Link>
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className="mobile-menu-toggle"
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-menu"
-          aria-label="Open menu"
-          onClick={openMenu}
-        >
-          <MenuIcon />
-          <span>Menu</span>
-        </button>
-      </Container>
+    <>
+      <header
+        ref={headerRef}
+        suppressHydrationWarning
+        className={[
+          'site-header',
+          !isVisible && 'site-header--hidden',
+          isScrolled &&
+            'site-header--scrolled backdrop-blur-xl backdrop-saturate-125',
+          isHome && 'site-header--home',
+          isProject && 'site-header--project',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        <Container className="header-inner">
+          <Link
+            href="/"
+            className="wordmark"
+            aria-label={`${siteConfig.name}, home`}
+          >
+            <span className="wordmark-symbol" aria-hidden="true">
+              O.
+            </span>
+            <span className="wordmark-text">
+              <strong>{siteConfig.name}</strong>
+              <span>{siteConfig.role}</span>
+            </span>
+          </Link>
+          <nav aria-label="Main navigation" className="main-nav">
+            {navigationItems.map((item) => (
+              <Link key={item.href} href={item.href}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <Link className="header-cta" href="/#contact">
+            Let&apos;s talk <ArrowRight width="17" height="17" />
+          </Link>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="mobile-menu-toggle"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            aria-label="Open menu"
+            onClick={openMenu}
+          >
+            <MenuIcon />
+            <span>Menu</span>
+          </button>
+        </Container>
+      </header>
       <div
         className="mobile-menu-layer"
         data-open={isMenuOpen}
+        data-lenis-prevent
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen}
       >
         <button
           type="button"
-          className="mobile-menu-backdrop backdrop-blur-sm"
+          className="mobile-menu-backdrop"
           aria-label="Close menu"
           onClick={closeMenuAndRestoreFocus}
         />
@@ -310,6 +396,6 @@ export function Header() {
           </Link>
         </div>
       </div>
-    </header>
+    </>
   );
 }

@@ -90,9 +90,27 @@ test('the mobile menu opens as a drawer and restores the page on close', async (
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  const lockedScrollY = await page.evaluate(() => window.scrollY);
+  const contentWidth = await page
+    .locator('.hero-inner')
+    .evaluate((element) => element.getBoundingClientRect().width);
+  const heroTypography = await page.evaluate(() => ({
+    descriptionFontSize: getComputedStyle(
+      document.querySelector<HTMLElement>('.hero-description')!,
+    ).fontSize,
+    titleFontSize: getComputedStyle(
+      document.querySelector<HTMLElement>('.hero h1')!,
+    ).fontSize,
+  }));
 
   const menuButton = page.getByRole('button', { name: 'Open menu' });
+  const menuLayer = page.locator('.mobile-menu-layer');
+  const menuBackdrop = page.locator('.mobile-menu-backdrop');
+
+  await expect(menuLayer).toHaveCSS('opacity', '1');
+  await expect(menuBackdrop).toHaveCSS('backdrop-filter', 'blur(0px)');
   await menuButton.click();
+  await expect(menuBackdrop).toHaveCSS('backdrop-filter', 'blur(4px)');
 
   const drawer = page.getByRole('dialog', { name: 'Menu' });
   await expect(drawer).toBeVisible();
@@ -101,14 +119,63 @@ test('the mobile menu opens as a drawer and restores the page on close', async (
   ).toBeVisible();
   await expect(drawer.getByRole('link', { name: "Let's talk" })).toBeVisible();
   await expect
+    .poll(() => page.evaluate(() => document.body.dataset.scrollLocked))
+    .toBe('true');
+  await expect
     .poll(() => page.evaluate(() => document.body.style.overflow))
-    .toBe('hidden');
+    .toBe('');
+  await expect
+    .poll(() => page.evaluate(() => document.body.style.position))
+    .toBe('fixed');
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.style.minHeight))
+    .not.toBe('');
+  await expect
+    .poll(() =>
+      page
+        .locator('.hero-inner')
+        .evaluate((element) => element.getBoundingClientRect().width),
+    )
+    .toBe(contentWidth);
+  await expect
+    .poll(() =>
+      page.evaluate(() => ({
+        descriptionFontSize: getComputedStyle(
+          document.querySelector<HTMLElement>('.hero-description')!,
+        ).fontSize,
+        titleFontSize: getComputedStyle(
+          document.querySelector<HTMLElement>('.hero h1')!,
+        ).fontSize,
+      })),
+    )
+    .toEqual(heroTypography);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document
+            .elementFromPoint(12, window.innerHeight / 2)
+            ?.closest('.mobile-menu-layer') !== null,
+      ),
+    )
+    .toBe(true);
+
+  await page.mouse.wheel(0, 500);
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBe(lockedScrollY);
 
   await drawer.getByRole('button', { name: 'Close menu' }).click();
 
+  await expect(menuBackdrop).toHaveCSS('backdrop-filter', 'blur(0px)', {
+    timeout: 250,
+  });
   await expect(drawer).toBeHidden();
   await expect(menuButton).toBeFocused();
   await expect
-    .poll(() => page.evaluate(() => document.body.style.overflow))
+    .poll(() => page.evaluate(() => document.body.dataset.scrollLocked))
+    .toBeUndefined();
+  await expect
+    .poll(() => page.evaluate(() => document.body.style.position))
     .toBe('');
 });

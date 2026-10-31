@@ -54,16 +54,7 @@ export function Hero() {
         >
           <span />
           Design minded · Engineering driven
-        </div>
-        <div className="hero-bottom">
-          <a
-            href="#work"
-            className="approach-cta"
-            data-reveal
-            data-reveal-delay="4"
-          >
-            View the projects <ArrowRight width="24" height="24" />
-          </a>
+          <span />
         </div>
       </div>
     </section>

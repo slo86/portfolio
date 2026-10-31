@@ -267,6 +267,10 @@
     padding: 28px 0 31px;
   }
 
+  .approach-step:first-child {
+    border-top: 0;
+  }
+
   .approach-step:last-child {
     padding-bottom: 0;
   }

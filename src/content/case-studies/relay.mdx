@@ -1,0 +1,36 @@
+**Sample concept.** Relay is an illustrative project created for this portfolio. It is not a released product or a client engagement, and the decisions below describe a proposed direction.
+
+### The problem
+
+Project context is often split between task boards, chat threads, meeting notes, and status documents. The work may be visible, but the reason behind a decision can still be difficult to find.
+
+Relay explores a compact workspace where priorities, recent decisions, and the next useful actions share one clear view.
+
+### Role and constraints
+
+The concept covers product framing, information architecture, and interface design for a small cross-functional team.
+
+- The main project state should be understandable at a glance.
+- Updates should be quick to add and easy to scan later.
+- The core workflow should remain available from the keyboard.
+- Notifications and external integrations are outside this concept's scope.
+
+### Architecture and decisions
+
+The proposed application uses server-rendered Next.js routes for project summaries and focused React components for filters and inline updates. PostgreSQL would keep projects, decisions, and updates in explicit relationships rather than hiding them inside a single activity stream.
+
+The home view gives each type of information a stable place: priorities on the left, active work in the center, and recent decisions on the right. This reduces the need to interpret an endless feed before finding what changed.
+
+### Interaction and accessibility
+
+Board columns use headings and ordered lists so their structure remains clear without drag-and-drop. Moving an item would also be available through a visible action menu. Status, urgency, and ownership use text labels in addition to color.
+
+Focus order follows the visual layout, and updating a card would return focus to the action that opened it. Reduced-motion preferences would disable decorative movement between states.
+
+### Result and next steps
+
+This concept produces an information model and interface direction, not a measured productivity result. The next step would be a prototype covering a project summary, one decision record, and the keyboard flow for updating priority.
+
+### Lessons to carry forward
+
+A collaboration tool becomes easier to trust when current state and decision history are treated as separate, equally important views. Clear labels and predictable structure matter more than adding another notification channel.

@@ -22,7 +22,7 @@ export function getSkills(): SkillView[] {
       .map((project) => ({
         title: project.title,
         href: `/projects/${project.slug}`,
-        thumbnail: project.cover,
+        thumbnail: project.cover[0],
       })),
   }));
 }

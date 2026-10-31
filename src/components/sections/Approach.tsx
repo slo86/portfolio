@@ -125,11 +125,11 @@ export function Approach() {
               data-reveal-delay={String(index + 1)}
             >
               <div className="approach-step-top">
-                <span className="approach-step-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
                 <span className="approach-step-icon">
                   <Icon />
+                </span>
+                <span className="approach-step-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
                 </span>
               </div>
               <h3>{title}</h3>

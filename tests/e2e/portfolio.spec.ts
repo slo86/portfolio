@@ -83,6 +83,40 @@ test('a project card opens its case study', async ({ page }) => {
   ).toBeVisible();
 });
 
+test('a project card reveals its second cover on hover when available', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  const formaCard = page.locator('a[href="/projects/forma"]').first();
+  const secondaryCover = formaCard.locator('.project-art-secondary');
+  const atlasCard = page.locator('a[href="/projects/atlas"]').first();
+
+  await expect(secondaryCover).toHaveCount(1);
+  await expect(atlasCard.locator('.project-art-secondary')).toHaveCount(0);
+  await expect(secondaryCover).toHaveCSS('opacity', '0');
+
+  await formaCard.hover();
+  await expect(secondaryCover).toHaveCSS('opacity', '1');
+});
+
+test('a project card keeps its hover state at the bottom edge', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  const formaCard = page.locator('a[href="/projects/forma"]').first();
+  const secondaryCover = formaCard.locator('.project-art-secondary');
+
+  await formaCard.scrollIntoViewIfNeeded();
+  await expect(formaCard).toHaveCSS('opacity', '1');
+  const box = await formaCard.boundingBox();
+  if (!box) throw new Error('The project card has no bounding box');
+
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 1);
+  await expect(secondaryCover).toHaveCSS('opacity', '1');
+});
+
 test('section copy and calls to action reveal as they enter the viewport', async ({
   page,
 }) => {
@@ -242,9 +276,6 @@ test('the shared project layout exposes its core sections and project links', as
   await expect(
     page.locator('.case-showcase .case-section-label'),
   ).toContainText('Visual showcase');
-  await expect(
-    page.getByText('Illustrative targets', { exact: true }),
-  ).toBeVisible();
   const projectLinks = page.getByLabel('Project links');
   await expect(projectLinks).toBeVisible();
   await expect(
@@ -259,6 +290,53 @@ test('the shared project layout exposes its core sections and project links', as
 
   await page.locator('#showcase').scrollIntoViewIfNeeded();
   await expect(page).toHaveURL(/#showcase$/);
+});
+
+test('project carousel controls and showcase slides follow their media layout', async ({
+  page,
+}) => {
+  await page.goto('/projects/forma');
+
+  const hero = await page.locator('.case-hero').boundingBox();
+  const nextHeroControl = page.getByRole('button', {
+    name: 'Next project cover',
+  });
+  await expect(nextHeroControl).toBeVisible();
+  const nextControl = await nextHeroControl.boundingBox();
+
+  expect(hero).not.toBeNull();
+  expect(nextControl).not.toBeNull();
+  expect(nextControl!.x + nextControl!.width / 2).toBeGreaterThan(
+    hero!.x + hero!.width * 0.75,
+  );
+  expect(nextControl!.y + nextControl!.height / 2).toBeGreaterThan(
+    hero!.y + hero!.height * 0.75,
+  );
+
+  const slideRatios = await page
+    .locator('.case-showcase-swiper .swiper-slide')
+    .evaluateAll((slides) =>
+      slides.map((slide) => {
+        const image = slide.querySelector('img');
+        const bounds = slide.getBoundingClientRect();
+
+        if (!(image instanceof HTMLImageElement)) {
+          throw new Error('Showcase slide is missing its image');
+        }
+
+        return {
+          image:
+            Number(image.getAttribute('width')) /
+            Number(image.getAttribute('height')),
+          slide: bounds.width / bounds.height,
+        };
+      }),
+    );
+
+  expect(slideRatios).toHaveLength(2);
+  for (const ratio of slideRatios) {
+    expect(ratio.slide).toBeCloseTo(ratio.image, 2);
+  }
 });
 
 test('project content remains available without client-side JavaScript', async ({

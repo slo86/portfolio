@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) notFound();
+  const primaryCover = project.cover[0];
   return {
     title: project.title,
     description: project.summary,
@@ -31,10 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       images: [
         {
-          url: project.cover.src,
-          width: project.cover.width,
-          height: project.cover.height,
-          alt: project.cover.alt,
+          url: primaryCover.src,
+          width: primaryCover.width,
+          height: primaryCover.height,
+          alt: primaryCover.alt,
         },
       ],
     },

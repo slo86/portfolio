@@ -15,6 +15,18 @@ export interface ProjectLink {
   kind: 'source' | 'demo';
 }
 
+export interface ProjectCover extends ProjectImage {
+  title: string;
+  summary: string;
+  links: readonly ProjectLink[];
+}
+
+export interface ProjectCoverAutoplay {
+  delay: number;
+  disableOnInteraction?: boolean;
+  pauseOnMouseEnter?: boolean;
+}
+
 export interface ProjectPresentation {
   size: 'wide' | 'standard';
   surface: 'dark' | 'light' | 'lavender';
@@ -54,9 +66,9 @@ export interface Project {
   summary: string;
   role: string;
   period: string;
-  cover: ProjectImage;
+  cover: readonly [ProjectCover, ...ProjectCover[]];
+  coverAutoplay?: ProjectCoverAutoplay;
   skillIds: readonly string[];
-  links: readonly ProjectLink[];
   order: number;
   presentation: ProjectPresentation;
   caseStudy: ProjectCaseStudy;
