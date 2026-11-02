@@ -1,7 +1,7 @@
 export const caseStudySlugs = [
   'vision-vpn',
-  'atlas',
-  'fieldnotes',
+  'range-rover-hmi',
+  'zoe-admin',
   'shopify-theme',
   'relay',
   'lumen',

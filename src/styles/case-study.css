@@ -511,7 +511,7 @@ body:has(.project-case-page) .footer-inner a:hover {
 }
 
 .case-showcase-carousel .case-showcase-swiper {
-  overflow: visible;
+  overflow: clip;
 }
 
 .case-showcase-swiper .swiper-wrapper {
@@ -542,7 +542,7 @@ body:has(.project-case-page) .footer-inner a:hover {
   border: 0;
   background: transparent;
   color: inherit;
-  cursor: inherit;
+  cursor: zoom-in;
 }
 
 .case-showcase-slide img {

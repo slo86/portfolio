@@ -75,6 +75,9 @@ describe('authored portfolio content', () => {
     expect(secondCover.title).toBe('Shopify Theme');
     expect(firstCover.src).not.toBe(secondCover.src);
     expect(secondCover.links[0]?.href).toBe('#demo-placeholder');
+    expect(
+      shopifyTheme.caseStudy.showcase.gallery?.map(({ src }) => src),
+    ).toEqual(expect.arrayContaining([firstCover.src, secondCover.src]));
 
     const visionVpn = projects.find((project) => project.slug === 'vision-vpn');
     expect(visionVpn?.cover).toHaveLength(1);
@@ -84,7 +87,7 @@ describe('authored portfolio content', () => {
       visionVpn && 'tagSkillIds' in visionVpn
         ? visionVpn.tagSkillIds
         : undefined,
-    ).toEqual(['docker', 'remnawave', 'portainer', 'grafana']);
+    ).toEqual(['docker', 'remnawave', 'portainer', 'grafana', 'git']);
     expect(
       visionVpn?.caseStudy.showcase.gallery?.map(({ src }) => src),
     ).toEqual([
@@ -95,18 +98,57 @@ describe('authored portfolio content', () => {
       '/images/projects/vision-vpn/mobile-locations.png',
       '/images/projects/vision-vpn/telegram-bot.png',
     ]);
+
+    const rangeRoverHmi = projects.find(
+      (project) => project.slug === 'range-rover-hmi',
+    );
+    expect(rangeRoverHmi?.cover[0].src).toBe(
+      '/images/projects/range-rover-hmi/hero.webp',
+    );
+    expect(
+      rangeRoverHmi?.caseStudy.showcase.gallery?.map(({ src }) => src),
+    ).toEqual([
+      '/images/projects/range-rover-hmi/seat-climate.webp',
+      '/images/projects/range-rover-hmi/ventilation-modes.webp',
+      '/images/projects/range-rover-hmi/massage-modes.webp',
+    ]);
+
+    const zoeAdmin = projects.find((project) => project.slug === 'zoe-admin');
+    expect(zoeAdmin?.cover[0].src).toBe('/images/projects/zoe-admin/hero.webp');
+    expect(zoeAdmin?.caseStudy.showcase.gallery?.map(({ src }) => src)).toEqual(
+      [
+        '/images/projects/zoe-admin/hero.webp',
+        '/images/projects/zoe-admin/devices.webp',
+        '/images/projects/zoe-admin/users.webp',
+      ],
+    );
+    expect(zoeAdmin?.skillIds).toEqual([
+      'javascript',
+      'angularjs',
+      'express',
+      'css',
+      'git',
+    ]);
+    expect(zoeAdmin?.caseStudy.results[0]).toEqual({
+      value: '2,000+',
+      label: 'Cabins managed',
+      kind: 'measured',
+    });
+    expect(zoeAdmin?.sample).toBe(false);
   });
 
   it('returns projects in editorial order and handles an unknown slug', () => {
     expect(getProjects().map(({ slug }) => slug)).toEqual([
       'shopify-theme',
       'vision-vpn',
-      'atlas',
-      'fieldnotes',
+      'range-rover-hmi',
+      'zoe-admin',
       'relay',
       'lumen',
     ]);
-    expect(getProjectBySlug('atlas')?.title).toBe('Atlas');
+    expect(getProjectBySlug('range-rover-hmi')?.title).toBe(
+      'Range Rover Lower Touch Screen',
+    );
     expect(getProjectBySlug('missing-project')).toBeUndefined();
   });
 
@@ -117,21 +159,20 @@ describe('authored portfolio content', () => {
       skillViews
         .find(({ id }) => id === 'postgres')
         ?.projects.map(({ href }) => href),
-    ).toEqual(['/projects/vision-vpn', '/projects/atlas', '/projects/relay']);
+    ).toEqual(['/projects/vision-vpn', '/projects/relay']);
     expect(
       skillViews
         .find(({ id }) => id === 'figma')
         ?.projects.map(({ href }) => href),
-    ).toEqual([
-      '/projects/vision-vpn',
-      '/projects/atlas',
-      '/projects/fieldnotes',
-      '/projects/relay',
-      '/projects/lumen',
-    ]);
+    ).toEqual(['/projects/vision-vpn', '/projects/relay', '/projects/lumen']);
     expect(
       skillViews.find(({ id }) => id === 'typescript')?.projects,
-    ).toHaveLength(5);
+    ).toHaveLength(3);
+    expect(
+      skillViews
+        .find(({ id }) => id === 'angularjs')
+        ?.projects.map(({ href }) => href),
+    ).toEqual(['/projects/zoe-admin']);
     expect(
       skillViews
         .find(({ id }) => id === 'playwright')
@@ -140,7 +181,7 @@ describe('authored portfolio content', () => {
   });
 
   it('keeps sample project results explicitly illustrative', () => {
-    for (const project of projects) {
+    for (const project of projects.filter(({ sample }) => sample)) {
       expect(project.caseStudy.results).toHaveLength(4);
       expect(project.caseStudy.resultsLabel).toBe('Illustrative targets');
       expect(
@@ -245,8 +286,8 @@ describe('content validation failures', () => {
   });
 
   it('rejects measured results on sample projects', () => {
-    const sampleProject = projects.find((project) => project.slug === 'atlas');
-    if (!sampleProject) throw new Error('Atlas project is missing');
+    const sampleProject = projects.find((project) => project.slug === 'relay');
+    if (!sampleProject) throw new Error('Relay project is missing');
 
     const measuredResult = {
       ...sampleProject.caseStudy.results[0],

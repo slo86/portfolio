@@ -45,7 +45,7 @@ export const projects = [
         ],
       },
     ],
-    skillIds: ['typescript', 'css', 'liquid', 'vite', 'playwright'],
+    skillIds: ['typescript', 'scss', 'liquid', 'vite', 'playwright', 'git'],
     order: 1,
     presentation: { size: 'standard', surface: 'light' },
     caseStudy: {
@@ -66,6 +66,12 @@ export const projects = [
         },
         gallery: [
           {
+            src: '/images/tiles-theme.png',
+            alt: 'Tiles pet-accessory Shopify theme displayed on a laptop and phone against an orange studio backdrop.',
+            width: 1672,
+            height: 941,
+          },
+          {
             src: '/images/projects/shopify-theme/tiles-storefront-overview.webp',
             alt: 'Tiles pet-accessory storefront with hero, collections, stories, and product imagery.',
             width: 1600,
@@ -82,6 +88,12 @@ export const projects = [
             alt: 'Tiles Shopify theme product grids, shoppable dog gallery, promotion, and cart page.',
             width: 1600,
             height: 1200,
+          },
+          {
+            src: '/images/bricks-theme.png',
+            alt: 'Bricks fashion Shopify theme displayed on a laptop and phone against a dark green studio backdrop.',
+            width: 1672,
+            height: 941,
           },
           {
             src: '/images/projects/shopify-theme/bricks-commerce-controls.webp',
@@ -146,7 +158,7 @@ export const projects = [
       'git',
       'figma',
     ],
-    tagSkillIds: ['docker', 'remnawave', 'portainer', 'grafana'],
+    tagSkillIds: ['docker', 'remnawave', 'portainer', 'grafana', 'git'],
     order: 2,
     presentation: { size: 'wide', surface: 'dark' },
     caseStudy: {
@@ -215,131 +227,153 @@ export const projects = [
     sample: false,
   },
   {
-    slug: 'atlas',
-    title: 'Atlas',
-    category: 'Analytics platform',
+    slug: 'range-rover-hmi',
+    title: 'Range Rover Lower Touch Screen',
+    category: 'Automotive HMI',
     summary:
-      'A focused analytics dashboard that turns operational data into a clearer story.',
-    role: 'Concept direction · Data and interface design',
-    period: 'Sample concept',
+      'A lower-screen interface concept that keeps climate, seating, and vehicle comfort controls clear at a glance.',
+    role: 'HMI concept · Interaction design',
+    period: 'Interface concept',
     cover: [
       {
-        src: '/images/atlas.svg',
-        alt: 'Concept illustration of the Atlas analytics dashboard with chart panels and a data table.',
-        width: 1200,
-        height: 800,
-        title: 'Atlas',
+        src: '/images/projects/range-rover-hmi/hero.webp',
+        alt: 'Range Rover lower touchscreen concept with dual-zone seat climate controls integrated into a dark center console.',
+        width: 1672,
+        height: 941,
+        title: 'Range Rover Lower Touch Screen',
         summary:
-          'A focused analytics dashboard that turns operational data into a clearer story.',
+          'Climate, seating, and comfort controls shaped for quick recognition and confident use.',
         links: [
-          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
-          {
-            label: 'View source',
-            href: '#source-placeholder',
-            kind: 'source',
-          },
+          { label: 'View overview', href: '#overview', kind: 'demo' },
+          { label: 'View showcase', href: '#showcase', kind: 'source' },
         ],
       },
     ],
-    skillIds: [
-      'typescript',
-      'react',
-      'nextjs',
-      'css',
-      'nodejs',
-      'postgres',
-      'git',
-      'figma',
-    ],
+    skillIds: ['javascript', 'css', 'grunt', 'websocket', 'git'],
     order: 3,
-    presentation: { size: 'standard', surface: 'lavender' },
+    presentation: { size: 'standard', surface: 'dark' },
     caseStudy: {
-      overview: { title: 'Operational data,', accent: 'made clear.' },
-      outcome: 'Clearer reporting',
+      overview: { title: 'Everyday controls,', accent: 'within easy reach.' },
+      outcome: 'Glanceable comfort',
       showcase: {
         desktop: {
-          src: '/images/projects/atlas/showcase-desktop.webp',
-          alt: 'Atlas analytics dashboard displayed on a laptop in a dark graphite studio.',
-          width: 1586,
-          height: 992,
+          src: '/images/projects/range-rover-hmi/massage-modes.webp',
+          alt: 'Lower touchscreen concept showing two active seats and a menu of massage patterns.',
+          width: 1670,
+          height: 941,
         },
         mobile: {
-          src: '/images/projects/atlas/showcase-mobile.webp',
-          alt: 'Responsive Atlas analytics dashboard displayed on a phone in a dark graphite studio.',
-          width: 1086,
-          height: 1448,
+          src: '/images/projects/range-rover-hmi/ventilation-modes.webp',
+          alt: 'Lower touchscreen concept showing seat ventilation zones and massage-position controls.',
+          width: 1672,
+          height: 941,
         },
-      },
-      resultsLabel: 'Illustrative targets',
-      results: [
-        { value: '3', label: 'Priority KPI cards', kind: 'target' },
-        {
-          value: '100%',
-          label: 'Chart and table parity target',
-          kind: 'target',
-        },
-        { value: '<1s', label: 'Interaction target', kind: 'target' },
-        { value: 'AA', label: 'Accessibility target', kind: 'target' },
-      ],
-    },
-    sample: true,
-  },
-  {
-    slug: 'fieldnotes',
-    title: 'Fieldnotes',
-    category: 'Editorial website',
-    summary:
-      'An editorial concept built around calm reading and thoughtful long-form content.',
-    role: 'Concept direction · Content architecture',
-    period: 'Sample concept',
-    cover: [
-      {
-        src: '/images/fieldnotes.svg',
-        alt: 'Concept illustration of the Fieldnotes editorial website with an article layout and warm landscape artwork.',
-        width: 1200,
-        height: 800,
-        title: 'Fieldnotes',
-        summary:
-          'An editorial concept built around calm reading and thoughtful long-form content.',
-        links: [
-          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
+        gallery: [
           {
-            label: 'View source',
-            href: '#source-placeholder',
-            kind: 'source',
+            src: '/images/projects/range-rover-hmi/seat-climate.webp',
+            alt: 'Lower touchscreen concept with independent red and blue seat climate zones.',
+            width: 1671,
+            height: 941,
+          },
+          {
+            src: '/images/projects/range-rover-hmi/ventilation-modes.webp',
+            alt: 'Lower touchscreen concept showing seat ventilation zones and massage-position controls.',
+            width: 1672,
+            height: 941,
+          },
+          {
+            src: '/images/projects/range-rover-hmi/massage-modes.webp',
+            alt: 'Lower touchscreen concept showing two active seats and a menu of massage patterns.',
+            width: 1670,
+            height: 941,
           },
         ],
       },
-    ],
-    skillIds: ['typescript', 'react', 'nextjs', 'css', 'git', 'figma'],
-    order: 4,
-    presentation: { size: 'standard', surface: 'light' },
-    caseStudy: {
-      overview: { title: 'Room for', accent: 'thought.' },
-      outcome: 'Calm reading',
-      showcase: {
-        desktop: {
-          src: '/images/projects/fieldnotes/showcase-desktop.webp',
-          alt: 'Fieldnotes editorial website displayed on a laptop in a dark graphite studio.',
-          width: 1586,
-          height: 992,
-        },
-        mobile: {
-          src: '/images/projects/fieldnotes/showcase-mobile.webp',
-          alt: 'Responsive Fieldnotes article displayed on a phone in a dark graphite studio.',
-          width: 1086,
-          height: 1448,
-        },
-      },
       resultsLabel: 'Illustrative targets',
       results: [
-        { value: '68ch', label: 'Reading measure', kind: 'target' },
-        { value: '3', label: 'Article formats', kind: 'target' },
-        { value: '0', label: 'Required client JS', kind: 'target' },
+        { value: '2', label: 'Independent seat zones', kind: 'target' },
+        { value: '<2s', label: 'Common-action target', kind: 'target' },
+        { value: '5', label: 'Massage modes explored', kind: 'target' },
         { value: 'AA', label: 'Contrast target', kind: 'target' },
       ],
     },
-    sample: true,
+    sample: false,
+  },
+  {
+    slug: 'zoe-admin',
+    title: 'Zoe Admin',
+    category: 'Cruise operations platform',
+    summary:
+      'An operations console for managing Zoe across 2,000+ cruise-ship cabins, with role-based access and speech-service telemetry.',
+    role: 'Admin application development · Team delivery',
+    period: 'Production platform',
+    cover: [
+      {
+        src: '/images/projects/zoe-admin/hero.webp',
+        alt: 'Zoe Admin dashboard on a laptop beside a Zoe cabin device, with a cruise ship visible through the window.',
+        width: 1671,
+        height: 941,
+        title: 'Zoe Admin',
+        summary:
+          "One control plane for 2,000+ cabins, protected by RBAC and connected to the infrastructure behind Zoe's speech experience.",
+        links: [
+          { label: 'View overview', href: '#overview', kind: 'demo' },
+          { label: 'See platform scope', href: '#results', kind: 'source' },
+        ],
+      },
+    ],
+    skillIds: ['javascript', 'angularjs', 'express', 'css', 'git'],
+    order: 4,
+    presentation: { size: 'standard', surface: 'dark' },
+    caseStudy: {
+      overview: {
+        title: 'Cabin operations,',
+        accent: 'in one command center.',
+      },
+      outcome: 'Unified operations console',
+      showcase: {
+        desktop: {
+          src: '/images/projects/zoe-admin/devices.webp',
+          alt: 'Zoe Admin device management screen with fleet status, filters, and cabin assignments.',
+          width: 1448,
+          height: 1086,
+        },
+        mobile: {
+          src: '/images/projects/zoe-admin/users.webp',
+          alt: 'Zoe Admin user management screen with crew and guest roles, account states, and cabin locations.',
+          width: 1448,
+          height: 1086,
+        },
+        gallery: [
+          {
+            src: '/images/projects/zoe-admin/hero.webp',
+            alt: 'Zoe Admin dashboard on a laptop beside a Zoe cabin device in a cruise-ship cabin.',
+            width: 1671,
+            height: 941,
+          },
+          {
+            src: '/images/projects/zoe-admin/devices.webp',
+            alt: 'Zoe Admin device management screen with fleet totals, operational states, search, and filters.',
+            width: 1448,
+            height: 1086,
+          },
+          {
+            src: '/images/projects/zoe-admin/users.webp',
+            alt: 'Zoe Admin user management screen listing crew and guest accounts with role and activity status.',
+            width: 1448,
+            height: 1086,
+          },
+        ],
+      },
+      resultsLabel: 'Platform scope',
+      results: [
+        { value: '2,000+', label: 'Cabins managed', kind: 'measured' },
+        { value: 'RBAC', label: 'Role-based access control', kind: 'measured' },
+        { value: 'TTS', label: 'Text-to-speech services', kind: 'measured' },
+        { value: 'STT', label: 'Speech-to-text services', kind: 'measured' },
+      ],
+    },
+    sample: false,
   },
 
   {

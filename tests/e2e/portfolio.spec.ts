@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 
 const projectSlugs = [
   'vision-vpn',
-  'atlas',
-  'fieldnotes',
+  'range-rover-hmi',
+  'zoe-admin',
   'shopify-theme',
 ] as const;
 
@@ -97,10 +97,10 @@ test('a project card reveals its second cover on hover when available', async ({
 
   const shopifyCard = page.locator('a[href="/projects/shopify-theme"]').first();
   const secondaryCover = shopifyCard.locator('.project-art-secondary');
-  const atlasCard = page.locator('a[href="/projects/atlas"]').first();
+  const hmiCard = page.locator('a[href="/projects/range-rover-hmi"]').first();
 
   await expect(secondaryCover).toHaveCount(1);
-  await expect(atlasCard.locator('.project-art-secondary')).toHaveCount(0);
+  await expect(hmiCard.locator('.project-art-secondary')).toHaveCount(0);
   await expect(secondaryCover).toHaveCSS('opacity', '0');
 
   await shopifyCard.hover();
@@ -343,10 +343,31 @@ test('project carousel controls and showcase slides follow their media layout', 
       }),
     );
 
-  expect(slideRatios).toHaveLength(6);
+  expect(slideRatios).toHaveLength(8);
   for (const ratio of slideRatios) {
     expect(ratio.slide).toBeCloseTo(ratio.image, 2);
   }
+});
+
+test('showcase slides stay clipped to the carousel viewport', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/projects/vision-vpn');
+
+  const carousel = page.locator('.case-showcase-swiper');
+  await carousel.scrollIntoViewIfNeeded();
+
+  const contentSpillsIntoRightGutter = await carousel.evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    const probeX = Math.min(window.innerWidth - 1, Math.ceil(bounds.right) + 1);
+    const probeY = bounds.top + bounds.height / 2;
+    const hit = document.elementFromPoint(probeX, probeY);
+
+    return hit !== null && element.contains(hit);
+  });
+
+  expect(contentSpillsIntoRightGutter).toBe(false);
 });
 
 test('showcase images open their original asset in an accessible preview', async ({
@@ -358,6 +379,7 @@ test('showcase images open their original asset in an accessible preview', async
     .getByRole('button', { name: /open image preview/i })
     .first();
   await previewButton.scrollIntoViewIfNeeded();
+  await expect(previewButton).toHaveCSS('cursor', 'zoom-in');
   await previewButton.focus();
   await page.keyboard.press('Enter');
 

@@ -11,8 +11,9 @@ import { validateContent } from './validation';
 
 const caseStudyLoaders = {
   'vision-vpn': () => import('../content/case-studies/vision-vpn.mdx'),
-  atlas: () => import('../content/case-studies/atlas.mdx'),
-  fieldnotes: () => import('../content/case-studies/fieldnotes.mdx'),
+  'range-rover-hmi': () =>
+    import('../content/case-studies/range-rover-hmi.mdx'),
+  'zoe-admin': () => import('../content/case-studies/zoe-admin.mdx'),
   'shopify-theme': () => import('../content/case-studies/shopify-theme.mdx'),
   relay: () => import('../content/case-studies/relay.mdx'),
   lumen: () => import('../content/case-studies/lumen.mdx'),

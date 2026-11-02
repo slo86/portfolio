@@ -10,6 +10,22 @@ export const categories = [
 
 export const skills = [
   {
+    id: 'javascript',
+    name: 'Javascript',
+    shortName: 'Js',
+    categoryId: 'frontend',
+    description:
+      'JavaScript is a scripting or programming language that allows you to implement complex features on web pages.',
+  },
+  {
+    id: 'angularjs',
+    name: 'AngularJS',
+    shortName: 'NG',
+    categoryId: 'frontend',
+    description:
+      'AngularJS supports structured administration interfaces with reusable views, services, and data-driven operational workflows.',
+  },
+  {
     id: 'typescript',
     name: 'TypeScript',
     shortName: 'TS',
@@ -42,12 +58,28 @@ export const skills = [
       'Responsive grids, readable typography, and accessible focus states turn a visual direction into an interface that adapts to different screens and input methods.',
   },
   {
+    id: 'scss',
+    name: 'SCSS',
+    shortName: 'SCSS',
+    categoryId: 'frontend',
+    description:
+      'Sass (short for syntactically awesome style sheets) is a preprocessor scripting language that is interpreted or compiled into Cascading Style Sheets (CSS).',
+  },
+  {
     id: 'nodejs',
     name: 'Node.js',
     shortName: 'JS',
     categoryId: 'backend',
     description:
-      'A JavaScript server environment for content tooling and data services. Vision VPN and Atlas illustrate where server-side work can stay separate from the browser interface.',
+      'A JavaScript server environment for content tooling and data services, keeping server-side work separate from the browser interface.',
+  },
+  {
+    id: 'express',
+    name: 'Express',
+    shortName: 'Ex',
+    categoryId: 'backend',
+    description:
+      'Express provides a focused Node.js application layer for APIs, authorization, and operational backend workflows.',
   },
   {
     id: 'postgres',
@@ -55,7 +87,7 @@ export const skills = [
     shortName: 'SQL',
     categoryId: 'backend',
     description:
-      'Relational data modeling provides an explicit structure for events and reporting. Atlas explores this approach as a proposed architecture, rather than a deployed service.',
+      'Relational data modeling provides an explicit structure for application events, service data, and reporting relationships.',
   },
   {
     id: 'remnawave',
@@ -111,7 +143,7 @@ export const skills = [
     shortName: 'Fi',
     categoryId: 'design',
     description:
-      'Interface exploration helps clarify hierarchy, layout, and interaction before implementation. Atlas and Fieldnotes show the kinds of decisions a design prototype would help test.',
+      'Interface exploration helps clarify hierarchy, layout, and interaction before implementation. The HMI and editorial concepts show the kinds of decisions a design prototype can help test.',
   },
   {
     id: 'liquid',
@@ -130,11 +162,27 @@ export const skills = [
       'Vite is a blazing fast frontend build tool powering the next generation of web applications.',
   },
   {
+    id: 'grunt',
+    name: 'Grunt',
+    shortName: 'ViGr',
+    categoryId: 'tooling',
+    description:
+      'Grunt is a JavaScript task runner, a tool used to automatically perform frequent tasks such as minification, compilation, unit testing, and linting.',
+  },
+  {
     id: 'playwright',
     name: 'Playwright',
     shortName: 'Pl',
     categoryId: 'testing',
     description:
       'Playwright enables reliable web automation for testing, scripting, and AI agents.',
+  },
+  {
+    id: 'websocket',
+    name: 'Websocket',
+    shortName: 'Ws',
+    categoryId: 'frontend',
+    description:
+      'WebSocket is a computer communications protocol, providing a bidirectional communication channel over a single Transmission Control Protocol (TCP) connection.',
   },
 ] as const satisfies readonly Skill[];

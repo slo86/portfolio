@@ -1,0 +1,31 @@
+Zoe Admin is the operational interface behind Zoe, a cabin voice assistant deployed across more than 2,000 rooms on a cruise ship. The platform brings device management, access control, and speech-service infrastructure into a single workspace for the teams responsible for the experience.
+
+### The problem
+
+Operating a voice assistant at cruise-ship scale means looking after far more than an individual device. Teams need to manage Zoe units across thousands of cabins while also understanding the health of the servers that support the voice experience.
+
+Those servers run trained models for both text-to-speech and speech-to-text processing. Zoe Admin makes the device estate and its supporting infrastructure visible in one place, while role-based access control keeps administrative capabilities aligned with each team member's responsibilities.
+
+### Role and collaboration
+
+I worked on the administration application as part of the product team. My contribution focused on developing the interface and the workflows used to operate Zoe; the platform itself was a shared team effort rather than a solo project.
+
+The application combined an AngularJS frontend with Express services running on Node.js. That stack supported an operations-focused interface without separating cabin management, user access, and server visibility into disconnected tools.
+
+### Platform architecture
+
+The admin experience had to connect two operational layers. The first was the fleet of Zoe devices installed across more than 2,000 cabins. The second was the server infrastructure behind speech recognition and voice generation.
+
+AngularJS provided the structure for data-heavy administration views, while Express powered the server-side application layer. RBAC formed a core part of the product model, ensuring that access to administrative areas and actions followed defined roles.
+
+### Operational visibility
+
+Zoe Admin surfaced server metrics alongside cabin and device management. This gave the team a shared view of the environment supporting the assistant, including the systems running trained text-to-speech and speech-to-text models.
+
+Bringing these signals into the same admin application reduced the distance between a cabin-level issue and the infrastructure context needed to investigate it. The interface was designed as an operational command center rather than a collection of isolated dashboards.
+
+### Outcome
+
+The resulting platform supports the day-to-day management of Zoe across more than 2,000 cruise-ship cabins. It combines device operations, RBAC, and speech-service monitoring in one administration experience built by a cross-functional team.
+
+The project reinforced a principle that matters in complex internal products: the interface should expose the relationships between users, devices, and infrastructure without making operators reconstruct those relationships themselves.
