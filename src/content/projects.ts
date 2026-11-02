@@ -2,6 +2,118 @@ import type { Project } from '../types/content';
 
 export const projects = [
   {
+    slug: 'shopify-theme',
+    title: 'Shopify Theme',
+    category: 'E-commerce storefront',
+    summary:
+      'A flexible Shopify theme concept for modern commerce brands, designed around reusable sections and responsive storefronts.',
+    role: 'Frontend engineering · Theme architecture',
+    period: 'Sample concept',
+    cover: [
+      {
+        src: '/images/tiles-theme.png',
+        alt: 'Tiles pet-accessory Shopify theme displayed on a laptop and phone against an orange studio backdrop.',
+        width: 1672,
+        height: 941,
+        title: 'Shopify Theme',
+        summary:
+          'A flexible Shopify theme concept for modern commerce brands, designed around reusable sections and responsive storefronts.',
+        links: [
+          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
+          {
+            label: 'View source',
+            href: '#source-placeholder',
+            kind: 'source',
+          },
+        ],
+      },
+      {
+        src: '/images/bricks-theme.png',
+        alt: 'Bricks fashion Shopify theme displayed on a laptop and phone against a dark green studio backdrop.',
+        width: 1672,
+        height: 941,
+        title: 'Shopify Theme',
+        summary:
+          'A flexible Shopify theme concept for modern commerce brands, designed around reusable sections and responsive storefronts.',
+        links: [
+          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
+          {
+            label: 'View source',
+            href: '#source-placeholder',
+            kind: 'source',
+          },
+        ],
+      },
+    ],
+    skillIds: ['typescript', 'css', 'liquid', 'vite', 'playwright'],
+    order: 1,
+    presentation: { size: 'standard', surface: 'light' },
+    caseStudy: {
+      overview: { title: 'Built for modern', accent: 'brands.' },
+      outcome: 'Flexible commerce',
+      showcase: {
+        desktop: {
+          src: '/images/projects/shopify-theme/showcase-desktop.webp',
+          alt: 'Shopify storefront themes displayed on a laptop in a dark graphite studio.',
+          width: 1586,
+          height: 992,
+        },
+        mobile: {
+          src: '/images/projects/shopify-theme/showcase-mobile.webp',
+          alt: 'Responsive pet-accessory Shopify storefront displayed on a phone in a dark graphite studio.',
+          width: 1086,
+          height: 1448,
+        },
+        gallery: [
+          {
+            src: '/images/projects/shopify-theme/bricks-commerce-controls.webp',
+            alt: 'Bricks Shopify theme cart, product filters, discounts, and shipping controls.',
+            width: 1600,
+            height: 1200,
+          },
+          {
+            src: '/images/projects/shopify-theme/bricks-ai-shopping.webp',
+            alt: 'Bricks fashion storefront paired with an AI shopping assistant interface.',
+            width: 1600,
+            height: 1200,
+          },
+          {
+            src: '/images/projects/shopify-theme/bricks-storefront-sections.webp',
+            alt: 'Bricks Shopify theme product page and editorial collection sections.',
+            width: 1600,
+            height: 1200,
+          },
+          {
+            src: '/images/projects/shopify-theme/tiles-storefront-overview.webp',
+            alt: 'Tiles pet-accessory storefront with hero, collections, stories, and product imagery.',
+            width: 1600,
+            height: 1200,
+          },
+          {
+            src: '/images/projects/shopify-theme/tiles-cart-product.webp',
+            alt: 'Tiles Shopify theme cart drawer, complete-the-look feature, and product page.',
+            width: 1600,
+            height: 1200,
+          },
+          {
+            src: '/images/projects/shopify-theme/tiles-commerce-sections.webp',
+            alt: 'Tiles Shopify theme product grids, shoppable dog gallery, promotion, and cart page.',
+            width: 1600,
+            height: 1200,
+          },
+        ],
+      },
+      resultsLabel: 'Illustrative targets',
+      results: [
+        { value: '90+', label: 'Lighthouse target', kind: 'target' },
+        { value: '2.5s', label: 'LCP target', kind: 'target' },
+        { value: '100%', label: 'Responsive templates', kind: 'target' },
+        { value: 'AA', label: 'Accessibility target', kind: 'target' },
+      ],
+    },
+    sample: false,
+  },
+  {
     slug: 'forma',
     title: 'Forma',
     category: 'Developer toolkit',
@@ -47,7 +159,7 @@ export const projects = [
       pauseOnMouseEnter: true,
     },
     skillIds: ['typescript', 'react', 'nextjs', 'css', 'nodejs', 'git'],
-    order: 1,
+    order: 2,
     presentation: { size: 'wide', surface: 'dark' },
     caseStudy: {
       overview: { title: 'Built with', accent: 'clarity.' },
@@ -113,7 +225,7 @@ export const projects = [
       'git',
       'figma',
     ],
-    order: 2,
+    order: 3,
     presentation: { size: 'standard', surface: 'lavender' },
     caseStudy: {
       overview: { title: 'Operational data,', accent: 'made clear.' },
@@ -174,7 +286,7 @@ export const projects = [
       },
     ],
     skillIds: ['typescript', 'react', 'nextjs', 'css', 'git', 'figma'],
-    order: 3,
+    order: 4,
     presentation: { size: 'standard', surface: 'light' },
     caseStudy: {
       overview: { title: 'Room for', accent: 'thought.' },
@@ -203,63 +315,7 @@ export const projects = [
     },
     sample: true,
   },
-  {
-    slug: 'shopify-theme',
-    title: 'Shopify Theme Store',
-    category: 'E-commerce storefront',
-    summary:
-      'A flexible Shopify theme concept for modern commerce brands, designed around reusable sections and responsive storefronts.',
-    role: 'Frontend engineering · Theme architecture',
-    period: 'Sample concept',
-    cover: [
-      {
-        src: '/images/shopify-theme.png',
-        alt: 'Shopify theme concept showing responsive fashion and pet-accessory storefronts.',
-        width: 1672,
-        height: 941,
-        title: 'Shopify Theme Store',
-        summary:
-          'A flexible Shopify theme concept for modern commerce brands, designed around reusable sections and responsive storefronts.',
-        links: [
-          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
-          {
-            label: 'View source',
-            href: '#source-placeholder',
-            kind: 'source',
-          },
-        ],
-      },
-    ],
-    skillIds: ['typescript', 'css', 'liquid', 'vite', 'playwright'],
-    order: 4,
-    presentation: { size: 'standard', surface: 'light' },
-    caseStudy: {
-      overview: { title: 'Built for modern', accent: 'brands.' },
-      outcome: 'Flexible commerce',
-      showcase: {
-        desktop: {
-          src: '/images/projects/shopify-theme/showcase-desktop.webp',
-          alt: 'Shopify storefront themes displayed on a laptop in a dark graphite studio.',
-          width: 1586,
-          height: 992,
-        },
-        mobile: {
-          src: '/images/projects/shopify-theme/showcase-mobile.webp',
-          alt: 'Responsive pet-accessory Shopify storefront displayed on a phone in a dark graphite studio.',
-          width: 1086,
-          height: 1448,
-        },
-      },
-      resultsLabel: 'Illustrative targets',
-      results: [
-        { value: '90+', label: 'Lighthouse target', kind: 'target' },
-        { value: '2.5s', label: 'LCP target', kind: 'target' },
-        { value: '100%', label: 'Responsive templates', kind: 'target' },
-        { value: 'AA', label: 'Accessibility target', kind: 'target' },
-      ],
-    },
-    sample: true,
-  },
+
   {
     slug: 'relay',
     title: 'Relay',

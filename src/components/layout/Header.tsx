@@ -320,7 +320,7 @@ export function Header() {
             </span>
             <span className="wordmark-text">
               <strong>{siteConfig.name}</strong>
-              <span>{siteConfig.role}</span>
+              <span>{siteConfig.tagline}</span>
             </span>
           </Link>
           <nav aria-label="Main navigation" className="main-nav">

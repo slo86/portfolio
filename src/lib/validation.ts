@@ -128,6 +128,16 @@ export function validateContent({
       'a mobile showcase image',
     );
 
+    for (const [index, image] of (
+      project.caseStudy.showcase.gallery ?? []
+    ).entries()) {
+      assertValidImage(
+        image,
+        project.slug,
+        `showcase gallery image ${index + 1}`,
+      );
+    }
+
     if (
       !project.caseStudy.overview.title.trim() ||
       !project.caseStudy.overview.accent.trim() ||

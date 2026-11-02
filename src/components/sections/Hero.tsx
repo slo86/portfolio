@@ -23,7 +23,7 @@ export function Hero() {
         <div className="hero-copy">
           <p className="hero-kicker" data-reveal>
             <span className="hero-rule" aria-hidden="true" />
-            Senior {siteConfig.role}{' '}
+            {siteConfig.role}{' '}
             <span className="hero-kicker-divider">/</span> 12+ years
           </p>
           <h1 id="hero-title" data-reveal data-reveal-delay="1">
@@ -53,7 +53,7 @@ export function Hero() {
           data-reveal-delay="4"
         >
           <span />
-          Design minded · Engineering driven
+          Product minded · Engineering driven
           <span />
         </div>
       </div>

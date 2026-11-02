@@ -49,6 +49,7 @@ export interface ProjectCaseStudy {
   showcase: {
     desktop: ProjectImage;
     mobile: ProjectImage;
+    gallery?: readonly [ProjectImage, ...ProjectImage[]];
   };
   resultsLabel: string;
   results: readonly [
@@ -108,6 +109,7 @@ export interface ContactLink {
 
 export interface SiteConfig {
   name: string;
+  tagline: string;
   role: string;
   description: string;
   language: string;

@@ -123,11 +123,13 @@ export function CaseStudyLayout({
         <div className="case-shell">
           <SectionLabel index="03">Visual showcase</SectionLabel>
           <CaseShowcaseCarousel
-            images={[
-              project.caseStudy.showcase.desktop,
-              project.caseStudy.showcase.mobile,
-              project.cover[0],
-            ]}
+            images={
+              project.caseStudy.showcase.gallery ?? [
+                project.caseStudy.showcase.desktop,
+                project.caseStudy.showcase.mobile,
+                project.cover[0],
+              ]
+            }
             projectTitle={project.title}
           />
         </div>
