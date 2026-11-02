@@ -1,5 +1,5 @@
 export const caseStudySlugs = [
-  'forma',
+  'vision-vpn',
   'atlas',
   'fieldnotes',
   'shopify-theme',

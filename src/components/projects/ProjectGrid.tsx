@@ -16,7 +16,9 @@ export function ProjectGrid({
           key={project.slug}
           project={project}
           index={index + 1}
-          skillNames={project.skillIds.map((id) => skillNames.get(id) ?? id)}
+          skillNames={(project.tagSkillIds ?? project.skillIds).map(
+            (id) => skillNames.get(id) ?? id,
+          )}
         />
       ))}
     </div>

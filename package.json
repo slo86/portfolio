@@ -24,7 +24,8 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "0.0.1",
-    "swiper": "14.4.0"
+    "swiper": "14.4.0",
+    "yet-another-react-lightbox": "3.33.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",

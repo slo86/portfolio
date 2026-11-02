@@ -1,7 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const projectSlugs = ['forma', 'atlas', 'fieldnotes', 'shopify-theme'] as const;
+const projectSlugs = [
+  'vision-vpn',
+  'atlas',
+  'fieldnotes',
+  'shopify-theme',
+] as const;
 
 test('Lenis enhances wheel scrolling after hydration', async ({ page }) => {
   await page.goto('/');
@@ -74,10 +79,12 @@ test('the homepage hash follows the active section while scrolling', async ({
 
 test('a project card opens its case study', async ({ page }) => {
   await page.goto('/');
-  await page.locator('a[href="/projects/forma"]').first().click();
+  await page.locator('a[href="/projects/vision-vpn"]').first().click();
 
-  await expect(page).toHaveURL('/projects/forma');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Forma');
+  await expect(page).toHaveURL('/projects/vision-vpn');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    'Vision VPN',
+  );
   await expect(
     page.getByRole('main').getByRole('heading', { level: 2 }).first(),
   ).toBeVisible();
@@ -88,15 +95,15 @@ test('a project card reveals its second cover on hover when available', async ({
 }) => {
   await page.goto('/');
 
-  const formaCard = page.locator('a[href="/projects/forma"]').first();
-  const secondaryCover = formaCard.locator('.project-art-secondary');
+  const shopifyCard = page.locator('a[href="/projects/shopify-theme"]').first();
+  const secondaryCover = shopifyCard.locator('.project-art-secondary');
   const atlasCard = page.locator('a[href="/projects/atlas"]').first();
 
   await expect(secondaryCover).toHaveCount(1);
   await expect(atlasCard.locator('.project-art-secondary')).toHaveCount(0);
   await expect(secondaryCover).toHaveCSS('opacity', '0');
 
-  await formaCard.hover();
+  await shopifyCard.hover();
   await expect(secondaryCover).toHaveCSS('opacity', '1');
 });
 
@@ -105,12 +112,12 @@ test('a project card keeps its hover state at the bottom edge', async ({
 }) => {
   await page.goto('/');
 
-  const formaCard = page.locator('a[href="/projects/forma"]').first();
-  const secondaryCover = formaCard.locator('.project-art-secondary');
+  const shopifyCard = page.locator('a[href="/projects/shopify-theme"]').first();
+  const secondaryCover = shopifyCard.locator('.project-art-secondary');
 
-  await formaCard.scrollIntoViewIfNeeded();
-  await expect(formaCard).toHaveCSS('opacity', '1');
-  const box = await formaCard.boundingBox();
+  await shopifyCard.scrollIntoViewIfNeeded();
+  await expect(shopifyCard).toHaveCSS('opacity', '1');
+  const box = await shopifyCard.boundingBox();
   if (!box) throw new Error('The project card has no bounding box');
 
   await page.mouse.move(box.x + box.width / 2, box.y + box.height - 1);
@@ -185,10 +192,13 @@ test('section copy and calls to action reveal as they enter the viewport', async
 test('project copy and calls to action reveal as they enter the viewport', async ({
   page,
 }) => {
-  await page.goto('/projects/forma');
+  await page.goto('/projects/vision-vpn');
 
-  const projectTitle = page.getByRole('heading', { level: 1, name: 'Forma' });
-  await expect(projectTitle).toHaveAttribute('data-reveal', '');
+  const projectTitle = page.getByRole('heading', {
+    level: 1,
+    name: 'Vision VPN',
+  });
+  await expect(projectTitle).toHaveAttribute('data-reveal', 'true');
   await expect
     .poll(() =>
       projectTitle.evaluate((element) =>
@@ -199,7 +209,7 @@ test('project copy and calls to action reveal as they enter the viewport', async
 
   const problemHeading = page.getByRole('heading', { name: 'The problem' });
   await problemHeading.scrollIntoViewIfNeeded();
-  await expect(problemHeading).toHaveAttribute('data-reveal', '');
+  await expect(problemHeading).toHaveAttribute('data-reveal', 'true');
   await expect
     .poll(() =>
       problemHeading.evaluate((element) =>
@@ -210,7 +220,7 @@ test('project copy and calls to action reveal as they enter the viewport', async
 
   const contactButton = page.getByRole('link', { name: "Let's talk" }).last();
   await contactButton.scrollIntoViewIfNeeded();
-  await expect(contactButton).toHaveAttribute('data-reveal', '');
+  await expect(contactButton).toHaveAttribute('data-reveal', 'true');
   await expect
     .poll(() =>
       contactButton.evaluate((element) =>
@@ -268,10 +278,10 @@ test('the shared project layout exposes its core sections and project links', as
   await page.goto('/projects/shopify-theme');
 
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Shopify Theme Store' }),
+    page.getByRole('heading', { level: 1, name: 'Shopify Theme' }),
   ).toBeVisible();
   await expect(
-    page.getByRole('main').getByText('02', { exact: true }),
+    page.getByRole('main').getByText('01', { exact: true }),
   ).toBeVisible();
   await expect(
     page.locator('.case-showcase .case-section-label'),
@@ -295,7 +305,7 @@ test('the shared project layout exposes its core sections and project links', as
 test('project carousel controls and showcase slides follow their media layout', async ({
   page,
 }) => {
-  await page.goto('/projects/forma');
+  await page.goto('/projects/shopify-theme');
 
   const hero = await page.locator('.case-hero').boundingBox();
   const nextHeroControl = page.getByRole('button', {
@@ -333,10 +343,33 @@ test('project carousel controls and showcase slides follow their media layout', 
       }),
     );
 
-  expect(slideRatios).toHaveLength(2);
+  expect(slideRatios).toHaveLength(6);
   for (const ratio of slideRatios) {
     expect(ratio.slide).toBeCloseTo(ratio.image, 2);
   }
+});
+
+test('showcase images open their original asset in an accessible preview', async ({
+  page,
+}) => {
+  await page.goto('/projects/vision-vpn');
+
+  const previewButton = page
+    .getByRole('button', { name: /open image preview/i })
+    .first();
+  await previewButton.scrollIntoViewIfNeeded();
+  await previewButton.focus();
+  await page.keyboard.press('Enter');
+
+  const lightbox = page.getByRole('dialog', { name: 'Lightbox' });
+  await expect(lightbox).toBeVisible();
+  await expect(
+    lightbox.locator('.yarl__slide_current .yarl__slide_image'),
+  ).toHaveAttribute('src', '/images/projects/vision-vpn/hero-v2.png');
+
+  await page.keyboard.press('Escape');
+  await expect(lightbox).toBeHidden();
+  await expect(previewButton).toBeFocused();
 });
 
 test('project content remains available without client-side JavaScript', async ({
@@ -346,7 +379,7 @@ test('project content remains available without client-side JavaScript', async (
   await page.goto('/projects/shopify-theme');
 
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Shopify Theme Store' }),
+    page.getByRole('heading', { level: 1, name: 'Shopify Theme' }),
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: /built for modern brands/i }),
@@ -388,7 +421,7 @@ for (const width of [320, 768, 1024, 1440]) {
   });
 }
 
-for (const path of ['/', '/projects/forma', '/projects/shopify-theme']) {
+for (const path of ['/', '/projects/vision-vpn', '/projects/shopify-theme']) {
   test(`${path} has no automatically detectable accessibility violations`, async ({
     page,
   }) => {

@@ -70,6 +70,7 @@ export interface Project {
   cover: readonly [ProjectCover, ...ProjectCover[]];
   coverAutoplay?: ProjectCoverAutoplay;
   skillIds: readonly string[];
+  tagSkillIds?: readonly string[];
   order: number;
   presentation: ProjectPresentation;
   caseStudy: ProjectCaseStudy;

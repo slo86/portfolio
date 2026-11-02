@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import type { Swiper as SwiperInstance } from 'swiper';
@@ -9,6 +10,20 @@ import 'swiper/css';
 import 'swiper/css/a11y';
 import { ArrowRight } from '@/components/layout/Icons';
 import type { ProjectImage } from '@/types/content';
+
+const loadShowcaseLightbox = () => import('./ShowcaseLightbox');
+
+const ShowcaseLightbox = dynamic(
+  () =>
+    loadShowcaseLightbox().then(({ ShowcaseLightbox: Lightbox }) => Lightbox),
+  { ssr: false },
+);
+
+function preloadShowcaseLightbox() {
+  if (typeof window !== 'undefined') {
+    void loadShowcaseLightbox();
+  }
+}
 
 export function CaseShowcaseCarousel({
   images,
@@ -21,6 +36,7 @@ export function CaseShowcaseCarousel({
     isBeginning: true,
     isEnd: images.length <= 1,
   });
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
   const swiperRef = useRef<SwiperInstance | null>(null);
   const updateEdges = (swiper: SwiperInstance) => {
     setEdges((current) => {
@@ -71,13 +87,27 @@ export function CaseShowcaseCarousel({
             style={{ aspectRatio: `${image.width} / ${image.height}` }}
           >
             <figure className="case-showcase-slide">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-                sizes="(max-width: 767px) calc(100vw - 32px), 88vw"
-              />
+              <button
+                type="button"
+                className="case-showcase-preview"
+                aria-label={`Open image preview: ${image.alt}`}
+                aria-haspopup="dialog"
+                onClick={() => {
+                  if (swiperRef.current?.allowClick !== false) {
+                    setPreviewIndex(index);
+                  }
+                }}
+                onFocus={preloadShowcaseLightbox}
+                onMouseEnter={preloadShowcaseLightbox}
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  sizes="(max-width: 767px) calc(100vw - 32px), 88vw"
+                />
+              </button>
             </figure>
           </SwiperSlide>
         ))}
@@ -105,6 +135,13 @@ export function CaseShowcaseCarousel({
           <ArrowRight width="20" height="20" />
         </button>
       </div>
+      {previewIndex !== null ? (
+        <ShowcaseLightbox
+          images={images}
+          index={previewIndex}
+          onClose={() => setPreviewIndex(null)}
+        />
+      ) : null}
     </div>
   );
 }

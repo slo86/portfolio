@@ -85,6 +85,14 @@ export function validateContent({
       }
     }
 
+    for (const tagSkillId of project.tagSkillIds ?? []) {
+      if (!project.skillIds.includes(tagSkillId)) {
+        throw new Error(
+          `Project "${project.slug}" uses tag skill "${tagSkillId}" outside its stack.`,
+        );
+      }
+    }
+
     if (project.cover.length === 0) {
       throw new Error(`Project "${project.slug}" needs at least one cover.`);
     }

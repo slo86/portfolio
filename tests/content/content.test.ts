@@ -48,28 +48,61 @@ describe('authored portfolio content', () => {
           `${project.title} must have a local ${label} image`,
         ).toBe(true);
       }
+
+      const gallery =
+        'gallery' in project.caseStudy.showcase
+          ? project.caseStudy.showcase.gallery
+          : [];
+
+      for (const [index, image] of gallery.entries()) {
+        expect(
+          existsSync(new URL(`../../public${image.src}`, import.meta.url)),
+          `${project.title} must have local gallery image ${index + 1}`,
+        ).toBe(true);
+      }
     }
   });
 
-  it('supports cover slides with independent copy, links, and autoplay', () => {
-    const [firstCover, secondCover] = projects[0].cover;
+  it('supports cover slides with independent copy and links', () => {
+    const shopifyTheme = projects.find(
+      (project) => project.slug === 'shopify-theme',
+    );
+    if (!shopifyTheme) throw new Error('Shopify Theme project is missing');
 
-    expect(firstCover.title).toBe('Forma');
-    expect(secondCover.title).toBe('Built with clarity.');
-    expect(secondCover.links[0]?.href).toBe('#results');
-    expect(projects[0].coverAutoplay).toEqual({
-      delay: 5000,
-      disableOnInteraction: false,
-      pauseOnMouseEnter: true,
-    });
+    const [firstCover, secondCover] = shopifyTheme.cover;
+
+    expect(firstCover.title).toBe('Shopify Theme');
+    expect(secondCover.title).toBe('Shopify Theme');
+    expect(firstCover.src).not.toBe(secondCover.src);
+    expect(secondCover.links[0]?.href).toBe('#demo-placeholder');
+
+    const visionVpn = projects.find((project) => project.slug === 'vision-vpn');
+    expect(visionVpn?.cover).toHaveLength(1);
+    expect(visionVpn?.cover[0].title).toBe('Vision VPN');
+    expect(visionVpn?.sample).toBe(false);
+    expect(
+      visionVpn && 'tagSkillIds' in visionVpn
+        ? visionVpn.tagSkillIds
+        : undefined,
+    ).toEqual(['docker', 'remnawave', 'portainer', 'grafana']);
+    expect(
+      visionVpn?.caseStudy.showcase.gallery?.map(({ src }) => src),
+    ).toEqual([
+      '/images/projects/vision-vpn/hero-v2.png',
+      '/images/projects/vision-vpn/subscription-details.png',
+      '/images/projects/vision-vpn/admin-overview.png',
+      '/images/projects/vision-vpn/portainer-stacks.png',
+      '/images/projects/vision-vpn/mobile-locations.png',
+      '/images/projects/vision-vpn/telegram-bot.png',
+    ]);
   });
 
   it('returns projects in editorial order and handles an unknown slug', () => {
     expect(getProjects().map(({ slug }) => slug)).toEqual([
-      'forma',
+      'shopify-theme',
+      'vision-vpn',
       'atlas',
       'fieldnotes',
-      'shopify-theme',
       'relay',
       'lumen',
     ]);
@@ -84,12 +117,13 @@ describe('authored portfolio content', () => {
       skillViews
         .find(({ id }) => id === 'postgres')
         ?.projects.map(({ href }) => href),
-    ).toEqual(['/projects/atlas', '/projects/relay']);
+    ).toEqual(['/projects/vision-vpn', '/projects/atlas', '/projects/relay']);
     expect(
       skillViews
         .find(({ id }) => id === 'figma')
         ?.projects.map(({ href }) => href),
     ).toEqual([
+      '/projects/vision-vpn',
       '/projects/atlas',
       '/projects/fieldnotes',
       '/projects/relay',
@@ -97,7 +131,7 @@ describe('authored portfolio content', () => {
     ]);
     expect(
       skillViews.find(({ id }) => id === 'typescript')?.projects,
-    ).toHaveLength(6);
+    ).toHaveLength(5);
     expect(
       skillViews
         .find(({ id }) => id === 'playwright')
@@ -211,19 +245,22 @@ describe('content validation failures', () => {
   });
 
   it('rejects measured results on sample projects', () => {
+    const sampleProject = projects.find((project) => project.slug === 'atlas');
+    if (!sampleProject) throw new Error('Atlas project is missing');
+
     const measuredResult = {
-      ...projects[0].caseStudy.results[0],
+      ...sampleProject.caseStudy.results[0],
       kind: 'measured' as const,
     };
     const changedProject = {
-      ...projects[0],
+      ...sampleProject,
       caseStudy: {
-        ...projects[0].caseStudy,
+        ...sampleProject.caseStudy,
         results: [
           measuredResult,
-          projects[0].caseStudy.results[1],
-          projects[0].caseStudy.results[2],
-          projects[0].caseStudy.results[3],
+          sampleProject.caseStudy.results[1],
+          sampleProject.caseStudy.results[2],
+          sampleProject.caseStudy.results[3],
         ] as const,
       },
     };
@@ -231,7 +268,9 @@ describe('content validation failures', () => {
     expect(() =>
       validateContent({
         ...catalog,
-        projects: [changedProject, ...projects.slice(1)],
+        projects: projects.map((project) =>
+          project.slug === sampleProject.slug ? changedProject : project,
+        ),
       }),
     ).toThrow(/cannot claim measured results/i);
   });

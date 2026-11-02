@@ -47,7 +47,7 @@ export const skills = [
     shortName: 'JS',
     categoryId: 'backend',
     description:
-      'A JavaScript server environment for content tooling and data services. Forma and Atlas illustrate where server-side work can stay separate from the browser interface.',
+      'A JavaScript server environment for content tooling and data services. Vision VPN and Atlas illustrate where server-side work can stay separate from the browser interface.',
   },
   {
     id: 'postgres',
@@ -58,12 +58,52 @@ export const skills = [
       'Relational data modeling provides an explicit structure for events and reporting. Atlas explores this approach as a proposed architecture, rather than a deployed service.',
   },
   {
+    id: 'remnawave',
+    name: 'Remnawave',
+    shortName: 'Rm',
+    categoryId: 'backend',
+    description:
+      'VPN infrastructure management for access provisioning, nodes, users, and subscription operations.',
+  },
+  {
+    id: 'telegram-bot',
+    name: 'Telegram Bot',
+    shortName: 'TG',
+    categoryId: 'backend',
+    description:
+      'A direct service channel for onboarding, subscription status, access instructions, and user notifications.',
+  },
+  {
     id: 'git',
     name: 'Git',
     shortName: 'Git',
     categoryId: 'tooling',
     description:
       'Versioned source and content support clear review and small, reversible changes. Each sample concept is designed around a repository-based workflow.',
+  },
+  {
+    id: 'docker',
+    name: 'Docker',
+    shortName: 'Do',
+    categoryId: 'tooling',
+    description:
+      'Containerized services provide repeatable deployment boundaries for application and infrastructure components.',
+  },
+  {
+    id: 'portainer',
+    name: 'Portainer',
+    shortName: 'Po',
+    categoryId: 'tooling',
+    description:
+      'Container operations and deployment management through a focused administration interface.',
+  },
+  {
+    id: 'grafana',
+    name: 'Grafana',
+    shortName: 'Gr',
+    categoryId: 'tooling',
+    description:
+      'Operational dashboards make service health, resource usage, and infrastructure signals easier to monitor.',
   },
   {
     id: 'figma',
