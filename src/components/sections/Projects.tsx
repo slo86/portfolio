@@ -1,8 +1,16 @@
 import { getProjects, getSkills } from '@/lib/content';
+import type { Dictionary } from '@/content/i18n';
+import type { Locale } from '@/lib/locales';
 import { ArrowRight } from '@/components/layout/Icons';
 import { ProjectGrid } from '@/components/projects/ProjectGrid';
 
-export function Projects() {
+export function Projects({
+  locale,
+  messages,
+}: {
+  locale: Locale;
+  messages: Dictionary['projects'];
+}) {
   return (
     <section
       id="work"
@@ -15,15 +23,14 @@ export function Projects() {
           <div className="projects-heading-main">
             <p className="projects-kicker" data-reveal>
               <span aria-hidden="true" />
-              Featured work
+              {messages.kicker}
             </p>
             <h2 id="work-title" data-reveal data-reveal-delay="1">
-              Selected <em>projects.</em>
+              {messages.title} <em>{messages.accent}</em>
             </h2>
           </div>
           <p className="projects-intro" data-reveal data-reveal-delay="2">
-            A collection of concept projects exploring useful products, clear
-            interfaces, and thoughtful engineering.
+            {messages.intro}
           </p>
           <a
             className="approach-cta"
@@ -31,10 +38,15 @@ export function Projects() {
             data-reveal
             data-reveal-delay="3"
           >
-            About my work <ArrowRight width="24" height="24" />
+            {messages.cta} <ArrowRight width="24" height="24" />
           </a>
         </header>
-        <ProjectGrid projects={getProjects()} skills={getSkills()} />
+        <ProjectGrid
+          projects={getProjects(locale)}
+          skills={getSkills(locale)}
+          locale={locale}
+          conceptProjectLabel={messages.conceptProject}
+        />
       </div>
     </section>
   );

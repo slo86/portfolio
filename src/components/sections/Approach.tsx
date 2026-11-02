@@ -1,4 +1,5 @@
 import { ArrowRight } from '@/components/layout/Icons';
+import type { Dictionary } from '@/content/i18n';
 import '../approach/approach.css';
 
 function UnderstandIcon() {
@@ -57,31 +58,14 @@ function CollaborateIcon() {
   );
 }
 
-const approachSteps = [
-  {
-    title: 'Understand',
-    description: 'Start with the problem and find the right path forward.',
-    Icon: UnderstandIcon,
-  },
-  {
-    title: 'Build',
-    description: 'Create clear, maintainable solutions with modern tools.',
-    Icon: BuildIcon,
-  },
-  {
-    title: 'Improve',
-    description: 'Measure, refine and scale what works.',
-    Icon: ImproveIcon,
-  },
-  {
-    title: 'Collaborate',
-    description:
-      'Work openly, share context and make better decisions together.',
-    Icon: CollaborateIcon,
-  },
+const approachIcons = [
+  UnderstandIcon,
+  BuildIcon,
+  ImproveIcon,
+  CollaborateIcon,
 ] as const;
 
-export function Approach() {
+export function Approach({ messages }: { messages: Dictionary['approach'] }) {
   return (
     <section
       id="about"
@@ -94,17 +78,15 @@ export function Approach() {
           <div className="approach-heading-main">
             <p className="approach-kicker" data-reveal>
               <span aria-hidden="true" />
-              Approach
+              {messages.kicker}
             </p>
             <h2 id="approach-title" data-reveal data-reveal-delay="1">
-              From idea
-              <br /> to <em>impact.</em>
+              {messages.title}
+              <br /> <em>{messages.accent}</em>
             </h2>
           </div>
           <p className="approach-intro" data-reveal data-reveal-delay="2">
-            I care about the full picture — product, performance, scalability
-            and user experience. I enjoy turning complex problems into clear,
-            dependable experiences.
+            {messages.intro}
           </p>
           <a
             className="approach-cta"
@@ -112,30 +94,34 @@ export function Approach() {
             data-reveal
             data-reveal-delay="3"
           >
-            Let&apos;s talk <ArrowRight width="24" height="24" />
+            {messages.cta} <ArrowRight width="24" height="24" />
           </a>
         </header>
 
         <ol className="approach-steps">
-          {approachSteps.map(({ title, description, Icon }, index) => (
-            <li
-              className="approach-step"
-              key={title}
-              data-reveal
-              data-reveal-delay={String(index + 1)}
-            >
-              <div className="approach-step-top">
-                <span className="approach-step-icon">
-                  <Icon />
-                </span>
-                <span className="approach-step-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-              </div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </li>
-          ))}
+          {messages.steps.map(({ title, description }, index) => {
+            const Icon = approachIcons[index] ?? UnderstandIcon;
+
+            return (
+              <li
+                className="approach-step"
+                key={title}
+                data-reveal
+                data-reveal-delay={String(index + 1)}
+              >
+                <div className="approach-step-top">
+                  <span className="approach-step-icon">
+                    <Icon />
+                  </span>
+                  <span className="approach-step-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

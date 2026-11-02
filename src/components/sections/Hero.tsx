@@ -1,8 +1,14 @@
 import Image from 'next/image';
-import { siteConfig } from '@/content/site';
+import type { Dictionary } from '@/content/i18n';
 import { ArrowRight } from '@/components/layout/Icons';
 
-export function Hero() {
+export function Hero({
+  messages,
+  role,
+}: {
+  messages: Dictionary['hero'];
+  role: string;
+}) {
   return (
     <section
       id="home"
@@ -23,19 +29,18 @@ export function Hero() {
         <div className="hero-copy">
           <p className="hero-kicker" data-reveal>
             <span className="hero-rule" aria-hidden="true" />
-            {siteConfig.role}{' '}
-            <span className="hero-kicker-divider">/</span> 12+ years
+            {role} <span className="hero-kicker-divider">/</span>{' '}
+            {messages.experience}
           </p>
           <h1 id="hero-title" data-reveal data-reveal-delay="1">
-            Hello<span>.</span>
+            {messages.title}
+            <span>.</span>
           </h1>
           <p className="hero-description" data-reveal data-reveal-delay="2">
-            I turn complex ideas into simple, fast, and beautifully crafted
-            experiences.
+            {messages.description}
           </p>
           <p className="hero-detail" data-reveal data-reveal-delay="3">
-            Combining thoughtful design with solid engineering to create digital
-            products that look great, work flawlessly, and last.
+            {messages.detail}
           </p>
           <a
             href="#work"
@@ -43,7 +48,7 @@ export function Hero() {
             data-reveal
             data-reveal-delay="4"
           >
-            Explore my work <ArrowRight width="17" height="17" />
+            {messages.exploreWork} <ArrowRight width="17" height="17" />
           </a>
         </div>
         <div
@@ -53,7 +58,7 @@ export function Hero() {
           data-reveal-delay="4"
         >
           <span />
-          Product minded · Engineering driven
+          {messages.sideNote}
           <span />
         </div>
       </div>

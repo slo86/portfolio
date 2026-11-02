@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import { ArrowRight } from '@/components/layout/Icons';
+import type { Dictionary } from '@/content/i18n';
 import '../skills/skills.css';
 
-export function Skills() {
+export function Skills({ messages }: { messages: Dictionary['skills'] }) {
   return (
     <section
       id="skills"
@@ -15,16 +16,13 @@ export function Skills() {
           <div className="skills-intro">
             <p className="skills-kicker" data-reveal>
               <span aria-hidden="true" />
-              About my work
+              {messages.kicker}
             </p>
             <h2 id="skills-title" data-reveal data-reveal-delay="1">
-              More than <em>code.</em>
+              {messages.title} <em>{messages.accent}</em>
             </h2>
             <p className="skills-lede" data-reveal data-reveal-delay="2">
-              My approach focuses on clean architecture, scalable solutions, and
-              attention to detail — building reliable, maintainable products
-              that deliver real value, perform exceptionally, and evolve with
-              changing needs.
+              {messages.description}
             </p>
             <a
               className="skills-cta"
@@ -32,7 +30,7 @@ export function Skills() {
               data-reveal
               data-reveal-delay="3"
             >
-              LET’S TALK <ArrowRight width="25" height="25" />
+              {messages.cta} <ArrowRight width="25" height="25" />
             </a>
           </div>
 
@@ -43,12 +41,7 @@ export function Skills() {
               data-reveal
               data-reveal-delay="3"
             >
-              <span>
-                Tools,
-                <br />
-                technologies
-                <br />I use
-              </span>
+              <span>{messages.note}</span>
               <svg viewBox="0 0 70 70" fill="none">
                 <path
                   d="M10 5c4 26 16 39 44 41m0 0-13-10m13 10-11 9"
@@ -61,7 +54,7 @@ export function Skills() {
             </div>
             <Image
               src="/images/skills-mosaic-reference-v3.png"
-              alt="Layered technology tiles featuring React, TypeScript, Node.js, Vue, PostgreSQL, GitHub, Docker, OpenAI, Vite, Tailwind CSS and Linux."
+              alt={messages.imageAlt}
               width={1446}
               height={1088}
               sizes="(max-width: 680px) 120vw, (max-width: 1100px) 54vw, 58vw"

@@ -2,22 +2,27 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from '@/components/layout/Icons';
 import type { Project } from '@/types/content';
+import { localizePath, type Locale } from '@/lib/locales';
 
 export function ProjectCard({
   project,
   skillNames,
   index,
+  locale,
+  conceptProjectLabel,
 }: {
   project: Project;
   skillNames: readonly string[];
   index: number;
+  locale: Locale;
+  conceptProjectLabel: string;
 }) {
   const primaryCover = project.cover[0];
   const secondaryCover = project.cover[1];
 
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={localizePath(locale, `/projects/${project.slug}`)}
       className={`project-card project-${project.presentation.surface} project-${project.presentation.size}`}
       data-reveal
       data-reveal-delay={String(Math.min(index, 4))}
@@ -47,7 +52,7 @@ export function ProjectCard({
           {project.category}
         </span>
         {project.sample ? (
-          <span className="project-sample">Concept project</span>
+          <span className="project-sample">{conceptProjectLabel}</span>
         ) : null}
       </div>
       <div className="project-card-bottom">

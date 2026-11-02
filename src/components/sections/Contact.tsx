@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { ArrowUpRight } from '@/components/layout/Icons';
 import { siteConfig } from '@/content/site';
+import type { Dictionary } from '@/content/i18n';
 import type { ContactLinkKind } from '@/types/content';
 import '../contact/contact.css';
 
@@ -78,7 +79,7 @@ function ContactIcon({ kind }: { kind: ContactLinkKind }) {
   );
 }
 
-export function Contact() {
+export function Contact({ messages }: { messages: Dictionary['contact'] }) {
   return (
     <section
       id="contact"
@@ -99,24 +100,23 @@ export function Contact() {
         <header className="contact-copy">
           <p className="contact-kicker" data-reveal>
             <span aria-hidden="true" />
-            Contact
+            {messages.kicker}
           </p>
           <h2
             id="contact-title"
-            aria-label="Let's build something great."
+            aria-label={messages.titleAriaLabel}
             data-reveal
             data-reveal-delay="1"
           >
-            Let&apos;s build
-            <em>something great.</em>
+            {messages.title}
+            <em>{messages.accent}</em>
           </h2>
           <p className="contact-intro" data-reveal data-reveal-delay="2">
-            Have an interesting project, opportunity, or just want to say hello?
-            I&apos;d love to hear about it.
+            {messages.intro}
           </p>
         </header>
 
-        <ul className="contact-list" aria-label="Contact options">
+        <ul className="contact-list" aria-label={messages.optionsLabel}>
           {siteConfig.contactLinks.map((link, index) => (
             <li
               key={link.label}
@@ -138,8 +138,7 @@ export function Contact() {
         </ul>
 
         <p className="contact-note" data-reveal>
-          Good things start
-          <br /> with a conversation.
+          {messages.note}
         </p>
       </div>
     </section>

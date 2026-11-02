@@ -95,6 +95,17 @@
   background: var(--color-ink);
   color: #fff;
 }
+.site-header--home .header-language-switcher,
+.site-header--project .header-language-switcher {
+  --language-switcher-active-background: #f4f3f1;
+  --language-switcher-active-color: #111215;
+  border-color: rgb(255 255 255 / 42%);
+}
+.site-header:not(.site-header--home):not(.site-header--project)
+  .header-language-switcher {
+  --language-switcher-active-background: var(--color-ink);
+  --language-switcher-active-color: #fff;
+}
 .mobile-menu-toggle,
 .mobile-menu-layer {
   display: none;
@@ -255,6 +266,9 @@ body:has(.home-page) .header-cta:hover {
   .site-header .header-cta {
     display: none;
   }
+  .header-language-switcher {
+    display: none;
+  }
   .mobile-menu-toggle {
     display: inline-flex;
     min-height: 44px;
@@ -387,6 +401,13 @@ body:has(.home-page) .header-cta:hover {
     letter-spacing: 0.12em;
     text-decoration: none;
     text-transform: uppercase;
+  }
+  .mobile-language-switcher {
+    --language-switcher-active-background: #f4f3f1;
+    --language-switcher-active-color: #111215;
+    width: max-content;
+    margin-bottom: 18px;
+    border-color: rgb(255 255 255 / 30%);
   }
   .hero {
     min-height: 100svh;

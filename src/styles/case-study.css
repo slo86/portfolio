@@ -293,8 +293,7 @@ body:has(.project-case-page) .footer-inner a:hover {
 }
 
 .case-hero-controls .case-carousel-control {
-  animation: case-hero-copy-fade 620ms cubic-bezier(0.22, 1, 0.36, 1) 280ms
-    both;
+  animation: case-hero-copy-fade 620ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
 }
 
 .case-hero-controls .case-carousel-control:nth-child(2) {

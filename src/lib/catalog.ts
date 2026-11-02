@@ -1,27 +1,34 @@
 import { projects } from '../content/projects';
+import { localizeProjects } from '../content/project-translations';
 import { categories, skills } from '../content/skills';
+import { localizePath, type Locale } from './locales';
 import type { Project, SkillCategory, SkillView } from '../types/content';
 
 const orderedProjects: readonly Project[] = [...projects].sort(
   (a, b) => a.order - b.order,
 );
 
-export function getProjects(): readonly Project[] {
-  return orderedProjects;
+export function getProjects(locale: Locale = 'en'): readonly Project[] {
+  return localizeProjects(orderedProjects, locale);
 }
 
-export function getProjectBySlug(slug: string): Project | undefined {
-  return orderedProjects.find((project) => project.slug === slug);
+export function getProjectBySlug(
+  slug: string,
+  locale: Locale = 'en',
+): Project | undefined {
+  return getProjects(locale).find((project) => project.slug === slug);
 }
 
-export function getSkills(): SkillView[] {
+export function getSkills(locale: Locale = 'en'): SkillView[] {
+  const localizedProjects = getProjects(locale);
+
   return skills.map((skill) => ({
     ...skill,
-    projects: orderedProjects
+    projects: localizedProjects
       .filter((project) => project.skillIds.includes(skill.id))
       .map((project) => ({
         title: project.title,
-        href: `/projects/${project.slug}`,
+        href: localizePath(locale, `/projects/${project.slug}`),
         thumbnail: project.cover[0],
       })),
   }));

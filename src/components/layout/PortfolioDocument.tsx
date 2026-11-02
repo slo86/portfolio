@@ -1,7 +1,7 @@
-import type { Metadata } from 'next';
 import { Google_Sans_Flex } from 'next/font/google';
 import localFont from 'next/font/local';
-import { siteConfig } from '@/content/site';
+import type { Dictionary } from '@/content/i18n';
+import type { Locale } from '@/lib/locales';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
@@ -12,7 +12,7 @@ import '@/styles/projects.css';
 import '@/styles/case-study.css';
 
 const manrope = localFont({
-  src: '../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2',
+  src: '../../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2',
   variable: '--font-manrope',
   display: 'swap',
   weight: '200 800',
@@ -192,42 +192,23 @@ const revealBootScript = `
   })();
 `;
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: `${siteConfig.name} — ${siteConfig.role}`,
-    template: `%s — ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  alternates: { canonical: '/' },
-  openGraph: {
-    type: 'website',
-    title: `${siteConfig.name} — ${siteConfig.role}`,
-    description: siteConfig.description,
-    siteName: `${siteConfig.name} / Portfolio`,
-    locale: 'en_US',
-    url: '/',
-    images: [
-      {
-        url: '/images/og.svg',
-        width: 1200,
-        height: 630,
-        alt: 'Thoughtful code. Useful products.',
-      },
-    ],
-  },
-  twitter: { card: 'summary_large_image' },
-};
-
-export default function RootLayout({
+export function PortfolioDocument({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+  locale,
+  dictionary,
+}: Readonly<{
+  children: React.ReactNode;
+  locale: Locale;
+  dictionary: Dictionary;
+}>) {
   return (
     <html
-      lang={siteConfig.language}
+      lang={locale}
       data-scroll-behavior="smooth"
       className={`${manrope.variable} ${googleSansFlex.variable} reveal-ready`}
     >
+      {/* This shared component is the root document for both locale layouts. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: headerBootScript }} />
         <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
@@ -244,11 +225,19 @@ export default function RootLayout({
       <body id="top">
         <SmoothScroll />
         <a href="#main-content" className="skip-link">
-          Skip to content
+          {dictionary.skipToContent}
         </a>
-        <Header />
+        <Header
+          locale={locale}
+          messages={dictionary.header}
+          languageSwitcherLabel={dictionary.languageSwitcherLabel}
+        />
         {children}
-        <Footer />
+        <Footer
+          locale={locale}
+          messages={dictionary.footer}
+          languageSwitcherLabel={dictionary.languageSwitcherLabel}
+        />
       </body>
     </html>
   );

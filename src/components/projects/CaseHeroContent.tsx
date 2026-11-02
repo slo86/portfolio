@@ -1,12 +1,21 @@
 import { ArrowUpRight } from '@/components/layout/Icons';
+import type { Dictionary } from '@/content/i18n';
 import type { ProjectCover } from '@/types/content';
 
-function SectionLabel({ index, reveal }: { index: string; reveal: boolean }) {
+function SectionLabel({
+  index,
+  reveal,
+  label,
+}: {
+  index: string;
+  reveal: boolean;
+  label: string;
+}) {
   return (
     <p className="case-section-label" data-reveal={reveal || undefined}>
       <span>{index}</span>
       <span aria-hidden="true">/</span>
-      Project
+      {label}
     </p>
   );
 }
@@ -15,10 +24,12 @@ export function CaseHeroContent({
   cover,
   projectNumber,
   animate = false,
+  messages,
 }: {
   cover: ProjectCover;
   projectNumber: string;
   animate?: boolean;
+  messages: Dictionary['caseStudy'];
 }) {
   const reveal = !animate;
 
@@ -29,7 +40,11 @@ export function CaseHeroContent({
           animate ? 'case-hero-copy case-hero-copy--fade' : 'case-hero-copy'
         }
       >
-        <SectionLabel index={projectNumber} reveal={reveal} />
+        <SectionLabel
+          index={projectNumber}
+          reveal={reveal}
+          label={messages.project}
+        />
         <h1
           data-reveal={reveal || undefined}
           data-reveal-delay={reveal ? '1' : undefined}
@@ -44,7 +59,7 @@ export function CaseHeroContent({
           {cover.summary}
         </p>
         {cover.links.length > 0 ? (
-          <div className="case-links" aria-label="Project links">
+          <div className="case-links" aria-label={messages.projectLinks}>
             {cover.links.map((link, index) => (
               <a
                 key={`${link.kind}-${link.label}`}

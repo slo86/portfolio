@@ -29,6 +29,15 @@ describe('authored portfolio content', () => {
         ),
         `${slug} must have a case study file`,
       ).toBe(true);
+      expect(
+        existsSync(
+          new URL(
+            `../../src/content/case-studies/${slug}.ru.mdx`,
+            import.meta.url,
+          ),
+        ),
+        `${slug} must have a Russian case study file`,
+      ).toBe(true);
     }
 
     for (const project of projects) {
@@ -178,6 +187,20 @@ describe('authored portfolio content', () => {
         .find(({ id }) => id === 'playwright')
         ?.projects.map(({ href }) => href),
     ).toEqual(['/projects/shopify-theme', '/projects/lumen']);
+  });
+
+  it('localizes project copy and links without changing project identity', () => {
+    const englishProject = getProjectBySlug('vision-vpn', 'en');
+    const russianProject = getProjectBySlug('vision-vpn', 'ru');
+
+    expect(russianProject?.slug).toBe(englishProject?.slug);
+    expect(russianProject?.summary).not.toBe(englishProject?.summary);
+    expect(russianProject?.cover[0].links[0]?.label).toBe('Изучить сервис');
+    expect(
+      getSkills('ru')
+        .find(({ id }) => id === 'postgres')
+        ?.projects.map(({ href }) => href),
+    ).toEqual(['/ru/projects/vision-vpn', '/ru/projects/relay']);
   });
 
   it('keeps sample project results explicitly illustrative', () => {

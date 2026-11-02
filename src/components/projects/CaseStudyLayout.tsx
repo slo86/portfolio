@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import { ArrowRight } from '@/components/layout/Icons';
 import { SectionHashSync } from '@/components/layout/SectionHashSync';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
+import type { Dictionary } from '@/content/i18n';
+import { localizePath, type Locale } from '@/lib/locales';
 import type { Project, SkillView } from '@/types/content';
 import { CaseHeroContent } from './CaseHeroContent';
 import { CaseHeroSlideshow } from './CaseHeroSlideshow';
@@ -29,10 +31,14 @@ export function CaseStudyLayout({
   project,
   skills,
   children,
+  locale,
+  messages,
 }: {
   project: Project;
   skills: readonly SkillView[];
   children: ReactNode;
+  locale: Locale;
+  messages: Dictionary['caseStudy'];
 }) {
   const skillNames = new Map(skills.map((skill) => [skill.id, skill.name]));
   const stack = project.skillIds
@@ -41,10 +47,10 @@ export function CaseStudyLayout({
   const projectNumber = String(project.order).padStart(2, '0');
   const primaryCover = project.cover[0];
   const facts = [
-    { label: 'Role', value: project.role },
-    { label: 'Stack', value: stack },
-    { label: 'Period', value: project.period },
-    { label: 'Outcome', value: project.caseStudy.outcome },
+    { label: messages.facts.role, value: project.role },
+    { label: messages.facts.stack, value: stack },
+    { label: messages.facts.period, value: project.period },
+    { label: messages.facts.outcome, value: project.caseStudy.outcome },
   ] as const;
 
   return (
@@ -58,6 +64,7 @@ export function CaseStudyLayout({
             autoplay={project.coverAutoplay}
             projectNumber={projectNumber}
             projectTitle={project.title}
+            messages={messages}
           />
         ) : (
           <>
@@ -75,6 +82,7 @@ export function CaseStudyLayout({
             <CaseHeroContent
               cover={primaryCover}
               projectNumber={projectNumber}
+              messages={messages}
             />
           </>
         )}
@@ -83,7 +91,7 @@ export function CaseStudyLayout({
       <section
         id="details"
         className="case-facts-section"
-        aria-label="Project details"
+        aria-label={messages.details}
         data-hash-section
       >
         <div className="case-shell">
@@ -105,7 +113,7 @@ export function CaseStudyLayout({
       >
         <div className="case-shell case-overview-grid">
           <div className="case-overview-heading">
-            <SectionLabel index="02">Overview</SectionLabel>
+            <SectionLabel index="02">{messages.overview}</SectionLabel>
             <h2 data-reveal data-reveal-delay="1">
               {project.caseStudy.overview.title}{' '}
               <em>{project.caseStudy.overview.accent}</em>
@@ -121,7 +129,7 @@ export function CaseStudyLayout({
         data-hash-section
       >
         <div className="case-shell">
-          <SectionLabel index="03">Visual showcase</SectionLabel>
+          <SectionLabel index="03">{messages.showcase}</SectionLabel>
           <CaseShowcaseCarousel
             images={
               project.caseStudy.showcase.gallery ?? [
@@ -131,6 +139,7 @@ export function CaseStudyLayout({
               ]
             }
             projectTitle={project.title}
+            messages={messages}
           />
         </div>
       </section>
@@ -142,7 +151,7 @@ export function CaseStudyLayout({
       >
         <div className="case-shell">
           <div className="case-results-heading">
-            <SectionLabel index="04">Results</SectionLabel>
+            <SectionLabel index="04">{messages.results}</SectionLabel>
           </div>
           <dl className="case-results-grid">
             {project.caseStudy.results.map((result, index) => (
@@ -162,23 +171,22 @@ export function CaseStudyLayout({
 
       <section id="contact" className="case-contact" data-hash-section>
         <div className="case-shell">
-          <SectionLabel index="05">Let&apos;s talk</SectionLabel>
+          <SectionLabel index="05">{messages.letsTalk}</SectionLabel>
           <div className="case-contact-grid">
             <h2 data-reveal data-reveal-delay="1">
-              Let&apos;s build <em>something.</em>
+              {messages.contactTitle} <em>{messages.contactAccent}</em>
             </h2>
             <div className="case-contact-copy">
               <p data-reveal data-reveal-delay="2">
-                Have a project in mind or just want to say hello? I&apos;m
-                always up for a good conversation.
+                {messages.contactDescription}
               </p>
               <Link
                 className="case-contact-button"
-                href="/#contact"
+                href={`${localizePath(locale)}#contact`}
                 data-reveal
                 data-reveal-delay="3"
               >
-                Let&apos;s talk <ArrowRight width="17" height="17" />
+                {messages.contactButton} <ArrowRight width="17" height="17" />
               </Link>
             </div>
           </div>

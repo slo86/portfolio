@@ -3,16 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { Dictionary } from '@/content/i18n';
 import { siteConfig } from '@/content/site';
+import { localizePath, type Locale } from '@/lib/locales';
 import { ArrowRight, CloseIcon, MenuIcon } from './Icons';
 import { Container } from './Container';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
-const navigationItems = [
-  { href: '/#home', label: 'Home' },
-  { href: '/#work', label: 'Work' },
-  { href: '/#skills', label: 'About' },
-  { href: '/#contact', label: 'Contact' },
-] as const;
+type HeaderMessages = Dictionary['header'];
 
 const scrollLockKeys = new Set([
   'ArrowDown',
@@ -28,10 +26,26 @@ type HeaderBootstrapWindow = Window & {
   __portfolioHeaderScrollCleanup?: () => void;
 };
 
-export function Header() {
+export function Header({
+  locale,
+  messages,
+  languageSwitcherLabel,
+}: {
+  locale: Locale;
+  messages: HeaderMessages;
+  languageSwitcherLabel: string;
+}) {
   const pathname = usePathname();
-  const isHome = pathname === '/';
-  const isProject = pathname.startsWith('/projects/');
+  const homeHref = localizePath(locale);
+  const projectHref = localizePath(locale, '/projects/');
+  const isHome = pathname === homeHref;
+  const isProject = pathname.startsWith(projectHref);
+  const navigationItems = [
+    { href: `${homeHref}#home`, label: messages.links.home },
+    { href: `${homeHref}#work`, label: messages.links.work },
+    { href: `${homeHref}#skills`, label: messages.links.about },
+    { href: `${homeHref}#contact`, label: messages.links.contact },
+  ] as const;
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -311,27 +325,32 @@ export function Header() {
       >
         <Container className="header-inner">
           <Link
-            href="/"
+            href={homeHref}
             className="wordmark"
-            aria-label={`${siteConfig.name}, home`}
+            aria-label={messages.homeAriaLabel}
           >
             <span className="wordmark-symbol" aria-hidden="true">
               O.
             </span>
             <span className="wordmark-text">
               <strong>{siteConfig.name}</strong>
-              <span>{siteConfig.tagline}</span>
+              <span>{messages.tagline}</span>
             </span>
           </Link>
-          <nav aria-label="Main navigation" className="main-nav">
+          <nav aria-label={messages.mainNavigation} className="main-nav">
             {navigationItems.map((item) => (
               <Link key={item.href} href={item.href}>
                 {item.label}
               </Link>
             ))}
           </nav>
-          <Link className="header-cta" href="/#contact">
-            Let&apos;s talk <ArrowRight width="17" height="17" />
+          <LanguageSwitcher
+            locale={locale}
+            label={languageSwitcherLabel}
+            className="header-language-switcher"
+          />
+          <Link className="header-cta" href={`${homeHref}#contact`}>
+            {messages.letsTalk} <ArrowRight width="17" height="17" />
           </Link>
           <button
             ref={menuButtonRef}
@@ -339,11 +358,11 @@ export function Header() {
             className="mobile-menu-toggle"
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
-            aria-label="Open menu"
+            aria-label={messages.openMenu}
             onClick={openMenu}
           >
             <MenuIcon />
-            <span>Menu</span>
+            <span>{messages.menu}</span>
           </button>
         </Container>
       </header>
@@ -357,7 +376,7 @@ export function Header() {
         <button
           type="button"
           className="mobile-menu-backdrop"
-          aria-label="Close menu"
+          aria-label={messages.closeMenu}
           onClick={closeMenuAndRestoreFocus}
         />
         <div
@@ -366,20 +385,20 @@ export function Header() {
           className="mobile-menu-drawer"
           role="dialog"
           aria-modal="true"
-          aria-label="Menu"
+          aria-label={messages.menu}
         >
           <div className="mobile-menu-top">
-            <span>Navigation</span>
+            <span>{messages.navigation}</span>
             <button
               type="button"
               className="mobile-menu-close"
-              aria-label="Close menu"
+              aria-label={messages.closeMenu}
               onClick={closeMenuAndRestoreFocus}
             >
               <CloseIcon />
             </button>
           </div>
-          <nav aria-label="Mobile navigation" className="mobile-nav">
+          <nav aria-label={messages.mobileNavigation} className="mobile-nav">
             {navigationItems.map((item, index) => (
               <Link key={item.href} href={item.href} onClick={closeMenu}>
                 <span aria-hidden="true">0{index + 1}</span>
@@ -387,12 +406,17 @@ export function Header() {
               </Link>
             ))}
           </nav>
+          <LanguageSwitcher
+            locale={locale}
+            label={languageSwitcherLabel}
+            className="mobile-language-switcher"
+          />
           <Link
             className="mobile-menu-cta"
-            href="/#contact"
+            href={`${homeHref}#contact`}
             onClick={closeMenu}
           >
-            Let&apos;s talk <ArrowRight width="22" height="22" />
+            {messages.letsTalk} <ArrowRight width="22" height="22" />
           </Link>
         </div>
       </div>

@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/a11y';
 import { ArrowRight } from '@/components/layout/Icons';
+import type { Dictionary } from '@/content/i18n';
 import type { ProjectImage } from '@/types/content';
 
 const loadShowcaseLightbox = () => import('./ShowcaseLightbox');
@@ -28,9 +29,11 @@ function preloadShowcaseLightbox() {
 export function CaseShowcaseCarousel({
   images,
   projectTitle,
+  messages,
 }: {
   images: readonly ProjectImage[];
   projectTitle: string;
+  messages: Dictionary['caseStudy'];
 }) {
   const [edges, setEdges] = useState({
     isBeginning: true,
@@ -56,8 +59,8 @@ export function CaseShowcaseCarousel({
     <div className="case-showcase-carousel" data-reveal>
       <Swiper
         a11y={{
-          containerMessage: `${projectTitle} visual showcase`,
-          itemRoleDescriptionMessage: 'Showcase image',
+          containerMessage: `${projectTitle}: ${messages.visualShowcase}`,
+          itemRoleDescriptionMessage: messages.showcaseImage,
         }}
         className="case-showcase-swiper"
         breakpoints={{
@@ -90,7 +93,7 @@ export function CaseShowcaseCarousel({
               <button
                 type="button"
                 className="case-showcase-preview"
-                aria-label={`Open image preview: ${image.alt}`}
+                aria-label={`${messages.openImagePreview}: ${image.alt}`}
                 aria-haspopup="dialog"
                 onClick={() => {
                   if (swiperRef.current?.allowClick !== false) {
@@ -114,12 +117,12 @@ export function CaseShowcaseCarousel({
       </Swiper>
       <div
         className="case-showcase-controls"
-        aria-label="Visual showcase navigation"
+        aria-label={messages.showcaseNavigation}
       >
         <button
           type="button"
           className="case-carousel-control case-carousel-control--previous"
-          aria-label="Previous showcase image"
+          aria-label={messages.previousShowcaseImage}
           disabled={edges.isBeginning}
           onClick={() => swiperRef.current?.slidePrev()}
         >
@@ -128,7 +131,7 @@ export function CaseShowcaseCarousel({
         <button
           type="button"
           className="case-carousel-control"
-          aria-label="Next showcase image"
+          aria-label={messages.nextShowcaseImage}
           disabled={edges.isEnd}
           onClick={() => swiperRef.current?.slideNext()}
         >
@@ -140,6 +143,7 @@ export function CaseShowcaseCarousel({
           images={images}
           index={previewIndex}
           onClose={() => setPreviewIndex(null)}
+          messages={messages.lightbox}
         />
       ) : null}
     </div>

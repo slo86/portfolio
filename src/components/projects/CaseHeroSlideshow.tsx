@@ -9,6 +9,7 @@ import 'swiper/css';
 import 'swiper/css/a11y';
 import 'swiper/css/effect-fade';
 import { ArrowRight } from '@/components/layout/Icons';
+import type { Dictionary } from '@/content/i18n';
 import type { ProjectCover, ProjectCoverAutoplay } from '@/types/content';
 import { CaseHeroContent } from './CaseHeroContent';
 
@@ -32,11 +33,13 @@ export function CaseHeroSlideshow({
   autoplay,
   projectNumber,
   projectTitle,
+  messages,
 }: {
   covers: readonly [ProjectCover, ...ProjectCover[]];
   autoplay?: ProjectCoverAutoplay;
   projectNumber: string;
   projectTitle: string;
+  messages: Dictionary['caseStudy'];
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef<SwiperInstance | null>(null);
@@ -55,8 +58,8 @@ export function CaseHeroSlideshow({
     <>
       <Swiper
         a11y={{
-          containerMessage: `${projectTitle} project covers`,
-          itemRoleDescriptionMessage: 'Project cover',
+          containerMessage: `${projectTitle}: ${messages.covers}`,
+          itemRoleDescriptionMessage: messages.cover,
         }}
         autoplay={autoplayOptions}
         className="case-hero-media case-hero-swiper"
@@ -86,12 +89,12 @@ export function CaseHeroSlideshow({
       <div className="case-hero-shade" aria-hidden="true" />
       <div
         className="case-shell case-hero-controls"
-        aria-label="Project cover navigation"
+        aria-label={messages.coverNavigation}
       >
         <button
           type="button"
           className="case-carousel-control case-carousel-control--previous"
-          aria-label="Previous project cover"
+          aria-label={messages.previousCover}
           disabled={activeIndex === 0}
           onClick={() => swiperRef.current?.slidePrev()}
         >
@@ -100,7 +103,7 @@ export function CaseHeroSlideshow({
         <button
           type="button"
           className="case-carousel-control"
-          aria-label="Next project cover"
+          aria-label={messages.nextCover}
           disabled={activeIndex === covers.length - 1}
           onClick={() => swiperRef.current?.slideNext()}
         >
@@ -112,6 +115,7 @@ export function CaseHeroSlideshow({
         cover={activeCover}
         projectNumber={projectNumber}
         animate
+        messages={messages}
       />
     </>
   );
