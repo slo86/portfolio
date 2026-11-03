@@ -261,6 +261,10 @@ body:has(.project-case-page) .footer-inner a:hover {
   object-position: center;
 }
 
+.project-case-page[data-project='relay'] .case-hero-media img {
+  object-position: right center;
+}
+
 .case-hero-shade {
   position: absolute;
   z-index: 1;

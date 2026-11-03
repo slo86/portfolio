@@ -23,7 +23,7 @@ export function ProjectCard({
 
   return (
     <article
-      className={`project-card project-${project.presentation.surface} project-${project.presentation.size}`}
+      className={`project-card project-${project.slug} project-${project.presentation.surface} project-${project.presentation.size}`}
       data-reveal
       data-reveal-delay={String(Math.min(index, 4))}
     >

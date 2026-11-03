@@ -196,6 +196,9 @@ body:has(.home-page) .header-cta:hover {
   letter-spacing: -0.05em;
   line-height: 0.88;
 }
+html[lang='ru'] .hero h1 {
+  font-size: clamp(83.3px, 11.05vw, 221px);
+}
 .hero h1 span {
   color: #b5b6b8;
 }
@@ -207,6 +210,9 @@ body:has(.home-page) .header-cta:hover {
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.45;
+}
+html[lang='ru'] .hero-description {
+  font-size: clamp(18.9px, 1.8vw, 32.4px);
 }
 .hero-detail {
   max-width: 625px;
@@ -439,9 +445,15 @@ body:has(.home-page) .header-cta:hover {
     margin: 62px 0 28px;
     font-size: clamp(85px, 22vw, 150px);
   }
+  html[lang='ru'] .hero h1 {
+    font-size: clamp(72.25px, 18.7vw, 127.5px);
+  }
   .hero-description {
     max-width: 490px;
     font-size: clamp(20px, 5vw, 28px);
+  }
+  html[lang='ru'] .hero-description {
+    font-size: clamp(18px, 4.5vw, 25.2px);
   }
   .hero-detail {
     max-width: 470px;

@@ -42,6 +42,14 @@ export const skills = [
       'Small, composable components keep presentation separate from state. In these concepts, React connects reusable interface patterns with focused interactions.',
   },
   {
+    id: 'vue',
+    name: 'Vue',
+    shortName: 'Vue',
+    categoryId: 'frontend',
+    description:
+      'Vue provides a component-based foundation for responsive product interfaces and data-driven application workflows.',
+  },
+  {
     id: 'nextjs',
     name: 'Next.js',
     shortName: 'N',
@@ -106,6 +114,14 @@ export const skills = [
       'Relational data modeling provides an explicit structure for application events, service data, and reporting relationships.',
   },
   {
+    id: 'mongodb',
+    name: 'MongoDB',
+    shortName: 'MDB',
+    categoryId: 'backend',
+    description:
+      'MongoDB stores flexible application data for campaigns, profiles, responses, and operational product workflows.',
+  },
+  {
     id: 'remnawave',
     name: 'Remnawave',
     shortName: 'Rm',
@@ -136,6 +152,14 @@ export const skills = [
     categoryId: 'tooling',
     description:
       'Containerized services provide repeatable deployment boundaries for application and infrastructure components.',
+  },
+  {
+    id: 'cordova',
+    name: 'Cordova',
+    shortName: 'Co',
+    categoryId: 'tooling',
+    description:
+      'Cordova packages web technologies as cross-platform mobile applications for iOS and Android.',
   },
   {
     id: 'docker-swarm',

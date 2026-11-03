@@ -113,6 +113,10 @@
     transform 0.45s ease;
 }
 
+.project-card.project-relay .project-art img {
+  object-position: right center;
+}
+
 .project-art .project-art-secondary {
   opacity: 0;
 }

@@ -204,15 +204,20 @@ describe('authored portfolio content', () => {
       skillViews
         .find(({ id }) => id === 'postgres')
         ?.projects.map(({ href }) => href),
-    ).toEqual(['/projects/vision-vpn', '/projects/relay']);
+    ).toEqual(['/projects/vision-vpn']);
     expect(
       skillViews
         .find(({ id }) => id === 'figma')
         ?.projects.map(({ href }) => href),
-    ).toEqual(['/projects/vision-vpn', '/projects/relay', '/projects/lumen']);
+    ).toEqual(['/projects/vision-vpn', '/projects/lumen']);
     expect(
       skillViews.find(({ id }) => id === 'typescript')?.projects,
-    ).toHaveLength(3);
+    ).toHaveLength(2);
+    expect(
+      skillViews
+        .find(({ id }) => id === 'vue')
+        ?.projects.map(({ href }) => href),
+    ).toEqual(['/projects/relay']);
     expect(
       skillViews
         .find(({ id }) => id === 'angularjs')
@@ -236,7 +241,7 @@ describe('authored portfolio content', () => {
       getSkills('ru')
         .find(({ id }) => id === 'postgres')
         ?.projects.map(({ href }) => href),
-    ).toEqual(['/ru/projects/vision-vpn', '/ru/projects/relay']);
+    ).toEqual(['/ru/projects/vision-vpn']);
   });
 
   it('keeps sample project results explicitly illustrative', () => {
@@ -345,8 +350,8 @@ describe('content validation failures', () => {
   });
 
   it('rejects measured results on sample projects', () => {
-    const sampleProject = projects.find((project) => project.slug === 'relay');
-    if (!sampleProject) throw new Error('Relay project is missing');
+    const sampleProject = projects.find((project) => project.slug === 'lumen');
+    if (!sampleProject) throw new Error('Lumen project is missing');
 
     const measuredResult = {
       ...sampleProject.caseStudy.results[0],

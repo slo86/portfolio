@@ -45,7 +45,7 @@ export function CaseStudyLayout({
   ] as const;
 
   return (
-    <article className="project-case-page">
+    <article className="project-case-page" data-project={project.slug}>
       <SectionHashSync />
       <ScrollReveal />
       <header id="project" className="case-hero" data-hash-section>

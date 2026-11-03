@@ -7,7 +7,15 @@ test('renders English and Russian homepages with language alternatives', async (
   await page.goto('/');
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hello.');
+  const heroTitle = page.getByRole('heading', { level: 1 });
+  const heroDescription = page.locator('.hero-description');
+  await expect(heroTitle).toHaveText('Hello.');
+  const englishTitleSize = await heroTitle.evaluate((element) =>
+    Number.parseFloat(getComputedStyle(element).fontSize),
+  );
+  const englishDescriptionSize = await heroDescription.evaluate((element) =>
+    Number.parseFloat(getComputedStyle(element).fontSize),
+  );
   await expect(page.locator('link[hreflang="ru"]')).toHaveAttribute(
     'href',
     /\/ru$/,
@@ -20,7 +28,15 @@ test('renders English and Russian homepages with language alternatives', async (
 
   await expect(page).toHaveURL('/ru');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Привет.');
+  await expect(heroTitle).toHaveText('Привет.');
+  const russianTitleSize = await heroTitle.evaluate((element) =>
+    Number.parseFloat(getComputedStyle(element).fontSize),
+  );
+  const russianDescriptionSize = await heroDescription.evaluate((element) =>
+    Number.parseFloat(getComputedStyle(element).fontSize),
+  );
+  expect(russianTitleSize).toBeCloseTo(englishTitleSize * 0.85, 2);
+  expect(russianDescriptionSize).toBeCloseTo(englishDescriptionSize * 0.9, 2);
   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
     'href',
     /^https:\/\/example\.com\/?$/,
