@@ -1,13 +1,15 @@
 import Image from 'next/image';
 import type { Dictionary } from '@/content/i18n';
-import { ArrowRight } from '@/components/layout/Icons';
+import { ArrowRight, DownloadIcon } from '@/components/layout/Icons';
 
 export function Hero({
   messages,
   role,
+  cvUrl,
 }: {
   messages: Dictionary['hero'];
   role: string;
+  cvUrl?: string;
 }) {
   return (
     <section
@@ -42,14 +44,16 @@ export function Hero({
           <p className="hero-detail" data-reveal data-reveal-delay="3">
             {messages.detail}
           </p>
-          <a
-            href="#work"
-            className="header-cta hero-work-link"
-            data-reveal
-            data-reveal-delay="4"
-          >
-            {messages.exploreWork} <ArrowRight width="17" height="17" />
-          </a>
+          <div className="hero-actions" data-reveal data-reveal-delay="4">
+            <a href="#work" className="header-cta hero-work-link">
+              {messages.exploreWork} <ArrowRight width="17" height="17" />
+            </a>
+            {cvUrl ? (
+              <a className="hero-cv-link" href={cvUrl} download>
+                {messages.downloadCv} <DownloadIcon width="17" height="17" />
+              </a>
+            ) : null}
+          </div>
         </div>
         <div
           className="hero-side-note"

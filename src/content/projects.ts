@@ -8,7 +8,7 @@ export const projects = [
     summary:
       'A production Shopify theme built as a system of 200+ reusable components, with responsive Bricks and Tiles presets published in the Theme Store.',
     role: 'Frontend engineering · Theme architecture',
-    period: 'Published theme',
+    period: '2025-2026',
     cover: [
       {
         src: '/images/tiles-theme.png',
@@ -152,7 +152,7 @@ export const projects = [
     summary:
       'A subscription service that makes choosing, purchasing, and managing secure VPN access straightforward.',
     role: 'Product design · Full-stack engineering',
-    period: 'Independent project',
+    period: '2025',
     cover: [
       {
         src: '/images/projects/vision-vpn/hero-v2.png',
@@ -253,7 +253,7 @@ export const projects = [
     summary:
       'A lower-screen interface concept that keeps climate, seating, and vehicle comfort controls clear at a glance.',
     role: 'HMI concept · Interaction design',
-    period: 'Interface concept',
+    period: '2018',
     cover: [
       {
         src: '/images/projects/range-rover-hmi/hero.webp',
@@ -326,7 +326,7 @@ export const projects = [
     summary:
       'An admin dashboard for managing Zoe voice-assistant speakers and their supporting services across 2,000+ cruise-ship cabins.',
     role: 'Admin application development · Team delivery',
-    period: 'Production platform',
+    period: '2019-2020',
     cover: [
       {
         src: '/images/projects/zoe-admin/hero.webp',
@@ -415,7 +415,7 @@ export const projects = [
     summary:
       'A platform that helps brands place advertising with hundreds of bloggers and micro-influencers in just a few clicks.',
     role: 'Co-founder · Product strategy',
-    period: '2019-2020',
+    period: '2021',
     cover: [
       {
         src: '/images/projects/get-content/hero-v2.png',

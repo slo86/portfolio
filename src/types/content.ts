@@ -116,7 +116,7 @@ export interface SiteConfig {
   language: string;
   url: string;
   email?: string;
-  cvUrl?: string;
+  cvUrls?: Readonly<Record<'en' | 'ru', string>>;
   portrait?: ProjectImage;
   socialLinks: readonly { label: string; href: string }[];
   contactLinks: readonly ContactLink[];

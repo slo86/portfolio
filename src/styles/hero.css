@@ -221,8 +221,29 @@ html[lang='ru'] .hero-description {
   font-size: clamp(17px, 1.45vw, 2px);
   line-height: 1.65;
 }
-.hero-work-link {
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 30px;
   margin-top: 38px;
+}
+.hero-cv-link {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: opacity 180ms ease;
+}
+.hero-cv-link:hover {
+  opacity: 0.68;
 }
 .hero-side-note {
   position: absolute;
@@ -459,8 +480,14 @@ html[lang='ru'] .hero-description {
     max-width: 470px;
     font-size: 16px;
   }
-  .hero-work-link {
+  .hero-actions {
+    align-items: flex-start;
+    gap: 18px;
+    justify-content: flex-start;
     margin-top: 28px;
+  }
+  .hero-work-link {
+    margin-left: 0;
   }
   .hero-side-note {
     display: none;

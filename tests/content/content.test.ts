@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { caseStudySlugs } from '../../src/content/case-studies/registry';
 import { projects } from '../../src/content/projects';
 import { categories, skills } from '../../src/content/skills';
+import { siteConfig } from '../../src/content/site';
 import {
   getProjectBySlug,
   getProjects,
@@ -14,6 +15,15 @@ import type { Project } from '../../src/types/content';
 const catalog = { projects, skills, categories, caseStudySlugs };
 
 describe('authored portfolio content', () => {
+  it('has a downloadable local CV for every locale', () => {
+    for (const [locale, cvUrl] of Object.entries(siteConfig.cvUrls ?? {})) {
+      expect(
+        existsSync(new URL(`../../public${cvUrl}`, import.meta.url)),
+        `${locale} CV must exist at ${cvUrl}`,
+      ).toBe(true);
+    }
+  });
+
   it('has unique identities, complete case studies, and valid references', () => {
     expect(() => validateContent(catalog)).not.toThrow();
   });
@@ -82,6 +92,7 @@ describe('authored portfolio content', () => {
 
     expect(firstCover.title).toBe('Shopify Theme');
     expect(secondCover.title).toBe('Shopify Theme');
+    expect(shopifyTheme.period).toBe('2025-2026');
     expect(firstCover.src).not.toBe(secondCover.src);
     expect(firstCover.links[1]?.href).toBe(
       'https://themes.shopify.com/themes/bricks/presets/tiles',
@@ -115,6 +126,7 @@ describe('authored portfolio content', () => {
     const visionVpn = projects.find((project) => project.slug === 'vision-vpn');
     expect(visionVpn?.cover).toHaveLength(1);
     expect(visionVpn?.cover[0].title).toBe('Vision VPN');
+    expect(visionVpn?.period).toBe('2025');
     expect(visionVpn?.sample).toBe(false);
     expect(
       visionVpn && 'tagSkillIds' in visionVpn
@@ -138,6 +150,7 @@ describe('authored portfolio content', () => {
     expect(rangeRoverHmi?.cover[0].src).toBe(
       '/images/projects/range-rover-hmi/hero.webp',
     );
+    expect(rangeRoverHmi?.period).toBe('2018');
     expect(
       rangeRoverHmi?.caseStudy.showcase.gallery?.map(({ src }) => src),
     ).toEqual([
@@ -148,6 +161,7 @@ describe('authored portfolio content', () => {
 
     const zoeAdmin = projects.find((project) => project.slug === 'zoe-admin');
     expect(zoeAdmin?.cover[0].src).toBe('/images/projects/zoe-admin/hero.webp');
+    expect(zoeAdmin?.period).toBe('2019-2020');
     expect(zoeAdmin?.caseStudy.showcase.gallery?.map(({ src }) => src)).toEqual(
       [
         '/images/projects/zoe-admin/hero.webp',
@@ -155,6 +169,9 @@ describe('authored portfolio content', () => {
         '/images/projects/zoe-admin/users.webp',
       ],
     );
+
+    const getContent = projects.find((project) => project.slug === 'relay');
+    expect(getContent?.period).toBe('2021');
     expect(zoeAdmin?.skillIds).toEqual([
       'javascript',
       'angularjs',

@@ -36,6 +36,7 @@ export interface Dictionary {
     description: string;
     detail: string;
     exploreWork: string;
+    downloadCv: string;
     sideNote: string;
   };
   projects: {
@@ -167,6 +168,7 @@ const ru: Dictionary = {
     detail:
       'Объединяю дизайн и сильную инженерную основу, чтобы создавать цифровые продукты, которые хорошо выглядят, стабильно работают и развиваются вместе с задачами.',
     exploreWork: 'Смотреть проекты',
+    downloadCv: 'Скачать CV',
     sideNote: 'Продуктовое мышление · Инженерный подход',
   },
   projects: {
@@ -321,6 +323,7 @@ const en: Dictionary = {
     detail:
       'Combining thoughtful design with solid engineering to create digital products that look great, work flawlessly, and last.',
     exploreWork: 'Explore my work',
+    downloadCv: 'Download CV',
     sideNote: 'Product minded · Engineering driven',
   },
   projects: {

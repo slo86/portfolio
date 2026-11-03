@@ -10,6 +10,14 @@ test('renders English and Russian homepages with language alternatives', async (
   const heroTitle = page.getByRole('heading', { level: 1 });
   const heroDescription = page.locator('.hero-description');
   await expect(heroTitle).toHaveText('Hello.');
+  await expect(page.getByRole('link', { name: 'Download CV' })).toHaveAttribute(
+    'href',
+    '/cv/oleg-slepov-cv-en.pdf',
+  );
+  await expect(page.getByRole('link', { name: 'Download CV' })).toHaveAttribute(
+    'download',
+    '',
+  );
   const englishTitleSize = await heroTitle.evaluate((element) =>
     Number.parseFloat(getComputedStyle(element).fontSize),
   );
@@ -29,6 +37,10 @@ test('renders English and Russian homepages with language alternatives', async (
   await expect(page).toHaveURL('/ru');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await expect(heroTitle).toHaveText('Привет.');
+  await expect(page.getByRole('link', { name: 'Скачать CV' })).toHaveAttribute(
+    'href',
+    '/cv/oleg-slepov-cv-ru.pdf',
+  );
   const russianTitleSize = await heroTitle.evaluate((element) =>
     Number.parseFloat(getComputedStyle(element).fontSize),
   );
