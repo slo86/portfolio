@@ -1,29 +1,123 @@
-import { Google_Sans_Flex } from 'next/font/google';
-import localFont from 'next/font/local';
 import type { Dictionary } from '@/content/i18n';
-import type { Locale } from '@/lib/locales';
+import { localeSwitchScrollStorageKey, type Locale } from '@/lib/locales';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/onest';
 import 'lenis/dist/lenis.css';
 import '@/styles/globals.css';
 import '@/styles/hero.css';
 import '@/styles/projects.css';
 import '@/styles/case-study.css';
 
-const manrope = localFont({
-  src: '../../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2',
-  variable: '--font-manrope',
-  display: 'swap',
-  weight: '200 800',
-});
+const localeScrollRestoreScript = `
+  (() => {
+    const storageKey = ${JSON.stringify(localeSwitchScrollStorageKey)};
+    let savedPosition;
 
-const googleSansFlex = Google_Sans_Flex({
-  subsets: ['latin'],
-  variable: '--font-google-sans-flex',
-  display: 'swap',
-  adjustFontFallback: false,
-});
+    try {
+      savedPosition = JSON.parse(window.sessionStorage.getItem(storageKey) ?? 'null');
+    } catch {
+      return;
+    }
+
+    const isValidPosition =
+      savedPosition &&
+      savedPosition.pathname === window.location.pathname &&
+      savedPosition.search === window.location.search &&
+      Number.isFinite(savedPosition.scrollX) &&
+      Number.isFinite(savedPosition.scrollY);
+
+    if (!isValidPosition) return;
+
+    window.sessionStorage.removeItem(storageKey);
+
+    const pageVisibilityStyle = document.createElement('style');
+    pageVisibilityStyle.textContent = 'body { visibility: hidden !important; }';
+    document.head.appendChild(pageVisibilityStyle);
+
+    const previousScrollRestoration = window.history.scrollRestoration;
+
+    window.__portfolioLocaleSwitchRestoringScroll = true;
+    window.history.scrollRestoration = 'manual';
+
+    const savedHeader = savedPosition.header;
+    if (
+      savedHeader &&
+      typeof savedHeader.hidden === 'boolean' &&
+      typeof savedHeader.scrolled === 'boolean' &&
+      Number.isFinite(savedHeader.offset)
+    ) {
+      window.__portfolioLocaleSwitchHeaderState = savedHeader;
+    }
+
+    const restorePosition = () => {
+      const scrollY = Number.isFinite(savedPosition.scrollBottom)
+        ? Math.max(
+            0,
+            document.documentElement.scrollHeight -
+              window.innerHeight -
+              savedPosition.scrollBottom,
+          )
+        : savedPosition.scrollY;
+
+      window.scrollTo({
+        left: savedPosition.scrollX,
+        top: scrollY,
+        behavior: 'instant',
+      });
+    };
+
+    const suppressRestoredReveals = () => {
+      if (!('animate' in Element.prototype)) return;
+
+      const elements = document.querySelectorAll('[data-reveal]');
+
+      for (const element of elements) {
+        if (element.getBoundingClientRect().top >= window.innerHeight) continue;
+        if (
+          element
+            .getAnimations()
+            .some((animation) => animation.id === 'reveal-slide-up')
+        ) continue;
+
+        const animation = element.animate(
+          [{ opacity: 1, translate: '0 0' }],
+          { duration: 0, fill: 'forwards' },
+        );
+        animation.id = 'reveal-slide-up';
+      }
+    };
+
+    const restoreBeforeReveal = () => {
+      window.requestAnimationFrame(() => {
+        restorePosition();
+        suppressRestoredReveals();
+
+        if (savedPosition.hash) {
+          const url = new URL(window.location.href);
+          url.hash = savedPosition.hash;
+          window.history.replaceState(window.history.state, '', url);
+        }
+
+        pageVisibilityStyle.remove();
+        window.history.scrollRestoration = previousScrollRestoration;
+        window.requestAnimationFrame(() => {
+          window.__portfolioLocaleSwitchRestoringScroll = false;
+        });
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', restoreBeforeReveal, {
+        once: true,
+      });
+    } else {
+      restoreBeforeReveal();
+    }
+  })();
+`;
 
 const headerBootScript = `
   (() => {
@@ -48,10 +142,22 @@ const headerBootScript = `
 
       const currentScrollY = Math.max(0, window.scrollY);
       const headerHeight = header.getBoundingClientRect().height;
+      const restoredState = window.__portfolioLocaleSwitchHeaderState;
       directionAnchorY = currentScrollY;
       lastObservedScrollY = currentScrollY;
       scrollDirection = 0;
       isInitialDeparture = currentScrollY <= headerHeight;
+
+      if (restoredState) {
+        applyHeaderState(
+          header,
+          restoredState.offset,
+          restoredState.hidden,
+          restoredState.scrolled,
+          true,
+        );
+        return;
+      }
 
       if (currentScrollY <= 0) {
         applyHeaderState(header, 0, false, false, true);
@@ -96,6 +202,15 @@ const headerBootScript = `
 
     const handleScroll = () => {
       const currentScrollY = Math.max(0, window.scrollY);
+
+      if (window.__portfolioLocaleSwitchRestoringScroll) {
+        directionAnchorY = currentScrollY;
+        lastObservedScrollY = currentScrollY;
+        scrollDirection = 0;
+        return;
+      }
+
+      delete window.__portfolioLocaleSwitchHeaderState;
       const eventDelta = currentScrollY - lastObservedScrollY;
 
       if (eventDelta !== 0) {
@@ -202,14 +317,13 @@ export function PortfolioDocument({
   dictionary: Dictionary;
 }>) {
   return (
-    <html
-      lang={locale}
-      data-scroll-behavior="smooth"
-      className={`${manrope.variable} ${googleSansFlex.variable} reveal-ready`}
-    >
+    <html lang={locale} data-scroll-behavior="smooth" className="reveal-ready">
       {/* This shared component is the root document for both locale layouts. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: localeScrollRestoreScript }}
+        />
         <script dangerouslySetInnerHTML={{ __html: headerBootScript }} />
         <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
         <noscript>
@@ -236,6 +350,7 @@ export function PortfolioDocument({
         <Footer
           locale={locale}
           messages={dictionary.footer}
+          navigationMessages={dictionary.header}
           languageSwitcherLabel={dictionary.languageSwitcherLabel}
         />
       </body>

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { CopyAddressButton } from '@/components/contact/CopyAddressButton';
 import { ArrowUpRight } from '@/components/layout/Icons';
 import { siteConfig } from '@/content/site';
 import type { Dictionary } from '@/content/i18n';
@@ -123,16 +124,28 @@ export function Contact({ messages }: { messages: Dictionary['contact'] }) {
               data-reveal
               data-reveal-delay={String(index + 1)}
             >
-              <a className="contact-link" href={link.href}>
+              <div className="contact-link">
+                <a
+                  className="contact-link-target"
+                  href={link.href}
+                  aria-label={`${link.label}: ${link.value}`}
+                />
                 <span className="contact-link-icon">
                   <ContactIcon kind={link.kind} />
                 </span>
                 <span className="contact-link-copy">
                   <strong>{link.label}</strong>
-                  <span>{link.value}</span>
+                  <span className="contact-link-value">
+                    <span>{link.value}</span>
+                    <CopyAddressButton
+                      value={link.value}
+                      copyLabel={messages.copyAddress}
+                      copiedLabel={messages.addressCopied}
+                    />
+                  </span>
                 </span>
                 <ArrowUpRight className="contact-link-arrow" />
-              </a>
+              </div>
             </li>
           ))}
         </ul>

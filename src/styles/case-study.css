@@ -101,6 +101,7 @@ body:has(.project-case-page) .footer-inner a:hover {
 .case-hero-copy {
   min-width: 0;
   max-width: min(720px, 60vw);
+  pointer-events: auto;
 }
 
 .case-hero-copy--fade > * {
@@ -141,10 +142,6 @@ body:has(.project-case-page) .footer-inner a:hover {
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-}
-
-.case-section-label > span:nth-child(2) {
-  color: #66686c;
 }
 
 .case-hero h1 {

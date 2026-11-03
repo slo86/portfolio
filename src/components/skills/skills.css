@@ -56,7 +56,7 @@
   margin-top: 4px;
   color: #7d8082;
   font-family: inherit;
-  font-size: 1.15em;
+  font-size: inherit;
   font-weight: 400;
   letter-spacing: -0.095em;
   line-height: 1;
@@ -120,6 +120,11 @@
   transform: rotate(-9deg);
 }
 
+.skills-note span {
+  width: clamp(160px, 14vw, 200px);
+  text-wrap: balance;
+}
+
 .skills-note svg {
   width: clamp(45px, 4vw, 80px);
   height: clamp(45px, 4vw, 80px);
@@ -151,9 +156,6 @@
   }
   .skills-lede {
     font-size: 17px;
-  }
-  .skills-art {
-    padding-top: 60px;
   }
   .skills-note {
     top: 0;

@@ -8,8 +8,8 @@
   --color-surface: #f6f7fb;
   --color-accent: #6566dc;
   --shadow-card: 0 18px 50px #24304b12;
-  --font-display:
-    var(--font-google-sans-flex), var(--font-manrope), Arial, sans-serif;
+  --font-body: 'Manrope Variable', Arial, sans-serif;
+  --font-display: 'Onest Variable', var(--font-body);
   --home-content-width: min(100% - clamp(32px, 12vw, 280px), 1800px);
 }
 
@@ -20,7 +20,7 @@ body {
   margin: 0;
   background: #fff;
   color: var(--color-ink);
-  font-family: var(--font-manrope), Arial, sans-serif;
+  font-family: var(--font-body);
 }
 h1,
 h2 {
@@ -286,18 +286,28 @@ body:not(:has(.home-page)) > #main-content {
   background: #000;
 }
 .footer-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
   min-height: 90px;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 28px;
   color: #a4a5a8;
   font-size: 12px;
 }
 .footer-inner p {
   margin: 0;
 }
-.footer-inner a {
+.footer-navigation {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+}
+.footer-navigation a {
+  text-decoration: none;
+}
+.footer-actions > a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -482,12 +492,44 @@ body:not(:has(.home-page)) > #main-content {
     margin: 45px auto;
   }
   .footer-inner {
-    flex-wrap: wrap;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+    row-gap: 16px;
     padding: 23px 0;
   }
+  .footer-inner p {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+  }
+  .footer-navigation {
+    grid-row: 1;
+    grid-column: 1;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    font-size: 11px;
+  }
   .footer-actions {
-    width: 100%;
-    justify-content: space-between;
+    width: auto;
+    grid-row: 1;
+    grid-column: 2;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .footer-actions > a {
+    gap: 3px;
+    font-size: 11px;
+  }
+  .footer-language-switcher {
+    gap: 1px;
+    padding: 2px;
+  }
+  .footer-language-switcher a {
+    min-width: 28px;
+    min-height: 28px;
+    font-size: 9px;
   }
 }
 

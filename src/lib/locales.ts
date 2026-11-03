@@ -4,6 +4,9 @@ export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = 'en';
 
+export const localeSwitchScrollStorageKey =
+  'portfolio:locale-switch-scroll-position';
+
 export function getLocalePrefix(locale: Locale): '' | '/ru' {
   return locale === defaultLocale ? '' : '/ru';
 }

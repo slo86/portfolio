@@ -79,7 +79,27 @@ test('the homepage hash follows the active section while scrolling', async ({
 
 test('a project card opens its case study', async ({ page }) => {
   await page.goto('/');
-  await page.locator('a[href="/projects/vision-vpn"]').first().click();
+  const card = page.locator('.project-card').first();
+
+  await expect(card).toHaveJSProperty('tagName', 'ARTICLE');
+  expect(
+    await card
+      .locator('p')
+      .first()
+      .evaluate((element) => !element.closest('a')),
+  ).toBe(true);
+  await expect(card.locator('.project-title-link')).toHaveAttribute(
+    'href',
+    '/projects/vision-vpn',
+  );
+  await expect(card.locator('.project-arrow')).toHaveAttribute(
+    'href',
+    '/projects/vision-vpn',
+  );
+
+  const bounds = await card.boundingBox();
+  if (!bounds) throw new Error('The project card has no bounding box');
+  await card.click({ position: { x: bounds.width / 2, y: bounds.height / 2 } });
 
   await expect(page).toHaveURL('/projects/vision-vpn');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
@@ -95,9 +115,13 @@ test('a project card reveals its second cover on hover when available', async ({
 }) => {
   await page.goto('/');
 
-  const shopifyCard = page.locator('a[href="/projects/shopify-theme"]').first();
+  const shopifyCard = page.locator('.project-card').filter({
+    has: page.locator('a[href="/projects/shopify-theme"]'),
+  });
   const secondaryCover = shopifyCard.locator('.project-art-secondary');
-  const hmiCard = page.locator('a[href="/projects/range-rover-hmi"]').first();
+  const hmiCard = page.locator('.project-card').filter({
+    has: page.locator('a[href="/projects/range-rover-hmi"]'),
+  });
 
   await expect(secondaryCover).toHaveCount(1);
   await expect(hmiCard.locator('.project-art-secondary')).toHaveCount(0);
@@ -112,7 +136,9 @@ test('a project card keeps its hover state at the bottom edge', async ({
 }) => {
   await page.goto('/');
 
-  const shopifyCard = page.locator('a[href="/projects/shopify-theme"]').first();
+  const shopifyCard = page.locator('.project-card').filter({
+    has: page.locator('a[href="/projects/shopify-theme"]'),
+  });
   const secondaryCover = shopifyCard.locator('.project-art-secondary');
 
   await shopifyCard.scrollIntoViewIfNeeded();
@@ -198,6 +224,10 @@ test('project copy and calls to action reveal as they enter the viewport', async
     level: 1,
     name: 'Vision VPN',
   });
+  await expect(page.locator('.case-hero-copy')).toHaveCSS(
+    'pointer-events',
+    'auto',
+  );
   await expect(projectTitle).toHaveAttribute('data-reveal', 'true');
   await expect
     .poll(() =>
@@ -280,20 +310,32 @@ test('the shared project layout exposes its core sections and project links', as
   await expect(
     page.getByRole('heading', { level: 1, name: 'Shopify Theme' }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('main').getByText('01', { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator('.case-hero .case-section-label')).toHaveText(
+    'Project',
+  );
   await expect(
     page.locator('.case-showcase .case-section-label'),
   ).toContainText('Visual showcase');
   const projectLinks = page.getByLabel('Project links');
   await expect(projectLinks).toBeVisible();
   await expect(
-    projectLinks.getByRole('link', { name: /view live demo/i }),
-  ).toHaveAttribute('href', '#demo-placeholder');
+    projectLinks.getByRole('link', { name: /tiles live demo/i }),
+  ).toHaveAttribute('href', 'https://tiles-theme-demo.myshopify.com/');
   await expect(
-    projectLinks.getByRole('link', { name: /view source/i }),
-  ).toHaveAttribute('href', '#source-placeholder');
+    projectLinks.getByRole('link', { name: /view on shopify/i }),
+  ).toHaveAttribute(
+    'href',
+    'https://themes.shopify.com/themes/bricks/presets/tiles',
+  );
+  await expect(
+    page.getByText('Official Shopify Theme Store', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('Bricks and Tiles presets', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('217 total: 63 sections · 154 blocks', { exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByRole('link', { name: /let's talk/i }).last(),
   ).toHaveAttribute('href', '/#contact');
@@ -370,6 +412,49 @@ test('showcase slides stay clipped to the carousel viewport', async ({
   expect(contentSpillsIntoRightGutter).toBe(false);
 });
 
+test('a short showcase swipe advances no more than one slide', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/projects/shopify-theme');
+
+  const carousel = page.locator('.case-showcase-swiper');
+  await carousel.scrollIntoViewIfNeeded();
+  await expect(carousel).toHaveClass(/swiper-free-mode/);
+  const bounds = await carousel.boundingBox();
+
+  if (!bounds) throw new Error('The showcase carousel has no bounding box');
+
+  const startX = bounds.x + bounds.width * 0.7;
+  const y = bounds.y + bounds.height * 0.5;
+
+  await page.mouse.move(startX, y);
+  await page.mouse.down();
+  await page.mouse.move(startX - 60, y, { steps: 2 });
+  await page.mouse.up();
+
+  await carousel.locator('.swiper-wrapper').evaluate(async (wrapper) => {
+    if (parseFloat(getComputedStyle(wrapper).transitionDuration) === 0) return;
+
+    await new Promise<void>((resolve) => {
+      wrapper.addEventListener('transitionend', () => resolve(), {
+        once: true,
+      });
+    });
+  });
+
+  const activeIndex = await carousel
+    .locator('.swiper-slide-active')
+    .evaluate((slide) =>
+      Array.from(slide.parentElement?.children ?? []).indexOf(slide),
+    );
+
+  expect(activeIndex).toBeLessThanOrEqual(1);
+  await expect(
+    page.getByRole('button', { name: 'Next showcase image' }),
+  ).toBeEnabled();
+});
+
 test('showcase images open their original asset in an accessible preview', async ({
   page,
 }) => {
@@ -407,7 +492,7 @@ test('project content remains available without client-side JavaScript', async (
     page.getByRole('heading', { name: /built for modern brands/i }),
   ).toBeVisible();
   await expect(
-    page.getByText(/commerce teams need enough freedom/i),
+    page.getByText(/primary goal was to take the theme/i),
   ).toBeVisible();
 });
 

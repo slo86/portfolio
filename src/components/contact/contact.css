@@ -80,7 +80,7 @@
   margin-top: 4px;
   color: rgb(44 43 42 / 57%);
   font-family: inherit;
-  font-size: 1.15em;
+  font-size: inherit;
   font-weight: 400;
   letter-spacing: -0.095em;
   line-height: 1;
@@ -96,15 +96,18 @@
 
 .contact-list {
   display: grid;
-  width: min(520px, 42vw);
+  width: min(1040px, 84vw);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-self: center;
-  gap: 4px;
+  column-gap: clamp(28px, 4vw, 72px);
+  row-gap: 4px;
   padding: 0;
   margin: clamp(36px, 4vw, 66px) 0 clamp(40px, 5vw, 84px);
   list-style: none;
 }
 
 .contact-link {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -113,6 +116,12 @@
   border-bottom: 1px solid rgb(30 29 28 / 25%);
   color: inherit;
   text-decoration: none;
+}
+
+.contact-link-target {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
 }
 
 .contact-link-icon {
@@ -148,12 +157,66 @@
   line-height: 1.1;
 }
 
-.contact-link-copy > span {
+.contact-link-value {
+  position: relative;
+  z-index: 2;
+  display: flex;
   width: fit-content;
-  border-bottom: 1px solid currentColor;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
   color: #4d4c49;
   font-size: clamp(13px, 0.95vw, 17px);
   line-height: 1.5;
+}
+
+.contact-link-value > span {
+  min-width: 0;
+  overflow: hidden;
+  border-bottom: 1px solid currentColor;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-copy-button {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgb(25 24 23 / 22%);
+  border-radius: 50%;
+  background: rgb(250 246 240 / 38%);
+  color: #343331;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.contact-copy-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.contact-copy-button:is(:hover, :focus-visible),
+.contact-copy-button[data-copied] {
+  border-color: #151618;
+  background: #151618;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.contact-link-value:is(:hover, :focus-within) .contact-copy-button {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .contact-link-arrow {
@@ -166,13 +229,15 @@
     transform 180ms ease;
 }
 
-a.contact-link:hover .contact-link-icon {
+.contact-link:has(.contact-link-target:is(:hover, :focus-visible))
+  .contact-link-icon {
   background: #151618;
   color: #fff;
   transform: translateY(-3px);
 }
 
-a.contact-link:hover .contact-link-arrow {
+.contact-link:has(.contact-link-target:is(:hover, :focus-visible))
+  .contact-link-arrow {
   opacity: 1;
   transform: translate(0, 0);
 }
@@ -202,7 +267,7 @@ a.contact-link:hover .contact-link-arrow {
   }
 
   .contact-list {
-    width: min(510px, 62vw);
+    width: min(1020px, 86vw);
   }
 }
 
@@ -267,6 +332,7 @@ a.contact-link:hover .contact-link-arrow {
 
   .contact-list {
     align-self: start;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
     margin: 37px 0 34px;
   }
@@ -289,8 +355,13 @@ a.contact-link:hover .contact-link-arrow {
     font-size: 21px;
   }
 
-  .contact-link-copy > span {
+  .contact-link-value {
     font-size: 13px;
+  }
+
+  .contact-copy-button {
+    opacity: 1;
+    transform: none;
   }
 
   .contact-link-arrow {
@@ -330,14 +401,15 @@ a.contact-link:hover .contact-link-arrow {
     font-size: 19px;
   }
 
-  .contact-link-copy > span {
+  .contact-link-value {
     font-size: 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .contact-link-icon,
-  .contact-link-arrow {
+  .contact-link-arrow,
+  .contact-copy-button {
     transition: none;
   }
 }

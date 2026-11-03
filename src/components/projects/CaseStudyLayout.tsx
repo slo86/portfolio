@@ -11,17 +11,9 @@ import { CaseHeroContent } from './CaseHeroContent';
 import { CaseHeroSlideshow } from './CaseHeroSlideshow';
 import { CaseShowcaseCarousel } from './CaseShowcaseCarousel';
 
-function SectionLabel({
-  index,
-  children,
-}: {
-  index: string;
-  children: string;
-}) {
+function SectionLabel({ children }: { children: string }) {
   return (
     <p className="case-section-label" data-reveal>
-      <span>{index}</span>
-      <span aria-hidden="true">/</span>
       {children}
     </p>
   );
@@ -44,7 +36,6 @@ export function CaseStudyLayout({
   const stack = project.skillIds
     .map((id) => skillNames.get(id) ?? id)
     .join(' · ');
-  const projectNumber = String(project.order).padStart(2, '0');
   const primaryCover = project.cover[0];
   const facts = [
     { label: messages.facts.role, value: project.role },
@@ -62,7 +53,6 @@ export function CaseStudyLayout({
           <CaseHeroSlideshow
             covers={project.cover}
             autoplay={project.coverAutoplay}
-            projectNumber={projectNumber}
             projectTitle={project.title}
             messages={messages}
           />
@@ -79,11 +69,7 @@ export function CaseStudyLayout({
               />
             </figure>
             <div className="case-hero-shade" aria-hidden="true" />
-            <CaseHeroContent
-              cover={primaryCover}
-              projectNumber={projectNumber}
-              messages={messages}
-            />
+            <CaseHeroContent cover={primaryCover} messages={messages} />
           </>
         )}
       </header>
@@ -113,7 +99,7 @@ export function CaseStudyLayout({
       >
         <div className="case-shell case-overview-grid">
           <div className="case-overview-heading">
-            <SectionLabel index="02">{messages.overview}</SectionLabel>
+            <SectionLabel>{messages.overview}</SectionLabel>
             <h2 data-reveal data-reveal-delay="1">
               {project.caseStudy.overview.title}{' '}
               <em>{project.caseStudy.overview.accent}</em>
@@ -129,7 +115,7 @@ export function CaseStudyLayout({
         data-hash-section
       >
         <div className="case-shell">
-          <SectionLabel index="03">{messages.showcase}</SectionLabel>
+          <SectionLabel>{messages.showcase}</SectionLabel>
           <CaseShowcaseCarousel
             images={
               project.caseStudy.showcase.gallery ?? [
@@ -151,7 +137,7 @@ export function CaseStudyLayout({
       >
         <div className="case-shell">
           <div className="case-results-heading">
-            <SectionLabel index="04">{messages.results}</SectionLabel>
+            <SectionLabel>{messages.results}</SectionLabel>
           </div>
           <dl className="case-results-grid">
             {project.caseStudy.results.map((result, index) => (
@@ -171,7 +157,7 @@ export function CaseStudyLayout({
 
       <section id="contact" className="case-contact" data-hash-section>
         <div className="case-shell">
-          <SectionLabel index="05">{messages.letsTalk}</SectionLabel>
+          <SectionLabel>{messages.letsTalk}</SectionLabel>
           <div className="case-contact-grid">
             <h2 data-reveal data-reveal-delay="1">
               {messages.contactTitle} <em>{messages.contactAccent}</em>

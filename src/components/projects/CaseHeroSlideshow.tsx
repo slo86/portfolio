@@ -31,13 +31,11 @@ function usePrefersReducedMotion() {
 export function CaseHeroSlideshow({
   covers,
   autoplay,
-  projectNumber,
   projectTitle,
   messages,
 }: {
   covers: readonly [ProjectCover, ...ProjectCover[]];
   autoplay?: ProjectCoverAutoplay;
-  projectNumber: string;
   projectTitle: string;
   messages: Dictionary['caseStudy'];
 }) {
@@ -113,7 +111,6 @@ export function CaseHeroSlideshow({
       <CaseHeroContent
         key={activeIndex}
         cover={activeCover}
-        projectNumber={projectNumber}
         animate
         messages={messages}
       />

@@ -82,6 +82,22 @@ export const skills = [
       'Express provides a focused Node.js application layer for APIs, authorization, and operational backend workflows.',
   },
   {
+    id: 'grpc',
+    name: 'gRPC',
+    shortName: 'gRPC',
+    categoryId: 'backend',
+    description:
+      'Typed remote procedure calls connect application services through explicit, versioned service contracts.',
+  },
+  {
+    id: 'protobuf',
+    name: 'Protocol Buffers',
+    shortName: 'Proto',
+    categoryId: 'backend',
+    description:
+      'Language-neutral schemas define compact messages and stable contracts between services implemented by different teams.',
+  },
+  {
     id: 'postgres',
     name: 'PostgreSQL',
     shortName: 'SQL',
@@ -120,6 +136,14 @@ export const skills = [
     categoryId: 'tooling',
     description:
       'Containerized services provide repeatable deployment boundaries for application and infrastructure components.',
+  },
+  {
+    id: 'docker-swarm',
+    name: 'Docker Swarm',
+    shortName: 'Sw',
+    categoryId: 'tooling',
+    description:
+      'Cluster orchestration coordinates replicated container services, networking, and deployment across infrastructure nodes.',
   },
   {
     id: 'portainer',

@@ -52,6 +52,7 @@
 .projects-heading h2 em {
   color: #a6a6aa;
   font-family: inherit;
+  font-size: inherit;
   font-weight: 400;
   letter-spacing: -0.065em;
 }
@@ -93,7 +94,7 @@
   min-height: clamp(380px, 27vw, 490px);
 }
 
-.project-card:hover {
+.project-card:is(:hover, :focus-within) {
   border-color: #858589;
 }
 
@@ -116,11 +117,11 @@
   opacity: 0;
 }
 
-.project-card:is(:hover, :focus-visible) .project-art img {
+.project-card:is(:hover, :focus-within) .project-art img {
   transform: scale(1.035);
 }
 
-.project-card:is(:hover, :focus-visible) .project-art-secondary {
+.project-card:is(:hover, :focus-within) .project-art-secondary {
   opacity: 1;
 }
 
@@ -140,6 +141,8 @@
 
 .project-category,
 .project-sample {
+  position: relative;
+  z-index: 1;
   color: #ceced0;
   font-size: clamp(10px, 0.76vw, 13px);
   font-weight: 800;
@@ -187,7 +190,21 @@
   line-height: 1.12;
 }
 
+.project-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-title-link::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: '';
+}
+
 .project-card p {
+  position: relative;
+  z-index: 1;
   max-width: 520px;
   margin: 0;
   color: #d1d0d1;
@@ -203,6 +220,8 @@
 }
 
 .project-tags span {
+  position: relative;
+  z-index: 1;
   color: #bab9bb;
   font-size: clamp(9px, 0.75vw, 12px);
   font-weight: 800;
@@ -211,6 +230,8 @@
 }
 
 .project-arrow {
+  position: relative;
+  z-index: 2;
   display: grid;
   width: clamp(48px, 4vw, 68px);
   height: clamp(48px, 4vw, 68px);
@@ -218,14 +239,18 @@
   place-items: center;
   border: 2px solid #bcbcbf;
   border-radius: 50%;
+  color: inherit;
+  text-decoration: none;
   transition:
     background 0.2s ease,
+    border-color 0.2s ease,
     color 0.2s ease,
     transform 0.2s ease;
 }
 
-.project-card:hover .project-arrow {
+.project-card:is(:hover, :focus-within) .project-arrow {
   transform: translate(3px, -3px);
+  border-color: #f5f5f3;
   background: #f5f5f3;
   color: #0b0d0f;
 }

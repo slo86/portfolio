@@ -12,6 +12,12 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 
 type HeaderMessages = Dictionary['header'];
 
+type RestoredHeaderState = {
+  hidden: boolean;
+  scrolled: boolean;
+  offset: number;
+};
+
 const scrollLockKeys = new Set([
   'ArrowDown',
   'ArrowUp',
@@ -24,6 +30,8 @@ const scrollLockKeys = new Set([
 
 type HeaderBootstrapWindow = Window & {
   __portfolioHeaderScrollCleanup?: () => void;
+  __portfolioLocaleSwitchHeaderState?: RestoredHeaderState;
+  __portfolioLocaleSwitchRestoringScroll?: boolean;
 };
 
 export function Header({
@@ -120,6 +128,15 @@ export function Header({
 
     const handleScroll = () => {
       const currentScrollY = Math.max(0, window.scrollY);
+
+      if (bootstrapWindow.__portfolioLocaleSwitchRestoringScroll) {
+        directionAnchorYRef.current = currentScrollY;
+        lastObservedScrollYRef.current = currentScrollY;
+        scrollDirectionRef.current = 0;
+        return;
+      }
+
+      delete bootstrapWindow.__portfolioLocaleSwitchHeaderState;
       const eventDelta = currentScrollY - lastObservedScrollYRef.current;
 
       if (eventDelta !== 0) {
@@ -139,19 +156,28 @@ export function Header({
 
     const initialScrollY = Math.max(0, window.scrollY);
     const headerHeight = headerRef.current?.offsetHeight ?? 0;
+    const restoredState = bootstrapWindow.__portfolioLocaleSwitchHeaderState;
 
     directionAnchorYRef.current = initialScrollY;
     lastObservedScrollYRef.current = initialScrollY;
     scrollDirectionRef.current = 0;
-    isInitialDepartureRef.current = initialScrollY <= headerHeight;
+    isInitialDepartureRef.current = restoredState
+      ? initialScrollY <= headerHeight && !restoredState.scrolled
+      : initialScrollY <= headerHeight;
 
-    if (!isInitialDepartureRef.current) {
+    if (restoredState) {
+      setHeaderOffset(restoredState.offset, true);
+      /* eslint-disable react-hooks/set-state-in-effect -- Adopt the pre-hydration header state before the first paint. */
+      setIsVisible(!restoredState.hidden);
+      setIsScrolled(restoredState.scrolled);
+      /* eslint-enable react-hooks/set-state-in-effect */
+    } else if (!isInitialDepartureRef.current) {
       setHeaderOffset(headerHeight, true);
       setIsVisible(false);
       setIsScrolled(true);
     }
 
-    updateHeader();
+    if (!restoredState) updateHeader();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll);
 

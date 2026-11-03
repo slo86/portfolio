@@ -73,6 +73,8 @@ export interface Dictionary {
     titleAriaLabel: string;
     intro: string;
     optionsLabel: string;
+    copyAddress: string;
+    addressCopied: string;
     note: string;
   };
   caseStudy: {
@@ -223,6 +225,8 @@ const ru: Dictionary = {
     intro:
       'Есть интересный проект, предложение или просто хотите поздороваться? Буду рад обсудить.',
     optionsLabel: 'Способы связи',
+    copyAddress: 'Копировать адрес',
+    addressCopied: 'Адрес скопирован',
     note: 'Хорошие проекты начинаются с разговора.',
   },
   caseStudy: {
@@ -374,6 +378,8 @@ const en: Dictionary = {
     intro:
       "Have an interesting project, opportunity, or just want to say hello? I'd love to hear about it.",
     optionsLabel: 'Contact options',
+    copyAddress: 'Copy address',
+    addressCopied: 'Address copied',
     note: 'Good things start with a conversation.',
   },
   caseStudy: {

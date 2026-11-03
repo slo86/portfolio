@@ -83,7 +83,31 @@ describe('authored portfolio content', () => {
     expect(firstCover.title).toBe('Shopify Theme');
     expect(secondCover.title).toBe('Shopify Theme');
     expect(firstCover.src).not.toBe(secondCover.src);
-    expect(secondCover.links[0]?.href).toBe('#demo-placeholder');
+    expect(firstCover.links[1]?.href).toBe(
+      'https://themes.shopify.com/themes/bricks/presets/tiles',
+    );
+    expect(secondCover.links[1]?.href).toBe(
+      'https://themes.shopify.com/themes/bricks/presets/bricks',
+    );
+    expect(shopifyTheme.caseStudy.results).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          value: 'Published',
+          label: 'Official Shopify Theme Store',
+          kind: 'measured',
+        }),
+        expect.objectContaining({
+          value: '2',
+          label: 'Bricks and Tiles presets',
+          kind: 'measured',
+        }),
+        expect.objectContaining({
+          value: '200+',
+          label: '217 total: 63 sections · 154 blocks',
+          kind: 'measured',
+        }),
+      ]),
+    );
     expect(
       shopifyTheme.caseStudy.showcase.gallery?.map(({ src }) => src),
     ).toEqual(expect.arrayContaining([firstCover.src, secondCover.src]));
@@ -135,8 +159,20 @@ describe('authored portfolio content', () => {
       'javascript',
       'angularjs',
       'express',
+      'grpc',
+      'protobuf',
       'css',
+      'docker',
+      'docker-swarm',
+      'portainer',
       'git',
+    ]);
+    expect(zoeAdmin?.tagSkillIds).toEqual([
+      'angularjs',
+      'express',
+      'grpc',
+      'docker-swarm',
+      'portainer',
     ]);
     expect(zoeAdmin?.caseStudy.results[0]).toEqual({
       value: '2,000+',

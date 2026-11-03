@@ -19,6 +19,50 @@ test('the Contact section presents the closing call to action', async ({
       section.getByRole('link', { name: new RegExp(label) }),
     ).toBeVisible();
   }
+
+  await expect(
+    section.getByRole('button', { name: /Copy address:/ }),
+  ).toHaveCount(4);
+});
+
+test('contact addresses can be copied to the clipboard', async ({
+  context,
+  page,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+
+  const copyEmail = page
+    .locator('#contact')
+    .getByRole('button', { name: 'Copy address: hello@example.com' });
+
+  await copyEmail.click();
+
+  await expect(copyEmail).toHaveAccessibleName(
+    'Address copied: hello@example.com',
+  );
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe('hello@example.com');
+});
+
+test('copy buttons appear on desktop hover and stay visible on mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+
+  const firstContactValue = page
+    .locator('#contact .contact-link-value')
+    .first();
+  const copyButton = firstContactValue.getByRole('button');
+
+  await expect(copyButton).toHaveCSS('opacity', '0');
+  await firstContactValue.hover();
+  await expect(copyButton).toHaveCSS('opacity', '1');
+
+  await page.setViewportSize({ width: 375, height: 900 });
+  await expect(copyButton).toHaveCSS('opacity', '1');
 });
 
 test('the Contact section fits narrow and wide viewports', async ({ page }) => {

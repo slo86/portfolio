@@ -2,19 +2,9 @@ import { ArrowUpRight } from '@/components/layout/Icons';
 import type { Dictionary } from '@/content/i18n';
 import type { ProjectCover } from '@/types/content';
 
-function SectionLabel({
-  index,
-  reveal,
-  label,
-}: {
-  index: string;
-  reveal: boolean;
-  label: string;
-}) {
+function SectionLabel({ reveal, label }: { reveal: boolean; label: string }) {
   return (
     <p className="case-section-label" data-reveal={reveal || undefined}>
-      <span>{index}</span>
-      <span aria-hidden="true">/</span>
       {label}
     </p>
   );
@@ -22,12 +12,10 @@ function SectionLabel({
 
 export function CaseHeroContent({
   cover,
-  projectNumber,
   animate = false,
   messages,
 }: {
   cover: ProjectCover;
-  projectNumber: string;
   animate?: boolean;
   messages: Dictionary['caseStudy'];
 }) {
@@ -40,11 +28,7 @@ export function CaseHeroContent({
           animate ? 'case-hero-copy case-hero-copy--fade' : 'case-hero-copy'
         }
       >
-        <SectionLabel
-          index={projectNumber}
-          reveal={reveal}
-          label={messages.project}
-        />
+        <SectionLabel reveal={reveal} label={messages.project} />
         <h1
           data-reveal={reveal || undefined}
           data-reveal-delay={reveal ? '1' : undefined}

@@ -6,9 +6,9 @@ export const projects = [
     title: 'Shopify Theme',
     category: 'E-commerce storefront',
     summary:
-      'A flexible Shopify theme concept for modern commerce brands, designed around reusable sections and responsive storefronts.',
+      'A production Shopify theme built as a system of 200+ reusable components, with responsive Bricks and Tiles presets published in the Theme Store.',
     role: 'Frontend engineering · Theme architecture',
-    period: 'Sample concept',
+    period: 'Published theme',
     cover: [
       {
         src: '/images/tiles-theme.png',
@@ -17,12 +17,16 @@ export const projects = [
         height: 941,
         title: 'Shopify Theme',
         summary:
-          'A flexible Shopify theme concept for modern commerce brands, designed around reusable sections and responsive storefronts.',
+          'Tiles is one of two responsive presets built on a library of 200+ reusable theme components and published after Shopify’s review.',
         links: [
-          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
           {
-            label: 'View source',
-            href: '#source-placeholder',
+            label: 'Tiles live demo',
+            href: 'https://tiles-theme-demo.myshopify.com/',
+            kind: 'demo',
+          },
+          {
+            label: 'View on Shopify',
+            href: 'https://themes.shopify.com/themes/bricks/presets/tiles',
             kind: 'source',
           },
         ],
@@ -34,12 +38,16 @@ export const projects = [
         height: 941,
         title: 'Shopify Theme',
         summary:
-          'A flexible Shopify theme concept for modern commerce brands, designed around reusable sections and responsive storefronts.',
+          'Bricks is one of two responsive presets built on a library of 200+ reusable theme components and published after Shopify’s review.',
         links: [
-          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
           {
-            label: 'View source',
-            href: '#source-placeholder',
+            label: 'Bricks live demo',
+            href: 'https://bricks-theme-demo.myshopify.com/',
+            kind: 'demo',
+          },
+          {
+            label: 'View on Shopify',
+            href: 'https://themes.shopify.com/themes/bricks/presets/bricks',
             kind: 'source',
           },
         ],
@@ -50,7 +58,7 @@ export const projects = [
     presentation: { size: 'standard', surface: 'light' },
     caseStudy: {
       overview: { title: 'Built for modern', accent: 'brands.' },
-      outcome: 'Flexible commerce',
+      outcome: 'Shopify Theme Store release',
       showcase: {
         desktop: {
           src: '/images/projects/shopify-theme/showcase-desktop.webp',
@@ -115,12 +123,24 @@ export const projects = [
           },
         ],
       },
-      resultsLabel: 'Illustrative targets',
+      resultsLabel: 'Release outcome',
       results: [
-        { value: '90+', label: 'Lighthouse target', kind: 'target' },
-        { value: '2.5s', label: 'LCP target', kind: 'target' },
-        { value: '100%', label: 'Responsive templates', kind: 'target' },
-        { value: 'AA', label: 'Accessibility target', kind: 'target' },
+        {
+          value: 'Published',
+          label: 'Official Shopify Theme Store',
+          kind: 'measured',
+        },
+        { value: '2', label: 'Bricks and Tiles presets', kind: 'measured' },
+        {
+          value: '200+',
+          label: '217 total: 63 sections · 154 blocks',
+          kind: 'measured',
+        },
+        {
+          value: 'Passed',
+          label: 'Performance, accessibility, and localization',
+          kind: 'measured',
+        },
       ],
     },
     sample: false,
@@ -302,39 +322,51 @@ export const projects = [
   {
     slug: 'zoe-admin',
     title: 'Zoe Admin',
-    category: 'Cruise operations platform',
+    category: 'Voice assistant administration',
     summary:
-      'An operations console for managing Zoe across 2,000+ cruise-ship cabins, with role-based access and speech-service telemetry.',
+      'An admin dashboard for managing Zoe voice-assistant speakers and their supporting services across 2,000+ cruise-ship cabins.',
     role: 'Admin application development · Team delivery',
     period: 'Production platform',
     cover: [
       {
         src: '/images/projects/zoe-admin/hero.webp',
-        alt: 'Zoe Admin dashboard on a laptop beside a Zoe cabin device, with a cruise ship visible through the window.',
+        alt: 'Zoe Admin dashboard on a laptop beside a Zoe voice-assistant speaker in a cruise-ship cabin.',
         width: 1671,
         height: 941,
         title: 'Zoe Admin',
         summary:
-          "One control plane for 2,000+ cabins, protected by RBAC and connected to the infrastructure behind Zoe's speech experience.",
+          'One admin dashboard for managing Zoe speakers, user access, and a distributed service infrastructure across 2,000+ cabins.',
         links: [
           { label: 'View overview', href: '#overview', kind: 'demo' },
           { label: 'See platform scope', href: '#results', kind: 'source' },
         ],
       },
     ],
-    skillIds: ['javascript', 'angularjs', 'express', 'css', 'git'],
+    skillIds: [
+      'javascript',
+      'angularjs',
+      'express',
+      'grpc',
+      'protobuf',
+      'css',
+      'docker',
+      'docker-swarm',
+      'portainer',
+      'git',
+    ],
+    tagSkillIds: ['angularjs', 'express', 'grpc', 'docker-swarm', 'portainer'],
     order: 4,
     presentation: { size: 'standard', surface: 'dark' },
     caseStudy: {
       overview: {
-        title: 'Cabin operations,',
-        accent: 'in one command center.',
+        title: 'Zoe speakers,',
+        accent: 'managed from one place.',
       },
-      outcome: 'Unified operations console',
+      outcome: 'Unified speaker management',
       showcase: {
         desktop: {
           src: '/images/projects/zoe-admin/devices.webp',
-          alt: 'Zoe Admin device management screen with fleet status, filters, and cabin assignments.',
+          alt: 'Zoe Admin speaker management screen with fleet status, filters, and cabin assignments.',
           width: 1448,
           height: 1086,
         },
@@ -347,13 +379,13 @@ export const projects = [
         gallery: [
           {
             src: '/images/projects/zoe-admin/hero.webp',
-            alt: 'Zoe Admin dashboard on a laptop beside a Zoe cabin device in a cruise-ship cabin.',
+            alt: 'Zoe Admin dashboard on a laptop beside a Zoe voice-assistant speaker in a cruise-ship cabin.',
             width: 1671,
             height: 941,
           },
           {
             src: '/images/projects/zoe-admin/devices.webp',
-            alt: 'Zoe Admin device management screen with fleet totals, operational states, search, and filters.',
+            alt: 'Zoe Admin speaker management screen with fleet totals, operational states, search, and filters.',
             width: 1448,
             height: 1086,
           },
@@ -369,8 +401,8 @@ export const projects = [
       results: [
         { value: '2,000+', label: 'Cabins managed', kind: 'measured' },
         { value: 'RBAC', label: 'Role-based access control', kind: 'measured' },
-        { value: 'TTS', label: 'Text-to-speech services', kind: 'measured' },
-        { value: 'STT', label: 'Speech-to-text services', kind: 'measured' },
+        { value: 'gRPC', label: 'Typed service integration', kind: 'measured' },
+        { value: 'Swarm', label: 'Container orchestration', kind: 'measured' },
       ],
     },
     sample: false,

@@ -220,18 +220,20 @@ body:has(.home-page) .header-cta:hover {
 }
 .hero-side-note {
   position: absolute;
-  top: 40%;
   right: 0;
+  bottom: clamp(28px, 3vw, 52px);
   display: flex;
   align-items: center;
   gap: 26px;
   color: #a9aaac;
   font-size: 10px;
+  white-space: nowrap;
   writing-mode: vertical-rl;
 }
 .hero-side-note span {
   width: 1px;
   height: 66px;
+  flex: none;
   background: #a9aaac;
 }
 @media (max-width: 767px) {

@@ -19,10 +19,10 @@ export function ProjectCard({
 }) {
   const primaryCover = project.cover[0];
   const secondaryCover = project.cover[1];
+  const projectHref = localizePath(locale, `/projects/${project.slug}`);
 
   return (
-    <Link
-      href={localizePath(locale, `/projects/${project.slug}`)}
+    <article
       className={`project-card project-${project.presentation.surface} project-${project.presentation.size}`}
       data-reveal
       data-reveal-delay={String(Math.min(index, 4))}
@@ -58,7 +58,11 @@ export function ProjectCard({
       <div className="project-card-bottom">
         <div className="project-card-copy">
           <span className="project-card-rule" aria-hidden="true" />
-          <h3>{project.title}</h3>
+          <h3>
+            <Link href={projectHref} className="project-title-link">
+              {project.title}
+            </Link>
+          </h3>
           <p>{project.summary}</p>
           <div className="project-tags">
             {skillNames.slice(0, 5).map((name) => (
@@ -66,10 +70,14 @@ export function ProjectCard({
             ))}
           </div>
         </div>
-        <span className="project-arrow">
+        <Link
+          href={projectHref}
+          className="project-arrow"
+          aria-label={project.title}
+        >
           <ArrowUpRight width="27" height="27" />
-        </span>
+        </Link>
       </div>
-    </Link>
+    </article>
   );
 }

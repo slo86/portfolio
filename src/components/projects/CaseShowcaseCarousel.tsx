@@ -67,11 +67,7 @@ export function CaseShowcaseCarousel({
           768: { spaceBetween: 24 },
         }}
         effect="slide"
-        freeMode={{
-          enabled: true,
-          momentum: true,
-          momentumRatio: 1.5,
-        }}
+        freeMode
         keyboard={{ enabled: true, onlyInViewport: true }}
         modules={[A11y, FreeMode, Keyboard]}
         onProgress={updateEdges}
