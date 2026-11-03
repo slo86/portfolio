@@ -10,6 +10,9 @@
   --shadow-card: 0 18px 50px #24304b12;
   --font-body: 'Manrope Variable', Arial, sans-serif;
   --font-display: 'Onest Variable', var(--font-body);
+  --letter-spacing-display: -0.035em;
+  --letter-spacing-display-accent: -0.04em;
+  --letter-spacing-heading: -0.025em;
   --home-content-width: min(100% - clamp(32px, 12vw, 280px), 1800px);
 }
 
@@ -117,6 +120,8 @@ body:not(:has(.home-page)) > #main-content {
 .language-switcher {
   --language-switcher-active-background: var(--color-ink);
   --language-switcher-active-color: #fff;
+  --language-switcher-hover-background: rgb(32 36 58 / 10%);
+  --language-switcher-hover-color: var(--color-ink);
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -135,14 +140,28 @@ body:not(:has(.home-page)) > #main-content {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 .language-switcher a[aria-current='page'] {
   background: var(--language-switcher-active-background);
   color: var(--language-switcher-active-color, #fff);
 }
-.main-nav a:hover,
-.footer-inner a:hover {
-  color: var(--color-accent);
+.language-switcher a:not([aria-current='page']):is(:hover, :focus-visible) {
+  background: var(--language-switcher-hover-background);
+  color: var(--language-switcher-hover-color);
+}
+.main-nav a:hover {
+  color: var(--color-muted);
+}
+.site-header--home .main-nav a:hover,
+.site-header--project .main-nav a:hover {
+  color: #b7b6b8;
+}
+.footer-navigation a:hover,
+.footer-actions > a:hover {
+  color: #f5f5f3;
 }
 .header-cta {
   display: inline-flex;
@@ -197,6 +216,107 @@ body:not(:has(.home-page)) > #main-content {
   border-color: var(--color-line);
   background: white;
 }
+
+/* A shared animated color wash for every control that reads as a button. */
+:is(
+  .button,
+  .header-cta,
+  .skills-cta,
+  .case-button,
+  .case-contact-button,
+  .case-carousel-control,
+  .project-arrow,
+  .contact-copy-button,
+  .mobile-menu-toggle,
+  .mobile-menu-close,
+  .mobile-menu-cta
+) {
+  --button-hover-start: #111215;
+  --button-hover-end: #3f4146;
+  --button-hover-text: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+:is(
+  .button,
+  .header-cta,
+  .skills-cta,
+  .case-button,
+  .case-contact-button,
+  .case-carousel-control,
+  .project-arrow,
+  .contact-copy-button,
+  .mobile-menu-toggle,
+  .mobile-menu-close,
+  .mobile-menu-cta
+)::before {
+  position: absolute;
+  z-index: -1;
+  inset: -45% -25%;
+  border-radius: 48%;
+  background: linear-gradient(
+    112deg,
+    var(--button-hover-start),
+    var(--button-hover-end)
+  );
+  content: '';
+  transform: translate3d(-112%, 38%, 0) rotate(-12deg);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:is(
+    .button,
+    .header-cta,
+    .skills-cta,
+    .case-button,
+    .case-contact-button,
+    .case-carousel-control,
+    .project-arrow,
+    .contact-copy-button,
+    .mobile-menu-toggle,
+    .mobile-menu-close,
+    .mobile-menu-cta
+  ):is(:hover, :focus-visible):not(:disabled) {
+  color: var(--button-hover-text);
+}
+
+:is(
+    .button,
+    .header-cta,
+    .skills-cta,
+    .case-button,
+    .case-contact-button,
+    .case-carousel-control,
+    .project-arrow,
+    .contact-copy-button,
+    .mobile-menu-toggle,
+    .mobile-menu-close,
+    .mobile-menu-cta
+  ):is(:hover, :focus-visible):not(:disabled)::before {
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+body:has(.home-page) :is(.header-cta, .mobile-menu-toggle),
+.site-header--project :is(.header-cta, .mobile-menu-toggle),
+:is(
+  .button-dark,
+  .skills-cta,
+  .case-button,
+  .case-carousel-control,
+  .project-arrow,
+  .mobile-menu-close
+) {
+  --button-hover-start: #f7f6f2;
+  --button-hover-end: #d8d8d4;
+  --button-hover-text: #101113;
+}
+
+.contact-copy-button {
+  --button-hover-start: #151618;
+  --button-hover-end: #3f4146;
+}
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -225,7 +345,7 @@ body:not(:has(.home-page)) > #main-content {
   margin: 12px 0 0;
   font-size: clamp(32px, 4vw, 48px);
   font-weight: 650;
-  letter-spacing: -0.06em;
+  letter-spacing: var(--letter-spacing-heading);
   line-height: 1.15;
 }
 .section-index {
@@ -321,12 +441,6 @@ body:not(:has(.home-page)) > #main-content {
   align-items: center;
   gap: 24px;
 }
-.footer-language-switcher {
-  --language-switcher-active-background: #a4a5a8;
-  --language-switcher-active-color: #000;
-  border-color: rgb(255 255 255 / 28%);
-}
-
 .case-study {
   padding: 55px 0 100px;
 }
@@ -337,7 +451,7 @@ body:not(:has(.home-page)) > #main-content {
 .case-header h1 {
   margin: 13px 0;
   font-size: clamp(50px, 6vw, 76px);
-  letter-spacing: -0.07em;
+  letter-spacing: var(--letter-spacing-display);
 }
 .case-summary {
   color: var(--color-muted);
@@ -432,7 +546,7 @@ body:not(:has(.home-page)) > #main-content {
 .not-found h1 {
   margin: 15px 0;
   font-size: clamp(42px, 6vw, 70px);
-  letter-spacing: -0.07em;
+  letter-spacing: var(--letter-spacing-display);
 }
 .not-found p {
   max-width: 420px;
@@ -521,15 +635,6 @@ body:not(:has(.home-page)) > #main-content {
   .footer-actions > a {
     gap: 3px;
     font-size: 11px;
-  }
-  .footer-language-switcher {
-    gap: 1px;
-    padding: 2px;
-  }
-  .footer-language-switcher a {
-    min-width: 28px;
-    min-height: 28px;
-    font-size: 9px;
   }
 }
 

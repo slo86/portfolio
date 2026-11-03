@@ -92,14 +92,18 @@
   padding: 0 22px;
 }
 .header-cta:hover {
-  background: var(--color-ink);
   color: #fff;
 }
 .site-header--home .header-language-switcher,
-.site-header--project .header-language-switcher {
+.site-header--project .header-language-switcher,
+.mobile-language-switcher,
+.footer-language-switcher {
   --language-switcher-active-background: #f4f3f1;
   --language-switcher-active-color: #111215;
+  --language-switcher-hover-background: rgb(244 243 241 / 14%);
+  --language-switcher-hover-color: #f4f3f1;
   border-color: rgb(255 255 255 / 42%);
+  color: #f4f3f1;
 }
 .site-header:not(.site-header--home):not(.site-header--project)
   .header-language-switcher {
@@ -121,7 +125,6 @@ body:has(.home-page) .header-cta {
   border-color: #ffffff73;
 }
 body:has(.home-page) .header-cta:hover {
-  background: #f4f3f1;
   color: #101113;
 }
 
@@ -193,7 +196,7 @@ body:has(.home-page) .header-cta:hover {
   margin: clamp(38px, 4vw, 70px) 0 25px;
   font-size: clamp(98px, 13vw, 260px);
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: var(--letter-spacing-display);
   line-height: 0.88;
 }
 html[lang='ru'] .hero h1 {
@@ -230,11 +233,10 @@ html[lang='ru'] .hero-description {
 }
 .hero-cv-link {
   display: inline-flex;
-  min-height: 52px;
   align-items: center;
   gap: 9px;
-  border: 0;
-  padding: 0 8px;
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 4px;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -406,7 +408,7 @@ html[lang='ru'] .hero-description {
     font-family: var(--font-display);
     font-size: clamp(38px, 12vw, 58px);
     font-weight: 650;
-    letter-spacing: -0.06em;
+    letter-spacing: var(--letter-spacing-display);
     line-height: 1;
     text-decoration: none;
   }
@@ -432,11 +434,8 @@ html[lang='ru'] .hero-description {
     text-transform: uppercase;
   }
   .mobile-language-switcher {
-    --language-switcher-active-background: #f4f3f1;
-    --language-switcher-active-color: #111215;
     width: max-content;
     margin-bottom: 18px;
-    border-color: rgb(255 255 255 / 30%);
   }
   .hero {
     min-height: 100svh;

@@ -9,6 +9,7 @@ export const siteConfig: SiteConfig = {
     'A developer portfolio exploring thoughtful interfaces, clear technical decisions, and accessible web experiences. Featured projects are sample concepts.',
   language: 'en',
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
+  showCvButton: true,
   cvUrls: {
     en: '/cv/oleg-slepov-cv-en.pdf',
     ru: '/cv/oleg-slepov-cv-ru.pdf',

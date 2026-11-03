@@ -115,6 +115,7 @@ export interface SiteConfig {
   description: string;
   language: string;
   url: string;
+  showCvButton: boolean;
   email?: string;
   cvUrls?: Readonly<Record<'en' | 'ru', string>>;
   portrait?: ProjectImage;

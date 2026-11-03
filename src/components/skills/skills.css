@@ -46,7 +46,7 @@
   margin: 0;
   font-size: clamp(70px, 6.65vw, 138px);
   font-weight: 700;
-  letter-spacing: -0.05em;
+  letter-spacing: var(--letter-spacing-display);
   line-height: 0.95;
   white-space: nowrap;
 }
@@ -58,7 +58,7 @@
   font-family: inherit;
   font-size: inherit;
   font-weight: 400;
-  letter-spacing: -0.095em;
+  letter-spacing: var(--letter-spacing-display-accent);
   line-height: 1;
 }
 

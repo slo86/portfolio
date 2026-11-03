@@ -31,7 +31,8 @@ body:has(.project-case-page) .header-inner {
   width: var(--home-content-width);
 }
 
-body:has(.project-case-page) .footer-inner a:hover {
+body:has(.project-case-page)
+  :is(.footer-navigation a, .footer-actions > a):hover {
   color: var(--case-text);
 }
 
@@ -56,7 +57,6 @@ body:has(.project-case-page) .footer-inner a:hover {
 }
 
 .site-header--project .header-cta:hover {
-  background: var(--case-text);
   color: var(--case-bg);
 }
 
@@ -149,7 +149,7 @@ body:has(.project-case-page) .footer-inner a:hover {
   margin: clamp(28px, 4vw, 62px) 0 24px;
   font-size: clamp(58px, 6.7vw, 112px);
   font-weight: 700;
-  letter-spacing: -0.07em;
+  letter-spacing: var(--letter-spacing-display);
   line-height: 0.92;
 }
 
@@ -179,8 +179,6 @@ body:has(.project-case-page) .footer-inner a:hover {
   gap: 12px;
   border-radius: 100px;
   padding: 0 24px;
-  background: var(--case-text);
-  color: var(--case-bg);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -191,10 +189,24 @@ body:has(.project-case-page) .footer-inner a:hover {
     background-color 180ms ease;
 }
 
-.case-button:hover,
+.case-button {
+  min-height: 52px;
+  flex: none;
+  gap: 14px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  padding: 0 22px;
+  background: transparent;
+  color: var(--case-text);
+  font-size: 12px;
+}
+
+.case-contact-button {
+  background: var(--case-text);
+  color: var(--case-bg);
+}
+
 .case-contact-button:hover {
   transform: translateY(-2px);
-  background: #fff;
 }
 
 .case-text-link {
@@ -323,7 +335,6 @@ body:has(.project-case-page) .footer-inner a:hover {
 
 .case-carousel-control:hover {
   border-color: var(--case-text);
-  background: var(--case-text);
   color: var(--case-bg);
   transform: translateY(-2px);
 }
@@ -436,7 +447,7 @@ body:has(.project-case-page) .footer-inner a:hover {
 .case-contact h2 {
   margin: 26px 0 0;
   font-weight: 700;
-  letter-spacing: -0.065em;
+  letter-spacing: var(--letter-spacing-display);
   line-height: 0.98;
 }
 
@@ -454,7 +465,7 @@ body:has(.project-case-page) .footer-inner a:hover {
   color: #8d8f93;
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 400;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--letter-spacing-heading);
 }
 
 .case-prose {
@@ -485,7 +496,7 @@ body:has(.project-case-page) .footer-inner a:hover {
   font-family: var(--font-display);
   font-size: clamp(23px, 2vw, 30px);
   font-weight: 650;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--letter-spacing-heading);
   line-height: 1.2;
 }
 
@@ -602,7 +613,7 @@ body:has(.project-case-page) .footer-inner a:hover {
   font-family: var(--font-display);
   font-size: clamp(39px, 4vw, 66px);
   font-weight: 700;
-  letter-spacing: -0.055em;
+  letter-spacing: var(--letter-spacing-heading);
   line-height: 1;
 }
 

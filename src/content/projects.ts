@@ -414,7 +414,7 @@ export const projects = [
     category: 'Influencer advertising platform',
     summary:
       'A platform that helps brands place advertising with hundreds of bloggers and micro-influencers in just a few clicks.',
-    role: 'Co-founder · Product strategy',
+    role: 'Full-stack developer · Architecture',
     period: '2021',
     cover: [
       {

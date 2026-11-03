@@ -5,10 +5,12 @@ import { ArrowRight, DownloadIcon } from '@/components/layout/Icons';
 export function Hero({
   messages,
   role,
+  showCvButton,
   cvUrl,
 }: {
   messages: Dictionary['hero'];
   role: string;
+  showCvButton: boolean;
   cvUrl?: string;
 }) {
   return (
@@ -48,7 +50,7 @@ export function Hero({
             <a href="#work" className="header-cta hero-work-link">
               {messages.exploreWork} <ArrowRight width="17" height="17" />
             </a>
-            {cvUrl ? (
+            {showCvButton && cvUrl ? (
               <a className="hero-cv-link" href={cvUrl} download>
                 {messages.downloadCv} <DownloadIcon width="17" height="17" />
               </a>

@@ -16,6 +16,8 @@ const catalog = { projects, skills, categories, caseStudySlugs };
 
 describe('authored portfolio content', () => {
   it('has a downloadable local CV for every locale', () => {
+    expect(siteConfig.showCvButton).toBe(true);
+
     for (const [locale, cvUrl] of Object.entries(siteConfig.cvUrls ?? {})) {
       expect(
         existsSync(new URL(`../../public${cvUrl}`, import.meta.url)),
@@ -161,7 +163,7 @@ describe('authored portfolio content', () => {
 
     const zoeAdmin = projects.find((project) => project.slug === 'zoe-admin');
     expect(zoeAdmin?.cover[0].src).toBe('/images/projects/zoe-admin/hero.webp');
-    expect(zoeAdmin?.period).toBe('2019-2020');
+    expect(zoeAdmin?.period).toBe('2020-2021');
     expect(zoeAdmin?.caseStudy.showcase.gallery?.map(({ src }) => src)).toEqual(
       [
         '/images/projects/zoe-admin/hero.webp',
@@ -172,6 +174,7 @@ describe('authored portfolio content', () => {
 
     const getContent = projects.find((project) => project.slug === 'relay');
     expect(getContent?.period).toBe('2021');
+    expect(getContent?.role).toBe('Full-stack developer · Architecture');
     expect(zoeAdmin?.skillIds).toEqual([
       'javascript',
       'angularjs',

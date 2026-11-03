@@ -71,7 +71,7 @@
   font-family: var(--font-display);
   font-size: clamp(70px, 6.65vw, 138px);
   font-weight: 700;
-  letter-spacing: -0.05em;
+  letter-spacing: var(--letter-spacing-display);
   line-height: 0.95;
 }
 
@@ -82,7 +82,7 @@
   font-family: inherit;
   font-size: inherit;
   font-weight: 400;
-  letter-spacing: -0.095em;
+  letter-spacing: var(--letter-spacing-display-accent);
   line-height: 1;
 }
 
@@ -209,9 +209,12 @@
 .contact-copy-button:is(:hover, :focus-visible),
 .contact-copy-button[data-copied] {
   border-color: #151618;
-  background: #151618;
   color: #fff;
   transform: translateY(-1px);
+}
+
+.contact-copy-button[data-copied] {
+  background: #151618;
 }
 
 .contact-link-value:is(:hover, :focus-within) .contact-copy-button {

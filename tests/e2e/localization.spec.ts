@@ -10,11 +10,11 @@ test('renders English and Russian homepages with language alternatives', async (
   const heroTitle = page.getByRole('heading', { level: 1 });
   const heroDescription = page.locator('.hero-description');
   await expect(heroTitle).toHaveText('Hello.');
-  await expect(page.getByRole('link', { name: 'Download CV' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'CV' })).toHaveAttribute(
     'href',
     '/cv/oleg-slepov-cv-en.pdf',
   );
-  await expect(page.getByRole('link', { name: 'Download CV' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'CV' })).toHaveAttribute(
     'download',
     '',
   );
@@ -37,7 +37,7 @@ test('renders English and Russian homepages with language alternatives', async (
   await expect(page).toHaveURL('/ru');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await expect(heroTitle).toHaveText('Привет.');
-  await expect(page.getByRole('link', { name: 'Скачать CV' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'CV' })).toHaveAttribute(
     'href',
     '/cv/oleg-slepov-cv-ru.pdf',
   );

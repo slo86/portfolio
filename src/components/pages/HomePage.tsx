@@ -19,6 +19,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Hero
         messages={dictionary.hero}
         role={dictionary.metadata.role}
+        showCvButton={siteConfig.showCvButton}
         cvUrl={siteConfig.cvUrls?.[locale]}
       />
       <Projects locale={locale} messages={dictionary.projects} />

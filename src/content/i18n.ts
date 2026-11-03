@@ -168,7 +168,7 @@ const ru: Dictionary = {
     detail:
       'Объединяю дизайн и сильную инженерную основу, чтобы создавать цифровые продукты, которые хорошо выглядят, стабильно работают и развиваются вместе с задачами.',
     exploreWork: 'Смотреть проекты',
-    downloadCv: 'Скачать CV',
+    downloadCv: 'CV',
     sideNote: 'Продуктовое мышление · Инженерный подход',
   },
   projects: {
@@ -222,8 +222,8 @@ const ru: Dictionary = {
   contact: {
     kicker: 'Контакты',
     title: 'Давайте создадим',
-    accent: 'что-то отличное.',
-    titleAriaLabel: 'Давайте создадим что-то отличное.',
+    accent: 'что-то великое.',
+    titleAriaLabel: 'Давайте создадим что-то великое.',
     intro:
       'Есть интересный проект, предложение или просто хотите поздороваться? Буду рад обсудить.',
     optionsLabel: 'Способы связи',
@@ -323,7 +323,7 @@ const en: Dictionary = {
     detail:
       'Combining thoughtful design with solid engineering to create digital products that look great, work flawlessly, and last.',
     exploreWork: 'Explore my work',
-    downloadCv: 'Download CV',
+    downloadCv: 'CV',
     sideNote: 'Product minded · Engineering driven',
   },
   projects: {
