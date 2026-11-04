@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 
 const sectionSelector = '[data-hash-section]';
+const mobileInputQuery = '(max-width: 767px), (pointer: coarse), (hover: none)';
 
 export function SectionHashSync() {
   useEffect(() => {
@@ -13,8 +14,10 @@ export function SectionHashSync() {
     if (sections.length === 0) return;
 
     let frameId = 0;
+    let scrollEndTimer = 0;
     let pageHeight = 0;
     let sectionOffsets: Array<{ section: HTMLElement; top: number }> = [];
+    const shouldDeferHashSync = window.matchMedia(mobileInputQuery).matches;
 
     const updateHash = () => {
       if (window.scrollY <= 0 && window.location.hash === '') {
@@ -45,10 +48,20 @@ export function SectionHashSync() {
       frameId = 0;
     };
 
-    const scheduleUpdate = () => {
+    const queueUpdate = () => {
       if (frameId === 0) {
         frameId = window.requestAnimationFrame(updateHash);
       }
+    };
+
+    const scheduleUpdate = () => {
+      if (!shouldDeferHashSync) {
+        queueUpdate();
+        return;
+      }
+
+      window.clearTimeout(scrollEndTimer);
+      scrollEndTimer = window.setTimeout(queueUpdate, 160);
     };
 
     const refreshMetrics = () => {
@@ -71,6 +84,7 @@ export function SectionHashSync() {
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', refreshMetrics);
       resizeObserver.disconnect();
+      window.clearTimeout(scrollEndTimer);
       if (frameId !== 0) window.cancelAnimationFrame(frameId);
     };
   }, []);

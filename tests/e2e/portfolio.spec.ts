@@ -46,6 +46,19 @@ test('mobile uses native scrolling without Lenis', async ({ page }) => {
   await expect
     .poll(() => page.evaluate(() => window.scrollY))
     .toBeGreaterThan(0);
+  await expect
+    .poll(() => page.evaluate(() => window.location.hash))
+    .toBe('#work');
+
+  const secondaryCover = page.locator('.project-art-secondary');
+  await expect(secondaryCover).toHaveCount(1);
+  await expect
+    .poll(() =>
+      secondaryCover.evaluate(
+        (image) => (image as HTMLImageElement).currentSrc,
+      ),
+    )
+    .toMatch(/^data:image\/gif/);
 });
 
 test('browser back restores the homepage without smooth root scrolling', async ({
@@ -158,6 +171,17 @@ test('the homepage hash follows the active section while scrolling', async ({
     section.scrollIntoView({ block: 'start' });
   });
   await expect(page).toHaveURL(/#contact$/);
+});
+
+test('project scrolling does not add an automatic hash', async ({ page }) => {
+  await page.goto('/projects/vision-vpn');
+  await expect(page).toHaveURL('/projects/vision-vpn');
+
+  await page.locator('#results').evaluate((section) => {
+    section.scrollIntoView({ block: 'start' });
+  });
+
+  await expect.poll(() => page.evaluate(() => window.location.hash)).toBe('');
 });
 
 test('a project card opens its case study', async ({ page }) => {

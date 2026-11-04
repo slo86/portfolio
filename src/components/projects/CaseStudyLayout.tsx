@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight } from '@/components/layout/Icons';
-import { SectionHashSync } from '@/components/layout/SectionHashSync';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import type { Dictionary } from '@/content/i18n';
 import { localizePath, type Locale } from '@/lib/locales';
@@ -46,9 +45,8 @@ export function CaseStudyLayout({
 
   return (
     <article className="project-case-page" data-project={project.slug}>
-      <SectionHashSync />
       <ScrollReveal />
-      <header id="project" className="case-hero" data-hash-section>
+      <header id="project" className="case-hero">
         {project.cover.length > 1 ? (
           <CaseHeroSlideshow
             covers={project.cover}
@@ -78,7 +76,6 @@ export function CaseStudyLayout({
         id="details"
         className="case-facts-section"
         aria-label={messages.details}
-        data-hash-section
       >
         <div className="case-shell">
           <dl className="case-facts">
@@ -92,11 +89,7 @@ export function CaseStudyLayout({
         </div>
       </section>
 
-      <section
-        id="overview"
-        className="case-section case-overview"
-        data-hash-section
-      >
+      <section id="overview" className="case-section case-overview">
         <div className="case-shell case-overview-grid">
           <div className="case-overview-heading">
             <SectionLabel>{messages.overview}</SectionLabel>
@@ -109,11 +102,7 @@ export function CaseStudyLayout({
         </div>
       </section>
 
-      <section
-        id="showcase"
-        className="case-section case-showcase"
-        data-hash-section
-      >
+      <section id="showcase" className="case-section case-showcase">
         <div className="case-shell">
           <SectionLabel>{messages.showcase}</SectionLabel>
           <CaseShowcaseCarousel
@@ -130,11 +119,7 @@ export function CaseStudyLayout({
         </div>
       </section>
 
-      <section
-        id="results"
-        className="case-section case-results"
-        data-hash-section
-      >
+      <section id="results" className="case-section case-results">
         <div className="case-shell">
           <div className="case-results-heading">
             <SectionLabel>{messages.results}</SectionLabel>
@@ -155,7 +140,7 @@ export function CaseStudyLayout({
         </div>
       </section>
 
-      <section id="contact" className="case-contact" data-hash-section>
+      <section id="contact" className="case-contact">
         <div className="case-shell">
           <SectionLabel>{messages.letsTalk}</SectionLabel>
           <div className="case-contact-grid">

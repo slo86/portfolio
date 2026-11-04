@@ -129,6 +129,14 @@
   opacity: 1;
 }
 
+@media (hover: none), (pointer: coarse) {
+  .project-card,
+  .project-art img,
+  .project-arrow {
+    transition: none;
+  }
+}
+
 .project-card-shade {
   background:
     linear-gradient(180deg, #080a0bc9 0%, transparent 28%),
