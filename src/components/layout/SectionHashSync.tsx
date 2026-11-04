@@ -13,6 +13,8 @@ export function SectionHashSync() {
     if (sections.length === 0) return;
 
     let frameId = 0;
+    let pageHeight = 0;
+    let sectionOffsets: Array<{ section: HTMLElement; top: number }> = [];
 
     const updateHash = () => {
       if (window.scrollY <= 0 && window.location.hash === '') {
@@ -20,18 +22,15 @@ export function SectionHashSync() {
         return;
       }
 
-      const marker = window.innerHeight * 0.35;
-      let activeSection = sections[0];
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      let activeSection = sectionOffsets[0]?.section ?? sections[0];
 
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top > marker) break;
-        activeSection = section;
+      for (const entry of sectionOffsets) {
+        if (entry.top > marker) break;
+        activeSection = entry.section;
       }
 
-      if (
-        window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 2
-      ) {
+      if (window.scrollY + window.innerHeight >= pageHeight - 2) {
         activeSection = sections[sections.length - 1];
       }
 
@@ -52,13 +51,26 @@ export function SectionHashSync() {
       }
     };
 
-    scheduleUpdate();
+    const refreshMetrics = () => {
+      sectionOffsets = sections.map((section) => ({
+        section,
+        top: section.getBoundingClientRect().top + window.scrollY,
+      }));
+      pageHeight = document.documentElement.scrollHeight;
+      scheduleUpdate();
+    };
+
+    const resizeObserver = new ResizeObserver(refreshMetrics);
+
+    refreshMetrics();
+    resizeObserver.observe(document.documentElement);
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('resize', refreshMetrics);
 
     return () => {
       window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('resize', refreshMetrics);
+      resizeObserver.disconnect();
       if (frameId !== 0) window.cancelAnimationFrame(frameId);
     };
   }, []);

@@ -75,6 +75,7 @@ export function Header({
     bootstrapWindow.__portfolioHeaderScrollCleanup?.();
 
     let frameId = 0;
+    let headerHeight = headerRef.current?.offsetHeight ?? 0;
 
     const setHeaderOffset = (offset: number, immediate: boolean) => {
       const header = headerRef.current;
@@ -92,7 +93,6 @@ export function Header({
 
     const updateHeader = () => {
       const currentScrollY = Math.max(0, window.scrollY);
-      const headerHeight = headerRef.current?.offsetHeight ?? 0;
       const directionDelta = currentScrollY - directionAnchorYRef.current;
 
       if (currentScrollY <= 0) {
@@ -154,8 +154,12 @@ export function Header({
       }
     };
 
+    const handleResize = () => {
+      headerHeight = headerRef.current?.offsetHeight ?? 0;
+      handleScroll();
+    };
+
     const initialScrollY = Math.max(0, window.scrollY);
-    const headerHeight = headerRef.current?.offsetHeight ?? 0;
     const restoredState = bootstrapWindow.__portfolioLocaleSwitchHeaderState;
 
     directionAnchorYRef.current = initialScrollY;
@@ -179,11 +183,11 @@ export function Header({
 
     if (!restoredState) updateHeader();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
+    window.addEventListener('resize', handleResize);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('resize', handleResize);
       if (frameId !== 0) window.cancelAnimationFrame(frameId);
     };
   }, [isHome]);

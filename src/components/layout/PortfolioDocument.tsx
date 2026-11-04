@@ -126,6 +126,7 @@ const headerBootScript = `
     let lastObservedScrollY = directionAnchorY;
     let scrollDirection = 0;
     let isInitialDeparture = true;
+    let headerHeight = 0;
 
     const applyHeaderState = (header, offset, hidden, scrolled, immediate) => {
       header.style.setProperty('--header-translate-y', (-Math.max(0, offset)) + 'px');
@@ -141,7 +142,7 @@ const headerBootScript = `
       if (!header) return;
 
       const currentScrollY = Math.max(0, window.scrollY);
-      const headerHeight = header.getBoundingClientRect().height;
+      headerHeight = header.getBoundingClientRect().height;
       const restoredState = window.__portfolioLocaleSwitchHeaderState;
       directionAnchorY = currentScrollY;
       lastObservedScrollY = currentScrollY;
@@ -174,7 +175,6 @@ const headerBootScript = `
       if (!header) return;
 
       const currentScrollY = Math.max(0, window.scrollY);
-      const headerHeight = header.getBoundingClientRect().height;
       const directionDelta = currentScrollY - directionAnchorY;
 
       if (currentScrollY <= 0) {
@@ -225,8 +225,16 @@ const headerBootScript = `
       if (frameId === 0) frameId = window.requestAnimationFrame(update);
     };
 
+    const handleResize = () => {
+      const header = document.querySelector('.site-header');
+      if (!header) return;
+
+      headerHeight = header.getBoundingClientRect().height;
+      handleScroll();
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
+    window.addEventListener('resize', handleResize);
     if (document.readyState === 'loading') {
       window.addEventListener('DOMContentLoaded', initialize, { once: true });
     } else {
@@ -235,7 +243,7 @@ const headerBootScript = `
 
     window.__portfolioHeaderScrollCleanup = () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('resize', handleResize);
       if (frameId !== 0) window.cancelAnimationFrame(frameId);
       delete window.__portfolioHeaderScrollCleanup;
     };
