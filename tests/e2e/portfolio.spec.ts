@@ -21,6 +21,33 @@ test('Lenis enhances wheel scrolling after hydration', async ({ page }) => {
     .toBeGreaterThan(0);
 });
 
+test('mobile uses native scrolling without Lenis', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const root = page.locator('html');
+  const firstReveal = page.locator('[data-reveal]').first();
+  await expect(root).not.toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
+  await expect(firstReveal).toHaveCSS('opacity', '1');
+  await expect(firstReveal).toHaveCSS('translate', 'none');
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document
+            .getAnimations()
+            .filter((animation) => animation.id === 'reveal-slide-up').length,
+      ),
+    )
+    .toBe(0);
+
+  await page.mouse.wheel(0, 600);
+  await expect(root).not.toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(0);
+});
+
 test('browser back restores the homepage without smooth root scrolling', async ({
   page,
 }) => {

@@ -247,7 +247,10 @@ const revealBootScript = `
     if (
       !('IntersectionObserver' in window) ||
       !('animate' in Element.prototype) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia(
+        '(max-width: 767px), (pointer: coarse), (hover: none)',
+      ).matches
     ) return;
 
     const startReveal = () => {

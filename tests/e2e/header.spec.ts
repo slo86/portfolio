@@ -104,13 +104,15 @@ test('the mobile menu opens as a drawer and restores the page on close', async (
   }));
 
   const menuButton = page.getByRole('button', { name: 'Open menu' });
+  const header = page.locator('.site-header');
   const menuLayer = page.locator('.mobile-menu-layer');
   const menuBackdrop = page.locator('.mobile-menu-backdrop');
 
+  await expect(header).toHaveCSS('will-change', 'transform');
   await expect(menuLayer).toHaveCSS('opacity', '1');
-  await expect(menuBackdrop).toHaveCSS('backdrop-filter', 'blur(0px)');
+  await expect(menuBackdrop).toHaveCSS('backdrop-filter', 'none');
   await menuButton.click();
-  await expect(menuBackdrop).toHaveCSS('backdrop-filter', 'blur(4px)');
+  await expect(menuBackdrop).toHaveCSS('backdrop-filter', 'none');
 
   const drawer = page.getByRole('dialog', { name: 'Menu' });
   await expect(drawer).toBeVisible();
@@ -167,7 +169,7 @@ test('the mobile menu opens as a drawer and restores the page on close', async (
 
   await drawer.getByRole('button', { name: 'Close menu' }).click();
 
-  await expect(menuBackdrop).toHaveCSS('backdrop-filter', 'blur(0px)', {
+  await expect(menuBackdrop).toHaveCSS('backdrop-filter', 'none', {
     timeout: 250,
   });
   await expect(drawer).toBeHidden();

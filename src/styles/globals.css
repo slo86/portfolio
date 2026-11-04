@@ -635,6 +635,15 @@ body:has(.home-page) :is(.header-cta, .mobile-menu-toggle),
   }
 }
 
+@media (max-width: 767px), (pointer: coarse), (hover: none) {
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal][data-reveal-state='visible'] {
+    opacity: 1;
+    translate: none;
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

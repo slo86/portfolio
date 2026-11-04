@@ -266,6 +266,17 @@ html[lang='ru'] .hero-description {
   background: #a9aaac;
 }
 @media (max-width: 767px) {
+  .site-header {
+    will-change: transform;
+  }
+  .site-header.site-header--scrolled {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .site-header--home.site-header--scrolled {
+    background: rgb(8 9 11 / 96%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  }
   .header-inner {
     min-height: 74px;
     flex-wrap: nowrap;
@@ -336,22 +347,11 @@ html[lang='ru'] .hero-description {
     border: 0;
     padding: 0;
     background: transparent;
-    -webkit-backdrop-filter: blur(0);
-    backdrop-filter: blur(0);
-    transition:
-      background-color 160ms ease,
-      -webkit-backdrop-filter 120ms ease,
-      backdrop-filter 120ms ease;
-    will-change: background-color, backdrop-filter;
+    transition: background-color 180ms ease;
   }
   .mobile-menu-layer[data-open='true'] .mobile-menu-backdrop {
-    background: rgb(8 9 11 / 58%);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-    transition:
-      background-color 280ms ease,
-      -webkit-backdrop-filter 0s,
-      backdrop-filter 0s;
+    background: rgb(8 9 11 / 72%);
+    transition-duration: 260ms;
   }
   .mobile-menu-drawer {
     position: absolute;
@@ -367,6 +367,7 @@ html[lang='ru'] .hero-description {
     box-shadow: -24px 0 70px rgb(0 0 0 / 28%);
     transform: translateX(100%);
     transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
   }
   .mobile-menu-layer[data-open='true'] .mobile-menu-drawer {
     transform: translateX(0);
