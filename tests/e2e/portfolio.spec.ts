@@ -21,6 +21,62 @@ test('Lenis enhances wheel scrolling after hydration', async ({ page }) => {
     .toBeGreaterThan(0);
 });
 
+test('browser back restores the homepage without smooth root scrolling', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  await expect
+    .poll(() =>
+      page.locator('html').evaluate((element) => {
+        return getComputedStyle(element).scrollBehavior;
+      }),
+    )
+    .toBe('auto');
+
+  const projectLink = page.locator('.project-title-link').first();
+  await projectLink.scrollIntoViewIfNeeded();
+  const homepageScrollY = await page.evaluate(() => window.scrollY);
+  expect(homepageScrollY).toBeGreaterThan(0);
+
+  await projectLink.click();
+  await expect(page).toHaveURL('/projects/vision-vpn');
+
+  await page.goBack();
+  await expect(page).toHaveURL('/');
+  await expect
+    .poll(() =>
+      page.evaluate((expectedScrollY) => {
+        return Math.abs(window.scrollY - expectedScrollY);
+      }, homepageScrollY),
+    )
+    .toBeLessThan(2);
+});
+
+test('the mobile CV link is vertically centered with the work button', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const workButton = page.locator('.hero-work-link');
+  const cvLink = page.locator('.hero-cv-link');
+  await expect(workButton).toBeVisible();
+  await expect(cvLink).toBeVisible();
+
+  const [workBounds, cvBounds] = await Promise.all([
+    workButton.boundingBox(),
+    cvLink.boundingBox(),
+  ]);
+  if (!workBounds || !cvBounds) {
+    throw new Error('The hero action bounds are unavailable');
+  }
+
+  const workCenterY = workBounds.y + workBounds.height / 2;
+  const cvCenterY = cvBounds.y + cvBounds.height / 2;
+  expect(Math.abs(workCenterY - cvCenterY)).toBeLessThan(1);
+});
+
 test('the homepage has a clear main landmark and a working skip link', async ({
   page,
 }) => {

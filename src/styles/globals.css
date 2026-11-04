@@ -16,9 +16,6 @@
   --home-content-width: min(100% - clamp(32px, 12vw, 280px), 1800px);
 }
 
-html {
-  scroll-behavior: smooth;
-}
 body {
   margin: 0;
   background: #fff;
@@ -639,9 +636,6 @@ body:has(.home-page) :is(.header-cta, .mobile-menu-toggle),
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {

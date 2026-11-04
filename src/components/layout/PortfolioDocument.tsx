@@ -317,7 +317,7 @@ export function PortfolioDocument({
   dictionary: Dictionary;
 }>) {
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className="reveal-ready">
+    <html lang={locale} className="reveal-ready">
       {/* This shared component is the root document for both locale layouts. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
