@@ -407,7 +407,7 @@ html[lang='ru'] .hero-description {
     border-bottom: 1px solid rgb(255 255 255 / 13%);
     padding: 17px 0;
     font-family: var(--font-display);
-    font-size: clamp(38px, 12vw, 58px);
+    font-size: clamp(32.3px, 10.2vw, 49.3px);
     font-weight: 650;
     letter-spacing: var(--letter-spacing-display);
     line-height: 1;
@@ -415,7 +415,7 @@ html[lang='ru'] .hero-description {
   }
   .mobile-nav a > span {
     color: #747579;
-    font-size: 9px;
+    font-size: 7.65px;
     font-weight: 800;
     letter-spacing: 0.12em;
   }

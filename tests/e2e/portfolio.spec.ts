@@ -61,6 +61,48 @@ test('mobile uses native scrolling without Lenis', async ({ page }) => {
     .toMatch(/^data:image\/gif/);
 });
 
+test('mobile hash links use native smooth scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  await page.evaluate(() => {
+    const testWindow = window as Window & {
+      __portfolioScrollBehavior?: ScrollBehavior;
+    };
+    const originalScrollIntoView = Element.prototype.scrollIntoView;
+
+    Element.prototype.scrollIntoView = function scrollIntoView(options) {
+      if (typeof options === 'object') {
+        testWindow.__portfolioScrollBehavior = options.behavior;
+      }
+      return originalScrollIntoView.call(this, options);
+    };
+  });
+
+  await page.locator('.hero-work-link').click();
+
+  await expect(page).toHaveURL(/#work$/);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (
+            window as Window & {
+              __portfolioScrollBehavior?: ScrollBehavior;
+            }
+          ).__portfolioScrollBehavior,
+      ),
+    )
+    .toBe('smooth');
+  await expect
+    .poll(() =>
+      page
+        .locator('#work')
+        .evaluate((section) => Math.abs(section.getBoundingClientRect().top)),
+    )
+    .toBeLessThan(1);
+});
+
 test('browser back restores the homepage without smooth root scrolling', async ({
   page,
 }) => {
