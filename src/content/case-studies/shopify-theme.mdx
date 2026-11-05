@@ -1,10 +1,10 @@
 ### Shopify Theme Store release
 
-The project covered the end-to-end development of a production Shopify theme: designing its architecture, implementing 200+ reusable Liquid components, creating two distinct presets, and taking the finished product through Shopify’s full review process. The component library contains 217 files in total: 63 sections and 154 blocks. The theme passed the required checks and is now published in the official Shopify Theme Store with the Bricks and Tiles presets.
+The project covered the end-to-end development of a production Shopify theme: designing its architecture, implementing 200+ reusable components, creating two distinct presets, and taking the finished product through Shopify’s full review process. The theme passed the required checks and is now published in the official Shopify Theme Store with the Bricks and Tiles presets.
 
 ### The problem
 
-Building a production theme at this scale meant solving more than the storefront’s visual layer. More than 200 components needed to remain consistent, configurable, performant, and maintainable while giving merchants enough freedom to shape campaigns and collections without turning every update into custom development.
+Building a production theme at this scale meant solving more than the storefront’s visual layer. 200+ components needed to remain consistent, configurable, performant, and maintainable while giving merchants enough freedom to shape campaigns and collections without turning every update into custom development.
 
 One reusable theme foundation supports two distinct storefront identities. Bricks is tailored to fashion-led brands, while Tiles gives product and lifestyle stores a more playful direction. Both presets share the same section architecture and predictable behavior across screen sizes.
 
@@ -12,7 +12,7 @@ One reusable theme foundation supports two distinct storefront identities. Brick
 
 The work covered the complete theme implementation: component and section architecture, responsive interface behavior, editor configuration, localization, and the quality-assurance cycle required for publication.
 
-- 63 `.liquid` section files in `sections/` and 154 `.liquid` block files in `blocks/` need to share predictable design and interaction patterns.
+- 200+ components need to share predictable design and interaction patterns.
 - Merchants should be able to compose pages from documented sections and blocks.
 - Product discovery and purchase paths must remain clear from small mobile screens to wide desktop layouts.
 - Lighthouse performance and accessibility checks must pass, with close attention to LCP and other loading and rendering metrics.
@@ -21,7 +21,7 @@ The work covered the complete theme implementation: component and section archit
 
 ### Architecture and decisions
 
-Liquid templates provide the server-rendered storefront structure. The 63 files in `sections/` define reusable, merchant-configurable page modules, while the 154 files in `blocks/` provide smaller reusable building blocks that can be composed across the theme. Together, these 217 components cover commerce, content, navigation, and merchandising patterns.
+Liquid templates provide the server-rendered storefront structure. The library of 200+ components includes configurable page sections and nested blocks for composing the interface. They cover commerce, content, navigation, and merchandising patterns.
 
 Section schemas define the content merchants can configure, CSS handles the shared layout and visual tokens, and TypeScript is reserved for focused enhancements that genuinely need browser behavior.
 
@@ -51,7 +51,7 @@ The theme passed the required Shopify checks and was approved for publication in
 
 ### Result
 
-The production theme, its library of 217 components, and both responsive presets passed Shopify’s review. Bricks and Tiles are published in the official Shopify Theme Store and use the same technical foundation while presenting clearly different storefront directions for merchants.
+The production theme, its library of 200+ components, and both responsive presets passed Shopify’s review. Bricks and Tiles are published in the official Shopify Theme Store and use the same technical foundation while presenting clearly different storefront directions for merchants.
 
 ### Lessons to carry forward
 

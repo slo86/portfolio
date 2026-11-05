@@ -6,6 +6,7 @@ import {
   type CaseStudySlug,
 } from '../content/case-studies/registry';
 import { projects } from '../content/projects';
+import { localizeProjects } from '../content/project-translations';
 import { categories, skills } from '../content/skills';
 import type { Locale } from './locales';
 import { validateContent } from './validation';
@@ -31,6 +32,12 @@ const russianCaseStudyLoaders = {
 } satisfies Record<CaseStudySlug, () => Promise<{ default: MDXContent }>>;
 
 validateContent({ projects, skills, categories, caseStudySlugs });
+validateContent({
+  projects: localizeProjects(projects, 'ru'),
+  skills,
+  categories,
+  caseStudySlugs,
+});
 
 export {
   getProjects,

@@ -18,6 +18,7 @@ export interface ProjectLink {
 export interface ProjectCover extends ProjectImage {
   title: string;
   summary: string;
+  summaryLink?: Pick<ProjectLink, 'label' | 'href'>;
   links: readonly ProjectLink[];
 }
 
@@ -30,6 +31,15 @@ export interface ProjectCoverAutoplay {
 export interface ProjectPresentation {
   size: 'wide' | 'standard';
   surface: 'dark' | 'light' | 'lavender';
+  showInGrid?: boolean;
+}
+
+export interface ProjectContactCardContent {
+  eyebrow: string;
+  title: string;
+  summary: string;
+  tags: readonly string[];
+  linkLabel: string;
 }
 
 export interface ProjectOverview {

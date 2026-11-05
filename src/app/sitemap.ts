@@ -1,37 +1,25 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/content/site';
 import { getProjects } from '@/lib/content';
+import { getLanguageAlternates, locales, localizePath } from '@/lib/locales';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projects = getProjects();
-  const languageAlternates = (path: string) => ({
-    languages: {
-      ru: `${siteConfig.url}/ru${path === '/' ? '' : path}`,
-      en: `${siteConfig.url}${path}`,
-      'x-default': `${siteConfig.url}${path}`,
-    },
-  });
-
-  return [
-    {
-      url: siteConfig.url,
-      priority: 1,
-      alternates: languageAlternates('/'),
-    },
-    {
-      url: `${siteConfig.url}/ru`,
-      priority: 1,
-      alternates: languageAlternates('/'),
-    },
-    ...projects.map((project) => ({
-      url: `${siteConfig.url}/projects/${project.slug}`,
-      priority: 0.8,
-      alternates: languageAlternates(`/projects/${project.slug}`),
-    })),
-    ...projects.map((project) => ({
-      url: `${siteConfig.url}/ru/projects/${project.slug}`,
-      priority: 0.8,
-      alternates: languageAlternates(`/projects/${project.slug}`),
-    })),
+  const paths: `/${string}`[] = [
+    '/',
+    ...getProjects().map(({ slug }) => `/projects/${slug}` as const),
   ];
+  const absolute = (path: string) => new URL(path, siteConfig.url).href;
+  return paths.flatMap((path) =>
+    locales.map((locale) => ({
+      url: absolute(localizePath(locale, path)),
+      priority: path === '/' ? 1 : 0.8,
+      alternates: {
+        languages: Object.fromEntries(
+          Object.entries(getLanguageAlternates(path)).map(
+            ([language, href]) => [language, absolute(href)],
+          ),
+        ),
+      },
+    })),
+  );
 }

@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/locales';
+import type { ProjectContactCardContent } from '@/types/content';
 
 export interface Dictionary {
   metadata: {
@@ -46,6 +47,7 @@ export interface Dictionary {
     intro: string;
     cta: string;
     conceptProject: string;
+    contactCard: ProjectContactCardContent;
   };
   skills: {
     kicker: string;
@@ -76,6 +78,7 @@ export interface Dictionary {
     optionsLabel: string;
     copyAddress: string;
     addressCopied: string;
+    copyFailed: string;
     note: string;
   };
   caseStudy: {
@@ -173,19 +176,27 @@ const ru: Dictionary = {
   },
   projects: {
     kicker: 'Избранные работы',
-    title: 'Выбранные',
+    title: 'Избранные',
     accent: 'проекты.',
     intro:
       'Коллекция продуктовых и интерфейсных проектов с фокусом на пользу, ясность и продуманную разработку.',
     cta: 'О моём подходе',
     conceptProject: 'Концепт',
+    contactCard: {
+      eyebrow: 'Открыт к новым проектам',
+      title: 'Ваш проект может быть здесь',
+      summary:
+        'От продуктовых интерфейсов и фронтенда до полноценных веб-приложений — обсудим вашу задачу.',
+      tags: ['Frontend', 'Full-stack', 'UI/UX', 'Performance', 'Consulting'],
+      linkLabel: 'Ваш проект может быть здесь — обсудить проект',
+    },
   },
   skills: {
     kicker: 'О моей работе',
     title: 'Больше, чем',
     accent: 'код.',
     description:
-      'Мой подход — это чистая архитектура, масштабируемые решения и внимание к деталям. Я создаю надёжные продукты, которые легко поддерживать, развивать и адаптировать к новым задачам.',
+      'Мой подход — это чистая архитектура, масштабируемые решения и внимание к деталям. Я создаю надёжные, простые в поддержке продукты, которые приносят реальную пользу, отличаются высокой производительностью и адаптируются к новым задачам.',
     cta: 'ОБСУДИТЬ ПРОЕКТ',
     note: 'Инструменты и технологии, которые я использую',
     imageAlt:
@@ -229,6 +240,7 @@ const ru: Dictionary = {
     optionsLabel: 'Способы связи',
     copyAddress: 'Копировать адрес',
     addressCopied: 'Адрес скопирован',
+    copyFailed: 'Не удалось скопировать. Выделите адрес вручную.',
     note: 'Хорошие проекты начинаются с разговора.',
   },
   caseStudy: {
@@ -334,6 +346,14 @@ const en: Dictionary = {
       'A collection of projects exploring useful products, clear interfaces, and thoughtful engineering.',
     cta: 'About my work',
     conceptProject: 'Concept project',
+    contactCard: {
+      eyebrow: 'Available for new projects',
+      title: 'Your project here',
+      summary:
+        'From product interfaces and front-end systems to complete web applications — let’s discuss your project.',
+      tags: ['Frontend', 'Full-stack', 'UI/UX', 'Performance', 'Consulting'],
+      linkLabel: 'Your project here — let’s discuss your project',
+    },
   },
   skills: {
     kicker: 'About my work',
@@ -383,6 +403,7 @@ const en: Dictionary = {
     optionsLabel: 'Contact options',
     copyAddress: 'Copy address',
     addressCopied: 'Address copied',
+    copyFailed: 'Could not copy. Select the address manually.',
     note: 'Good things start with a conversation.',
   },
   caseStudy: {

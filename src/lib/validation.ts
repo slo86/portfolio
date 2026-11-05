@@ -1,6 +1,7 @@
 import type {
   Project,
   ProjectImage,
+  ProjectLink,
   Skill,
   SkillCategory,
 } from '../types/content';
@@ -30,15 +31,39 @@ function assertValidImage(
   label: string,
 ): void {
   if (
-    !image.src ||
+    !image.src.startsWith('/images/') ||
     !image.alt.trim() ||
-    !Number.isFinite(image.width) ||
-    !Number.isFinite(image.height) ||
+    !Number.isInteger(image.width) ||
+    !Number.isInteger(image.height) ||
     image.width <= 0 ||
     image.height <= 0
   ) {
     throw new Error(
       `Project "${projectSlug}" needs ${label} with alt text and positive dimensions.`,
+    );
+  }
+}
+
+function assertValidProjectLink(
+  link: Pick<ProjectLink, 'label' | 'href'>,
+  projectSlug: string,
+): void {
+  let url: URL;
+  try {
+    url = new URL(link.href, 'https://portfolio.invalid');
+  } catch {
+    throw new Error(`Project "${projectSlug}" has an invalid cover link.`);
+  }
+  if (
+    !link.label.trim() ||
+    !link.href.trim() ||
+    !['https:', 'http:'].includes(url.protocol) ||
+    url.username ||
+    url.password ||
+    !/^(https?:\/\/|\/(?!\/)|#[^\s])/.test(link.href)
+  ) {
+    throw new Error(
+      `Project "${projectSlug}" needs a labeled http(s) cover link without credentials.`,
     );
   }
 }
@@ -77,6 +102,26 @@ export function validateContent({
       throw new Error(`Missing case study for project "${project.slug}".`);
     }
 
+    if (
+      ![
+        project.title,
+        project.category,
+        project.summary,
+        project.role,
+        project.period,
+      ].every((value) => value.trim())
+    ) {
+      throw new Error(`Project "${project.slug}" needs complete metadata.`);
+    }
+    assertUnique(
+      project.skillIds,
+      `skill reference in project "${project.slug}"`,
+    );
+    assertUnique(
+      project.tagSkillIds ?? [],
+      `tag skill in project "${project.slug}"`,
+    );
+
     for (const skillId of project.skillIds) {
       if (!skillIds.has(skillId)) {
         throw new Error(
@@ -107,9 +152,13 @@ export function validateContent({
       }
 
       for (const link of cover.links) {
-        if (!link.label.trim() || !link.href.trim()) {
+        assertValidProjectLink(link, project.slug);
+      }
+      if (cover.summaryLink) {
+        assertValidProjectLink(cover.summaryLink, project.slug);
+        if (!cover.summary.includes(cover.summaryLink.label)) {
           throw new Error(
-            `Project "${project.slug}" has an incomplete cover link.`,
+            `Project "${project.slug}" summary must contain its link label.`,
           );
         }
       }

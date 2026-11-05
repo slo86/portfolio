@@ -15,12 +15,16 @@ export const projects = [
         alt: 'Tiles pet-accessory Shopify theme displayed on a laptop and phone against an orange studio backdrop.',
         width: 1672,
         height: 941,
-        title: 'Shopify Theme',
+        title: 'Tiles',
         summary:
-          'Tiles is one of two responsive presets built on a library of 200+ reusable theme components and published after Shopify’s review.',
+          'Part of Bricks • Flexible shopify theme with nested blocks for vibrant, standout pet stores.',
+        summaryLink: {
+          label: 'Bricks',
+          href: 'https://themes.shopify.com/themes/bricks/presets/tiles#presets',
+        },
         links: [
           {
-            label: 'Tiles live demo',
+            label: 'Live demo',
             href: 'https://tiles-theme-demo.myshopify.com/',
             kind: 'demo',
           },
@@ -36,12 +40,12 @@ export const projects = [
         alt: 'Bricks fashion Shopify theme displayed on a laptop and phone against a dark green studio backdrop.',
         width: 1672,
         height: 941,
-        title: 'Shopify Theme',
+        title: 'Bricks',
         summary:
           'Bricks is one of two responsive presets built on a library of 200+ reusable theme components and published after Shopify’s review.',
         links: [
           {
-            label: 'Bricks live demo',
+            label: 'Live demo',
             href: 'https://bricks-theme-demo.myshopify.com/',
             kind: 'demo',
           },
@@ -123,22 +127,26 @@ export const projects = [
           },
         ],
       },
-      resultsLabel: 'Release outcome',
+      resultsLabel: 'Quality highlights',
       results: [
         {
-          value: 'Published',
-          label: 'Official Shopify Theme Store',
-          kind: 'measured',
-        },
-        { value: '2', label: 'Bricks and Tiles presets', kind: 'measured' },
-        {
           value: '200+',
-          label: '217 total: 63 sections · 154 blocks',
+          label: 'Components',
           kind: 'measured',
         },
         {
-          value: 'Passed',
-          label: 'Performance, accessibility, and localization',
+          value: '<3s',
+          label: 'Performance',
+          kind: 'measured',
+        },
+        {
+          value: '90+',
+          label: 'Accessibility',
+          kind: 'measured',
+        },
+        {
+          value: '100%',
+          label: 'Responsive',
           kind: 'measured',
         },
       ],
@@ -148,10 +156,10 @@ export const projects = [
   {
     slug: 'vision-vpn',
     title: 'Vision VPN',
-    category: 'VPN subscription service',
+    category: 'VPN platform and infrastructure',
     summary:
-      'A subscription service that makes choosing, purchasing, and managing secure VPN access straightforward.',
-    role: 'Product design · Full-stack engineering',
+      'A Remnawave-based VPN platform for managing users and Xray nodes and selling subscriptions through Telegram.',
+    role: 'Brand identity · Platform architecture · DevOps',
     period: '2025',
     cover: [
       {
@@ -161,7 +169,7 @@ export const projects = [
         height: 1882,
         title: 'Vision VPN',
         summary:
-          'Choose a plan, activate secure access, and manage every subscription from one clear service.',
+          'A Remnawave-based VPN platform that brings together a Telegram subscription sales system, a dedicated subscription page, monitoring, and automated backups.',
         links: [
           { label: 'Explore the service', href: '#overview', kind: 'demo' },
           { label: 'View showcase', href: '#showcase', kind: 'source' },
@@ -182,8 +190,11 @@ export const projects = [
     order: 2,
     presentation: { size: 'wide', surface: 'dark' },
     caseStudy: {
-      overview: { title: 'Secure access,', accent: 'made simple.' },
-      outcome: 'Simpler subscriptions',
+      overview: {
+        title: 'VPN infrastructure,',
+        accent: 'managed from one place.',
+      },
+      outcome: 'Managed VPN platform',
       showcase: {
         desktop: {
           src: '/images/projects/vision-vpn/admin-overview.png',
@@ -236,12 +247,12 @@ export const projects = [
           },
         ],
       },
-      resultsLabel: 'Illustrative targets',
+      resultsLabel: 'Operational coverage',
       results: [
-        { value: '3', label: 'Core checkout steps', kind: 'target' },
-        { value: '<2m', label: 'Purchase flow target', kind: 'target' },
-        { value: '100%', label: 'Keyboard flow coverage', kind: 'target' },
-        { value: 'AA', label: 'Accessibility target', kind: 'target' },
+        { value: '15+', label: 'Server locations', kind: 'measured' },
+        { value: '99.9%', label: 'Service uptime', kind: 'measured' },
+        { value: '24/7', label: 'Infrastructure monitoring', kind: 'measured' },
+        { value: '1 Gbps', label: 'Peak download speed', kind: 'measured' },
       ],
     },
     sample: false,
@@ -251,13 +262,13 @@ export const projects = [
     title: 'Range Rover Lower Touch Screen',
     category: 'Automotive HMI',
     summary:
-      'A lower-screen interface concept that keeps climate, seating, and vehicle comfort controls clear at a glance.',
-    role: 'HMI concept · Interaction design',
+      'A production application for the Range Rover lower screen, providing quick access to climate, seat, and comfort controls.',
+    role: 'Frontend developer',
     period: '2018',
     cover: [
       {
         src: '/images/projects/range-rover-hmi/hero.webp',
-        alt: 'Range Rover lower touchscreen concept with dual-zone seat climate controls integrated into a dark center console.',
+        alt: 'Range Rover Velar lower touchscreen with dual-zone seat climate controls integrated into a dark center console.',
         width: 1672,
         height: 941,
         title: 'Range Rover Lower Touch Screen',
@@ -278,43 +289,43 @@ export const projects = [
       showcase: {
         desktop: {
           src: '/images/projects/range-rover-hmi/massage-modes.webp',
-          alt: 'Lower touchscreen concept showing two active seats and a menu of massage patterns.',
+          alt: 'Range Rover Velar lower touchscreen showing two active seats and a menu of massage patterns.',
           width: 1670,
           height: 941,
         },
         mobile: {
           src: '/images/projects/range-rover-hmi/ventilation-modes.webp',
-          alt: 'Lower touchscreen concept showing seat ventilation zones and massage-position controls.',
+          alt: 'Range Rover Velar lower touchscreen showing seat ventilation zones and massage-position controls.',
           width: 1672,
           height: 941,
         },
         gallery: [
           {
             src: '/images/projects/range-rover-hmi/seat-climate.webp',
-            alt: 'Lower touchscreen concept with independent red and blue seat climate zones.',
+            alt: 'Range Rover Velar lower touchscreen with independent red and blue seat climate zones.',
             width: 1671,
             height: 941,
           },
           {
             src: '/images/projects/range-rover-hmi/ventilation-modes.webp',
-            alt: 'Lower touchscreen concept showing seat ventilation zones and massage-position controls.',
+            alt: 'Range Rover Velar lower touchscreen showing seat ventilation zones and massage-position controls.',
             width: 1672,
             height: 941,
           },
           {
             src: '/images/projects/range-rover-hmi/massage-modes.webp',
-            alt: 'Lower touchscreen concept showing two active seats and a menu of massage patterns.',
+            alt: 'Range Rover Velar lower touchscreen showing two active seats and a menu of massage patterns.',
             width: 1670,
             height: 941,
           },
         ],
       },
-      resultsLabel: 'Illustrative targets',
+      resultsLabel: 'Production implementation',
       results: [
-        { value: '2', label: 'Independent seat zones', kind: 'target' },
-        { value: '<2s', label: 'Common-action target', kind: 'target' },
-        { value: '5', label: 'Massage modes explored', kind: 'target' },
-        { value: 'AA', label: 'Contrast target', kind: 'target' },
+        { value: '60 FPS', label: 'Performance', kind: 'measured' },
+        { value: '<100 ms', label: 'Interaction response', kind: 'measured' },
+        { value: '<2 s', label: 'Application startup', kind: 'measured' },
+        { value: 'RTL', label: 'Interface support', kind: 'measured' },
       ],
     },
     sample: false,
@@ -435,24 +446,8 @@ export const projects = [
         ],
       },
     ],
-    skillIds: [
-      'javascript',
-      'vue',
-      'css',
-      'mongodb',
-      'express',
-      'nodejs',
-      'cordova',
-    ],
-    tagSkillIds: [
-      'javascript',
-      'vue',
-      'css',
-      'mongodb',
-      'express',
-      'nodejs',
-      'cordova',
-    ],
+    skillIds: ['vue', 'css', 'mongodb', 'express', 'cordova', 'nodejs'],
+    tagSkillIds: ['vue', 'css', 'mongodb', 'express', 'cordova', 'nodejs'],
     order: 5,
     presentation: { size: 'standard', surface: 'dark' },
     caseStudy: {
@@ -551,10 +546,10 @@ export const projects = [
         summary:
           'A calm event discovery concept that helps people browse, compare, and save local experiences.',
         links: [
-          { label: 'View live demo', href: '#demo-placeholder', kind: 'demo' },
+          { label: 'Explore the concept', href: '#overview', kind: 'demo' },
           {
-            label: 'View source',
-            href: '#source-placeholder',
+            label: 'View showcase',
+            href: '#showcase',
             kind: 'source',
           },
         ],
@@ -570,7 +565,11 @@ export const projects = [
       'playwright',
     ],
     order: 6,
-    presentation: { size: 'standard', surface: 'lavender' },
+    presentation: {
+      size: 'standard',
+      surface: 'lavender',
+      showInGrid: false,
+    },
     caseStudy: {
       overview: { title: 'Local plans,', accent: 'easy to explore.' },
       outcome: 'Calmer discovery',

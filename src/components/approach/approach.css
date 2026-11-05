@@ -50,6 +50,7 @@
   font-size: inherit;
   font-weight: 400;
   letter-spacing: var(--letter-spacing-display-accent);
+  white-space: nowrap;
 }
 
 .approach-intro {
@@ -206,6 +207,12 @@
   }
 }
 
+@media (max-width: 767px) {
+  .approach-heading .approach-cta {
+    display: none;
+  }
+}
+
 @media (max-width: 680px) {
   .approach-section {
     padding: 68px 0 62px;
@@ -241,15 +248,14 @@
     line-height: 0.95;
   }
 
+  .approach-heading h2:lang(ru) {
+    font-size: clamp(44px, 15vw, 76px);
+  }
+
   .approach-intro {
     margin: 0;
     font-size: 15px;
     line-height: 1.65;
-  }
-
-  .approach-cta {
-    width: fit-content;
-    margin: 2px 0 0;
   }
 
   .approach-steps {

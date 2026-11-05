@@ -1,38 +1,39 @@
-**Interface concept.** Range Rover Lower Touch HMI is an exploratory lower-screen direction, not a production interface or an official Jaguar Land Rover project. The imagery is conceptual, and no usability or safety results are claimed.
+**Production interface.** Range Rover Lower Touch Screen is a frontend application installed in Range Rover Velar vehicles. My role was frontend developer, implementing the in-vehicle interface for the lower display.
 
 ### The problem
 
 A lower console display brings climate, seating, and vehicle-comfort controls into one surface. That convenience can also create a dense interface where frequently used actions become difficult to locate without looking away for too long.
 
-This concept explores a calmer hierarchy for those controls. Driver and passenger zones remain visually distinct, the current seat state is visible at a glance, and related actions stay close to the physical rotary controls beneath the display.
+The application uses a clear hierarchy for those controls. Driver and passenger zones remain visually distinct, the current seat state is visible at a glance, and related actions stay close to the physical rotary controls beneath the display.
 
 ### Role and constraints
 
-The concept covers visual hierarchy, interaction states, and a set of key comfort screens for the lower HMI.
+I worked on the frontend implementation of the lower HMI, including its interaction states and key comfort screens.
 
 - Driver and passenger controls need clearly separated zones.
 - Heating, cooling, massage, and power states must be identifiable without relying on color alone.
 - Common climate actions should remain available without opening a deep menu.
 - The layout must account for touch use, quick glances, and the adjacent physical dials.
+- The interface must support right-to-left layouts without breaking its control hierarchy.
 
 ### Information architecture and decisions
 
-The upper navigation keeps Climate, Seats, Vehicle, and Settings in consistent positions. The active section uses both a highlighted surface and a label, while the central seat illustrations make the selected zone and intensity visible before a user reaches for a secondary control.
+The implemented upper navigation keeps Climate, Seats, Vehicle, and Settings in consistent positions. The active section uses both a highlighted surface and a label, while the central seat illustrations make the selected zone and intensity visible before a user reaches for a secondary control.
 
-The concept treats the two rotary controls as part of the interface rather than decoration. Screen content aligns with their positions so that temperature or seat-comfort feedback has a stable visual anchor. Secondary functions such as massage patterns open in a compact panel without displacing the primary seat zones.
+The application treats the two rotary controls as part of the interface rather than decoration. Screen content aligns with their positions so that temperature or seat-comfort feedback has a stable visual anchor. Secondary functions such as massage patterns open in a compact panel without displacing the primary seat zones.
 
 ### Interaction and accessibility
 
-Selected controls use shape, outline, text, and icon changes in addition to turquoise, red, or blue accents. Power states remain explicit, and the two seat zones keep the same spatial relationship across the explored screens.
+Selected controls use shape, outline, text, and icon changes in addition to turquoise, red, or blue accents. Power states remain explicit, and the two seat zones keep the same spatial relationship across the application screens.
 
-A production version would need validation in the installed viewing angle, reach envelope, and lighting conditions. Touch-target size, type scale, distraction time, haptic feedback, localization, and behavior while the vehicle is moving would all require testing with representative hardware.
+Because the application runs in a vehicle, its frontend must remain predictable across the installed viewing angle, touch interactions, and changing lighting conditions. Clear states and stable control positions help keep common actions easy to recognize.
 
-### Result and next steps
+### Result
 
-The result is a focused visual direction covering dual-zone seat climate, massage modes, and seat ventilation. It shows how the lower screen and physical controls could read as one coordinated system.
+The result is a production lower-screen application installed in Range Rover Velar vehicles. It covers dual-zone seat climate, massage modes, and seat ventilation, coordinating the touchscreen with the physical controls below it.
 
-The next step would be a task-based prototype tested in a representative center console. The study should measure whether people can recognize the active zone, change a common setting, and return to the primary screen without losing context.
+This case study presents the interface and my frontend role; it does not claim measured usability or safety results.
 
 ### Lessons to carry forward
 
-An in-vehicle interface benefits from restraint. Consistent zones, persistent state, and a short path to frequent actions matter more than fitting every available feature onto the first screen.
+Frontend engineering for an in-vehicle interface benefits from restraint. Consistent zones, persistent state, and a short path to frequent actions matter more than fitting every available feature onto the first screen.

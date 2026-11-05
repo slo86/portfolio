@@ -206,6 +206,21 @@
   height: 15px;
 }
 
+.contact-copy-error {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 190px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #151618;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+}
+
 .contact-copy-button:is(:hover, :focus-visible),
 .contact-copy-button[data-copied] {
   border-color: #151618;

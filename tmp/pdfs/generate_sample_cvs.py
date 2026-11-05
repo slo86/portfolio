@@ -60,10 +60,10 @@ DATA = {
             },
             {
                 "title": "Range Rover HMI",
-                "meta": "2018 / HMI concept and interaction design",
+                "meta": "2018 / Frontend development",
                 "body": (
-                    "A lower-screen interface concept for climate, seats, and "
-                    "comfort settings."
+                    "A production lower-screen application installed in Range "
+                    "Rover Velar vehicles for climate, seat, and comfort controls."
                 ),
             },
         ],
@@ -95,6 +95,7 @@ DATA = {
     },
     "ru": {
         "filename": "oleg-slepov-cv-ru.pdf",
+        "public_filename": "oleg-slepov-resume-ru.pdf",
         "name": "Олег Слепов",
         "role": "Старший инженер-программист",
         "badge": "ОБРАЗЕЦ CV / ДЕМО-КОНТЕНТ",
@@ -124,10 +125,10 @@ DATA = {
             },
             {
                 "title": "Range Rover HMI",
-                "meta": "2018 / HMI-концепт и дизайн взаимодействия",
+                "meta": "2018 / Фронтенд-разработка",
                 "body": (
-                    "Концепт нижнего экрана для климата, сидений и настроек "
-                    "комфорта автомобиля."
+                    "Серийное приложение нижнего экрана для климата, сидений и "
+                    "настроек комфорта в автомобилях Range Rover Velar."
                 ),
             },
         ],
@@ -366,7 +367,8 @@ def main() -> None:
     register_fonts()
     for locale, content in DATA.items():
         output_path = create_cv(locale, content)
-        copy2(output_path, PUBLIC_DIR / output_path.name)
+        public_filename = content.get("public_filename", output_path.name)
+        copy2(output_path, PUBLIC_DIR / public_filename)
         print(output_path)
 
 

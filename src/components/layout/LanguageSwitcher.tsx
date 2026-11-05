@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
+import type { LocaleScrollPosition } from '@/lib/browser-bootstrap/locale-scroll';
 import {
   locales,
   localeSwitchScrollStorageKey,
@@ -67,9 +68,6 @@ export function LanguageSwitcher({
         ) || 0
       ),
     );
-    destination.hash = '';
-    event.currentTarget.href = destination.href;
-
     try {
       window.sessionStorage.setItem(
         localeSwitchScrollStorageKey,
@@ -91,8 +89,12 @@ export function LanguageSwitcher({
                 offset: switchedFromHeader ? 0 : headerOffset,
               }
             : null,
-        }),
+        } satisfies LocaleScrollPosition),
       );
+      // Remove the hash only after saving it; native navigation is the fallback
+      // when session storage is unavailable.
+      destination.hash = '';
+      event.currentTarget.href = destination.href;
     } catch {
       // The link still works when storage is unavailable.
     }

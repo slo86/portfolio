@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { siteConfig } from '../../src/content/site';
 
 test('renders English and Russian homepages with language alternatives', async ({
   page,
@@ -10,13 +11,8 @@ test('renders English and Russian homepages with language alternatives', async (
   const heroTitle = page.getByRole('heading', { level: 1 });
   const heroDescription = page.locator('.hero-description');
   await expect(heroTitle).toHaveText('Hello.');
-  await expect(page.getByRole('link', { name: 'CV' })).toHaveAttribute(
-    'href',
-    '/cv/oleg-slepov-cv-en.pdf',
-  );
-  await expect(page.getByRole('link', { name: 'CV' })).toHaveAttribute(
-    'download',
-    '',
+  await expect(page.locator('.hero-cv-link')).toHaveCount(
+    siteConfig.showCvButton ? 1 : 0,
   );
   const englishTitleSize = await heroTitle.evaluate((element) =>
     Number.parseFloat(getComputedStyle(element).fontSize),
@@ -37,9 +33,8 @@ test('renders English and Russian homepages with language alternatives', async (
   await expect(page).toHaveURL('/ru');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await expect(heroTitle).toHaveText('Привет.');
-  await expect(page.getByRole('link', { name: 'Резюме' })).toHaveAttribute(
-    'href',
-    '/cv/oleg-slepov-resume-ru.pdf',
+  await expect(page.locator('.hero-cv-link')).toHaveCount(
+    siteConfig.showCvButton ? 1 : 0,
   );
   const russianTitleSize = await heroTitle.evaluate((element) =>
     Number.parseFloat(getComputedStyle(element).fontSize),
@@ -51,7 +46,7 @@ test('renders English and Russian homepages with language alternatives', async (
   expect(russianDescriptionSize).toBeCloseTo(englishDescriptionSize * 0.9, 2);
   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
     'href',
-    /^https:\/\/example\.com\/?$/,
+    siteConfig.url,
   );
 });
 
@@ -59,6 +54,7 @@ test('language switchers preserve the project route and current section', async 
   page,
 }) => {
   await page.goto('/projects/vision-vpn');
+  await expect(page.locator('html')).toHaveClass(/\blenis\b/);
   await page.evaluate(() => {
     window.history.replaceState(null, '', '#overview');
   });

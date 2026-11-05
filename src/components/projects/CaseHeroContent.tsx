@@ -20,6 +20,20 @@ export function CaseHeroContent({
   messages: Dictionary['caseStudy'];
 }) {
   const reveal = !animate;
+  const { summaryLink } = cover;
+  const summaryLinkStart = summaryLink
+    ? cover.summary.indexOf(summaryLink.label)
+    : -1;
+  const summary =
+    summaryLink && summaryLinkStart >= 0 ? (
+      <>
+        {cover.summary.slice(0, summaryLinkStart)}
+        <a href={summaryLink.href}>{summaryLink.label}</a>
+        {cover.summary.slice(summaryLinkStart + summaryLink.label.length)}
+      </>
+    ) : (
+      cover.summary
+    );
 
   return (
     <div className="case-shell case-hero-content">
@@ -40,7 +54,7 @@ export function CaseHeroContent({
           data-reveal={reveal || undefined}
           data-reveal-delay={reveal ? '2' : undefined}
         >
-          {cover.summary}
+          {summary}
         </p>
         {cover.links.length > 0 ? (
           <div className="case-links" aria-label={messages.projectLinks}>

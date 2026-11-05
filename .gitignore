@@ -10,3 +10,4 @@ artifacts/
 !.env.example
 .DS_Store
 .npm-cache/
+public/scripts/

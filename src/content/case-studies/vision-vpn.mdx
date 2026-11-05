@@ -1,50 +1,43 @@
-**Independent project.** Vision VPN is a VPN subscription service that brings account access, connection setup, and infrastructure operations into one product. This case study documents the product and technical approach without claiming unverified commercial or network results.
+**Independent project.** Vision VPN is a subscription VPN platform built around Remnawave. It combines user and Xray node management, subscription sales through a Telegram bot, and a subscription page on a separate domain. The system runs in Docker Swarm with server-load monitoring and automatic database backups.
 
 ### The problem
 
-Buying a VPN subscription can force people to make several decisions at once: which plan to choose, what the renewal terms mean, which devices are supported, and how access becomes active after payment. Technical language and fragmented account screens can make a simple purchase feel uncertain.
+Running a VPN service involves two connected areas: a clear way for users to purchase and manage access, and a reliable operational layer for users, nodes, deployments, monitoring, and data recovery. When these concerns are spread across unrelated tools, routine maintenance becomes harder and subscription state is more difficult to keep consistent.
 
-Vision VPN brings plan selection, checkout, activation, and subscription management into one service. The interface explains the commitment before payment and gives each subscription a clear state after purchase.
+Vision VPN separates the user-facing sales and subscription interfaces from infrastructure management while connecting them through Remnawave.
 
-### Role and constraints
+### Project scope
 
-The project covers product framing, purchase-flow architecture, responsive interface design, and the boundary between subscription management and VPN infrastructure.
+The implementation brings the main product and operational concerns into one system:
 
-- Prices, billing periods, renewal terms, and cancellation rules should be visible before checkout.
-- The purchase flow should work with a keyboard and remain understandable on a narrow screen.
-- Account, payment, and entitlement states need distinct, recoverable error handling.
-- Network speed, privacy, and uptime claims require real infrastructure testing and are outside this project's scope.
+- Remnawave manages users and Xray nodes.
+- A dedicated sales service works through a Telegram bot.
+- A subscription page on a separate domain communicates with Remnawave.
+- The complete stack is deployed in Docker Swarm.
+- Server load is monitored, and the Remnawave and subscription-sales databases are backed up automatically.
 
-### Purchase flow and information architecture
+### Subscription experience
 
-The journey uses three core steps: choose a plan, confirm account and payment details, then activate access. Plans use the same information order so people can compare billing periods, supported devices, and included locations without translating different card layouts.
+The Telegram bot is the user-facing channel for subscription sales. It gives the sales service a familiar interface without exposing infrastructure controls to customers.
 
-The order summary stays visible before the final action and separates the current charge from future renewal. After purchase, the account view becomes the source of truth for status, renewal date, connected devices, and available applications.
+After access is issued, a dedicated subscription page provides subscription information from its own domain. The page communicates with Remnawave, keeping the customer-facing view connected to the panel that manages access.
 
 ### Service architecture
 
-Remnawave manages VPN access and subscription provisioning. The Telegram bot gives users a direct channel for onboarding, checking subscription status, and receiving access instructions.
+Remnawave acts as the control plane for VPN access: administrators use it to manage users and the Xray nodes that provide connectivity. The subscription-sales service and the separate subscription page remain distinct from the control panel, so each part has a focused responsibility.
 
-Docker packages the service components, Portainer provides operational control over the containers, and Grafana surfaces service health and resource metrics. Keeping these concerns separate makes deployment and infrastructure state easier to inspect.
+All components run in Docker Swarm. This provides a shared deployment model for the panel, sales service, subscription page, monitoring, and supporting services across the infrastructure.
 
-The interface shown here uses illustrative data. A production service also requires audited session handling, encrypted secrets, payment-provider compliance, and operational monitoring.
+### Monitoring and backups
 
-### Subscription management
+The monitoring layer tracks server load so infrastructure health is visible during operation. Automatic backups cover both the Remnawave database and the subscription-sales service database, protecting the two stores that are essential to restoring user access and sales data.
 
-The account area distinguishes active, pending, expiring, and ended subscriptions with text as well as color. Primary actions change with the state: complete payment, download an application, renew access, or review cancellation details.
+Monitoring and backups are treated as parts of the product rather than follow-up maintenance tasks. Backup recovery procedures still need regular verification as the system changes.
 
-The mobile experience prioritizes connection status and location choice, while the administration view surfaces aggregate subscription and server health. Both views use the same vocabulary for plans and status so support conversations do not require translation between systems.
+### Result
 
-### Accessibility and validation
-
-Every field keeps a visible label, validation messages point to a specific correction, and focus moves to the first blocking error after submission. Price changes are announced without replacing the full page, and the essential purchase summary does not depend on animation or color.
-
-Playwright scenarios would cover plan selection, failed and successful payment states, account activation, keyboard navigation, and responsive overflow. Security, latency, and availability would need separate infrastructure tests before any production claim could be made.
-
-### Result and next steps
-
-This case documents the service model, responsive purchase flow, and operating stack rather than measured conversion or network results. Further usability testing can check whether people understand the renewal terms, complete checkout, and find their active access without assistance.
+Vision VPN brings subscription sales, access management, Xray node operations, deployment, monitoring, and database backups into one operational platform. The result is a system with clear boundaries between customer-facing services and infrastructure control, while Remnawave keeps subscription access connected to the underlying VPN network.
 
 ### Lessons to carry forward
 
-Trust in a subscription product starts before payment. Clear terms, predictable state changes, and recoverable errors are as important to the experience as the feature being purchased.
+A subscription service is only as dependable as its operational foundation. Clear service boundaries, observable infrastructure, and recoverable data are essential parts of the customer experience.

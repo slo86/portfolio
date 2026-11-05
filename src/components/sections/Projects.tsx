@@ -1,4 +1,4 @@
-import { getProjects, getSkills } from '@/lib/content';
+import { getProjects } from '@/lib/content';
 import type { Dictionary } from '@/content/i18n';
 import type { Locale } from '@/lib/locales';
 import { ArrowRight } from '@/components/layout/Icons';
@@ -43,9 +43,9 @@ export function Projects({
         </header>
         <ProjectGrid
           projects={getProjects(locale)}
-          skills={getSkills(locale)}
           locale={locale}
           conceptProjectLabel={messages.conceptProject}
+          contactCard={messages.contactCard}
         />
       </div>
     </section>

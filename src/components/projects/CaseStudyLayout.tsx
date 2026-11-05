@@ -5,7 +5,8 @@ import { ArrowRight } from '@/components/layout/Icons';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import type { Dictionary } from '@/content/i18n';
 import { localizePath, type Locale } from '@/lib/locales';
-import type { Project, SkillView } from '@/types/content';
+import type { Project } from '@/types/content';
+import { getSkillNames } from '@/lib/catalog';
 import { CaseHeroContent } from './CaseHeroContent';
 import { CaseHeroSlideshow } from './CaseHeroSlideshow';
 import { CaseShowcaseCarousel } from './CaseShowcaseCarousel';
@@ -20,21 +21,16 @@ function SectionLabel({ children }: { children: string }) {
 
 export function CaseStudyLayout({
   project,
-  skills,
   children,
   locale,
   messages,
 }: {
   project: Project;
-  skills: readonly SkillView[];
   children: ReactNode;
   locale: Locale;
   messages: Dictionary['caseStudy'];
 }) {
-  const skillNames = new Map(skills.map((skill) => [skill.id, skill.name]));
-  const stack = project.skillIds
-    .map((id) => skillNames.get(id) ?? id)
-    .join(' · ');
+  const stack = getSkillNames(project.skillIds).join(' · ');
   const primaryCover = project.cover[0];
   const facts = [
     { label: messages.facts.role, value: project.role },
@@ -123,6 +119,9 @@ export function CaseStudyLayout({
         <div className="case-shell">
           <div className="case-results-heading">
             <SectionLabel>{messages.results}</SectionLabel>
+            <h2 className="case-results-label">
+              {project.caseStudy.resultsLabel}
+            </h2>
           </div>
           <dl className="case-results-grid">
             {project.caseStudy.results.map((result, index) => (

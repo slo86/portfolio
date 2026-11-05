@@ -7,9 +7,22 @@ import type { Project, SkillCategory, SkillView } from '../types/content';
 const orderedProjects: readonly Project[] = [...projects].sort(
   (a, b) => a.order - b.order,
 );
+const localizedProjects: Readonly<Record<Locale, readonly Project[]>> = {
+  en: orderedProjects,
+  ru: localizeProjects(orderedProjects, 'ru'),
+};
+const skillNames = new Map(skills.map(({ id, name }) => [id as string, name]));
+
+export function getSkillNames(ids: readonly string[]): string[] {
+  return ids.map((id) => {
+    const name = skillNames.get(id);
+    if (!name) throw new Error(`Unknown skill "${id}".`);
+    return name;
+  });
+}
 
 export function getProjects(locale: Locale = 'en'): readonly Project[] {
-  return localizeProjects(orderedProjects, locale);
+  return localizedProjects[locale];
 }
 
 export function getProjectBySlug(

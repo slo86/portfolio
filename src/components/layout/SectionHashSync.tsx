@@ -16,6 +16,7 @@ export function SectionHashSync() {
     let frameId = 0;
     let scrollEndTimer = 0;
     let pageHeight = 0;
+    let restoreFrame = 0;
     let sectionOffsets: Array<{ section: HTMLElement; top: number }> = [];
     const shouldDeferHashSync = window.matchMedia(mobileInputQuery).matches;
 
@@ -75,17 +76,74 @@ export function SectionHashSync() {
 
     const resizeObserver = new ResizeObserver(refreshMetrics);
 
+    // A scrollspy hash points to the section start, while Back should return to
+    // the exact card the visitor left. Save that position on the history entry.
+    const saveCurrentPosition = () => {
+      window.history.replaceState(
+        {
+          ...window.history.state,
+          portfolioScroll: {
+            pathname: window.location.pathname,
+            x: window.scrollX,
+            y: window.scrollY,
+          },
+        },
+        '',
+        window.location.href,
+      );
+    };
+    const savePosition = (event: MouseEvent) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      )
+        return;
+      const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
+      if (!anchor || anchor.target || anchor.hasAttribute('download')) return;
+      const destination = new URL(anchor.href);
+      if (
+        destination.origin !== window.location.origin ||
+        destination.pathname === window.location.pathname
+      )
+        return;
+      saveCurrentPosition();
+    };
+    const savedPosition = window.history.state?.portfolioScroll;
+    if (
+      savedPosition?.pathname === window.location.pathname &&
+      Number.isFinite(savedPosition.x) &&
+      Number.isFinite(savedPosition.y)
+    ) {
+      restoreFrame = window.requestAnimationFrame(() => {
+        window.scrollTo({
+          left: savedPosition.x,
+          top: savedPosition.y,
+          behavior: 'instant',
+        });
+        refreshMetrics();
+      });
+    }
+
     refreshMetrics();
     resizeObserver.observe(document.documentElement);
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', refreshMetrics);
+    document.addEventListener('click', savePosition, true);
+    window.addEventListener('pagehide', saveCurrentPosition);
 
     return () => {
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', refreshMetrics);
+      document.removeEventListener('click', savePosition, true);
+      window.removeEventListener('pagehide', saveCurrentPosition);
       resizeObserver.disconnect();
       window.clearTimeout(scrollEndTimer);
       if (frameId !== 0) window.cancelAnimationFrame(frameId);
+      if (restoreFrame !== 0) window.cancelAnimationFrame(restoreFrame);
     };
   }, []);
 

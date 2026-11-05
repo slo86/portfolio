@@ -25,6 +25,7 @@ interface ProjectTranslation {
   overview: { title: string; accent: string };
   outcome: string;
   resultsLabel: string;
+  resultValues?: readonly [string, string, string, string];
   resultLabels: readonly [string, string, string, string];
 }
 
@@ -39,14 +40,14 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
       {
         alt: 'Тема Shopify Tiles для аксессуаров питомцев на ноутбуке и телефоне на оранжевом студийном фоне.',
         summary:
-          'Tiles — один из двух адаптивных пресетов на базе 200+ переиспользуемых компонентов темы, опубликованных после проверки Shopify.',
-        linkLabels: ['Демо Tiles', 'Открыть в Shopify'],
+          'Часть Bricks • Гибкая тема Shopify с вложенными блоками для ярких, запоминающихся зоомагазинов.',
+        linkLabels: ['Открыть демо', 'Открыть в Shopify'],
       },
       {
         alt: 'Модная тема Shopify Bricks на ноутбуке и телефоне на тёмно-зелёном студийном фоне.',
         summary:
           'Bricks — один из двух адаптивных пресетов на базе 200+ переиспользуемых компонентов темы, опубликованных после проверки Shopify.',
-        linkLabels: ['Демо Bricks', 'Открыть в Shopify'],
+        linkLabels: ['Открыть демо', 'Открыть в Shopify'],
       },
     ],
     showcase: {
@@ -67,25 +68,26 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
     },
     overview: { title: 'Создано для современных', accent: 'брендов.' },
     outcome: 'Публикация в Shopify Theme Store',
-    resultsLabel: 'Результат публикации',
+    resultsLabel: 'Качество реализации',
+    resultValues: ['200+', '<3 с', '90+', '100%'],
     resultLabels: [
-      'Официальный Shopify Theme Store',
-      'Пресеты Bricks и Tiles',
-      '217 всего: 63 секции · 154 блока',
-      'Производительность, доступность и локализация',
+      'Компоненты',
+      'Производительность',
+      'Доступность',
+      'Адаптивность',
     ],
   },
   'vision-vpn': {
-    category: 'VPN-сервис по подписке',
+    category: 'VPN-платформа и инфраструктура',
     summary:
-      'Сервис, который упрощает выбор, покупку и управление безопасным VPN-доступом.',
-    role: 'Продуктовый дизайн · Full-stack-разработка',
+      'VPN-платформа на базе Remnawave для управления пользователями и Xray-нодами, продажи подписок через Telegram.',
+    role: 'Брендинг · Архитектура платформы · DevOps',
     period: '2025',
     covers: [
       {
         alt: 'Мобильные экраны подключения и выбора локации VisionVPN рядом с административной панелью на фоне глобальной сети.',
         summary:
-          'Выберите тариф, активируйте безопасный доступ и управляйте подпиской в одном понятном сервисе.',
+          'VPN-платформа на базе Remnawave объединяет систему продажи подписок через Telegram, отдельную страницу подписки, мониторинг и автоматическое резервное копирование.',
         linkLabels: ['Изучить сервис', 'Смотреть галерею'],
       },
     ],
@@ -103,25 +105,29 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
         'Telegram-бот Vision VPN с доступом к мини-приложению.',
       ],
     },
-    overview: { title: 'Безопасный доступ,', accent: 'просто и понятно.' },
-    outcome: 'Простое управление подпиской',
-    resultsLabel: 'Целевые показатели',
+    overview: {
+      title: 'VPN-инфраструктура,',
+      accent: 'под единым управлением.',
+    },
+    outcome: 'Управляемая VPN-платформа',
+    resultsLabel: 'Операционный контур',
+    resultValues: ['15+', '99,9%', '24/7', '1 Гбит/с'],
     resultLabels: [
-      'Основные шаги покупки',
-      'Цель по времени покупки',
-      'Покрытие клавиатурных сценариев',
-      'Цель доступности',
+      'Серверных локаций',
+      'Доступность сервиса',
+      'Мониторинг инфраструктуры',
+      'Максимальная скорость загрузки',
     ],
   },
   'range-rover-hmi': {
     category: 'Автомобильный HMI',
     summary:
-      'Концепт нижнего экрана, где климат, сиденья и настройки комфорта легко считываются с первого взгляда.',
-    role: 'HMI-концепт · Дизайн взаимодействия',
+      'Серийное приложение для нижнего экрана Range Rover с быстрым доступом к климату, настройкам сидений и функциям комфорта.',
+    role: 'Фронтенд-разработчик',
     period: '2018',
     covers: [
       {
-        alt: 'Концепт нижнего экрана Range Rover с двухзонным климатом сидений в тёмной центральной консоли.',
+        alt: 'Нижний экран Range Rover Velar с двухзонным климатом сидений в тёмной центральной консоли.',
         summary:
           'Климат, сиденья и комфорт — для быстрого распознавания и уверенного управления.',
         linkLabels: ['Смотреть обзор', 'Смотреть галерею'],
@@ -129,9 +135,9 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
     ],
     showcase: {
       desktopAlt:
-        'Концепт нижнего экрана с двумя активными сиденьями и меню режимов массажа.',
+        'Нижний экран Range Rover Velar с двумя активными сиденьями и меню режимов массажа.',
       mobileAlt:
-        'Концепт нижнего экрана с зонами вентиляции и настройками положения массажа.',
+        'Нижний экран Range Rover Velar с зонами вентиляции и настройками положения массажа.',
       galleryAlts: [
         'Нижний экран с независимыми красными и синими зонами климата сидений.',
         'Нижний экран с зонами вентиляции и настройками положения массажа.',
@@ -140,12 +146,13 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
     },
     overview: { title: 'Повседневные функции,', accent: 'всегда под рукой.' },
     outcome: 'Понятное управление комфортом',
-    resultsLabel: 'Целевые показатели',
+    resultsLabel: 'Серийная реализация',
+    resultValues: ['60 FPS', '<100 мс', '<2 с', 'RTL'],
     resultLabels: [
-      'Независимые зоны сидений',
-      'Цель для частых действий',
-      'Исследованные режимы массажа',
-      'Цель по контрасту',
+      'Производительность',
+      'Отклик на действия',
+      'Запуск приложения',
+      'Поддержка интерфейса',
     ],
   },
   'zoe-admin': {
@@ -153,7 +160,7 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
     summary:
       'Админка для управления колонками с голосовым ассистентом Zoe и связанными сервисами в 2 000+ каютах круизного судна.',
     role: 'Разработка админ-приложения · Работа в команде',
-    period: '2020-2021',
+    period: '2019-2020',
     covers: [
       {
         alt: 'Панель Zoe Admin на ноутбуке рядом с колонкой Zoe в каюте круизного судна.',
@@ -216,6 +223,7 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
     },
     outcome: 'Быстрый запуск кампаний',
     resultsLabel: 'Факты из презентации 2020 года',
+    resultValues: ['2×', '1 день', 'iOS + Android', '6+'],
     resultLabels: [
       'Средний CPM в 2 раза ниже Facebook по данным презентации',
       'Заявленный путь от подключения до публикации рекламы',
@@ -227,14 +235,14 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
     category: 'Платформа поиска событий',
     summary:
       'Спокойный интерфейс для поиска, сравнения и сохранения интересных событий рядом.',
-    role: 'Концепция продукта · Дизайн опыта',
+    role: 'Концепция продукта · Проектирование пользовательского опыта',
     period: 'Демонстрационный концепт',
     covers: [
       {
         alt: 'Иллюстрация платформы Lumen с карточками событий, фильтрами и городским гидом.',
         summary:
           'Спокойный интерфейс для поиска, сравнения и сохранения интересных событий рядом.',
-        linkLabels: ['Открыть демо', 'Исходный код'],
+        linkLabels: ['Изучить концепт', 'Посмотреть интерфейсы'],
       },
     ],
     showcase: {
@@ -242,7 +250,7 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
         'Платформа Lumen с карточками событий, фильтрами и городским гидом.',
       mobileAlt: 'Адаптивное представление платформы событий Lumen.',
     },
-    overview: { title: 'События рядом,', accent: 'легко выбирать.' },
+    overview: { title: 'События рядом —', accent: 'выбирать легко.' },
     outcome: 'Спокойный поиск',
     resultsLabel: 'Целевые показатели',
     resultLabels: [
@@ -254,11 +262,29 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
   },
 };
 
-function translateProject(project: Project, translation: ProjectTranslation) {
-  const cover = project.cover.map((item, coverIndex) => {
+function translateProject(
+  project: Project,
+  translation: ProjectTranslation,
+): Project {
+  if (
+    translation.covers.length !== project.cover.length ||
+    translation.covers.some(
+      (cover, index) =>
+        cover.linkLabels.length !== project.cover[index].links.length ||
+        cover.linkLabels.some((label) => !label.trim()),
+    ) ||
+    (project.caseStudy.showcase.gallery?.length ?? 0) !==
+      (translation.showcase.galleryAlts?.length ?? 0)
+  ) {
+    throw new Error(
+      `Incomplete Russian translation for project "${project.slug}".`,
+    );
+  }
+  const translateCover = (
+    item: ProjectCover,
+    coverIndex: number,
+  ): ProjectCover => {
     const translatedCover = translation.covers[coverIndex];
-
-    if (!translatedCover) return item;
 
     return {
       ...item,
@@ -266,18 +292,25 @@ function translateProject(project: Project, translation: ProjectTranslation) {
       summary: translatedCover.summary,
       links: item.links.map((link, linkIndex) => ({
         ...link,
-        label: translatedCover.linkLabels[linkIndex] ?? link.label,
+        label: translatedCover.linkLabels[linkIndex],
       })),
     };
-  }) as [ProjectCover, ...ProjectCover[]];
+  };
+  const cover: Project['cover'] = [
+    translateCover(project.cover[0], 0),
+    ...project.cover
+      .slice(1)
+      .map((item, index) => translateCover(item, index + 1)),
+  ];
 
   const results = project.caseStudy.results.map((result, index) => ({
     ...result,
-    label: translation.resultLabels[index] ?? result.label,
+    value: translation.resultValues?.[index] ?? result.value,
+    label: translation.resultLabels[index],
   })) as [ProjectResult, ProjectResult, ProjectResult, ProjectResult];
   const gallery = project.caseStudy.showcase.gallery?.map((image, index) => ({
     ...image,
-    alt: translation.showcase.galleryAlts?.[index] ?? image.alt,
+    alt: translation.showcase.galleryAlts![index],
   })) as [ProjectImage, ...ProjectImage[]] | undefined;
 
   return {
@@ -316,7 +349,11 @@ export function localizeProjects(
   if (locale === 'en') return projects;
 
   return projects.map((project) => {
-    const translation = ruProjects[project.slug as CaseStudySlug];
-    return translation ? translateProject(project, translation) : project;
+    if (!Object.hasOwn(ruProjects, project.slug)) {
+      throw new Error(
+        `Missing Russian translation for project "${project.slug}".`,
+      );
+    }
+    return translateProject(project, ruProjects[project.slug as CaseStudySlug]);
   });
 }

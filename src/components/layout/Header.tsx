@@ -3,20 +3,18 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  initializeHeaderScroll,
+  type HeaderScrollController,
+} from '@/lib/browser-bootstrap/header-scroll';
+import { getBrowserBootstrapState } from '@/lib/browser-bootstrap/state';
 import type { Dictionary } from '@/content/i18n';
-import { siteConfig } from '@/content/site';
 import { localizePath, type Locale } from '@/lib/locales';
 import { ArrowRight, CloseIcon, MenuIcon } from './Icons';
 import { Container } from './Container';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 type HeaderMessages = Dictionary['header'];
-
-type RestoredHeaderState = {
-  hidden: boolean;
-  scrolled: boolean;
-  offset: number;
-};
 
 const scrollLockKeys = new Set([
   'ArrowDown',
@@ -28,17 +26,13 @@ const scrollLockKeys = new Set([
   ' ',
 ]);
 
-type HeaderBootstrapWindow = Window & {
-  __portfolioHeaderScrollCleanup?: () => void;
-  __portfolioLocaleSwitchHeaderState?: RestoredHeaderState;
-  __portfolioLocaleSwitchRestoringScroll?: boolean;
-};
-
 export function Header({
+  name,
   locale,
   messages,
   languageSwitcherLabel,
 }: {
+  name: string;
   locale: Locale;
   messages: HeaderMessages;
   languageSwitcherLabel: string;
@@ -54,143 +48,31 @@ export function Header({
     { href: `${homeHref}#skills`, label: messages.links.about },
     { href: `${homeHref}#contact`, label: messages.links.contact },
   ] as const;
-  const [isVisible, setIsVisible] = useState(true);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const directionAnchorYRef = useRef(0);
-  const lastObservedScrollYRef = useRef(0);
-  const scrollDirectionRef = useRef(0);
-  const isInitialDepartureRef = useRef(true);
-  const menuOpenRef = useRef(false);
+  const controllerRef = useRef<HeaderScrollController | null>(null);
+  const restoreMenuFocusRef = useRef(false);
 
   useLayoutEffect(() => {
-    menuOpenRef.current = isMenuOpen;
-  }, [isMenuOpen]);
-
-  useLayoutEffect(() => {
-    const bootstrapWindow = window as HeaderBootstrapWindow;
-    bootstrapWindow.__portfolioHeaderScrollCleanup?.();
-
-    let frameId = 0;
-    let headerHeight = headerRef.current?.offsetHeight ?? 0;
-
-    const setHeaderOffset = (offset: number, immediate: boolean) => {
-      const header = headerRef.current;
-      if (!header) return;
-
-      header.style.setProperty(
-        '--header-translate-y',
-        `${-Math.max(0, offset)}px`,
-      );
-      header.style.setProperty(
-        '--header-transition-duration',
-        immediate ? '0ms' : '320ms',
-      );
-    };
-
-    const updateHeader = () => {
-      const currentScrollY = Math.max(0, window.scrollY);
-      const directionDelta = currentScrollY - directionAnchorYRef.current;
-
-      if (currentScrollY <= 0) {
-        isInitialDepartureRef.current = true;
-        setHeaderOffset(0, true);
-        setIsVisible(true);
-        setIsScrolled(false);
-        directionAnchorYRef.current = 0;
-      } else if (
-        isInitialDepartureRef.current &&
-        currentScrollY < headerHeight
-      ) {
-        setHeaderOffset(currentScrollY, true);
-        setIsVisible(true);
-        setIsScrolled(false);
-      } else if (isInitialDepartureRef.current) {
-        isInitialDepartureRef.current = false;
-        setHeaderOffset(headerHeight, true);
-        setIsVisible(false);
-        setIsScrolled(true);
-        directionAnchorYRef.current = currentScrollY;
-      } else if (!menuOpenRef.current && Math.abs(directionDelta) >= 8) {
-        const shouldShow = directionDelta < 0;
-
-        setHeaderOffset(shouldShow ? 0 : headerHeight, false);
-        setIsVisible(shouldShow);
-        setIsScrolled(true);
-        directionAnchorYRef.current = currentScrollY;
-      }
-
-      frameId = 0;
-    };
-
-    const handleScroll = () => {
-      const currentScrollY = Math.max(0, window.scrollY);
-
-      if (bootstrapWindow.__portfolioLocaleSwitchRestoringScroll) {
-        directionAnchorYRef.current = currentScrollY;
-        lastObservedScrollYRef.current = currentScrollY;
-        scrollDirectionRef.current = 0;
-        return;
-      }
-
-      delete bootstrapWindow.__portfolioLocaleSwitchHeaderState;
-      const eventDelta = currentScrollY - lastObservedScrollYRef.current;
-
-      if (eventDelta !== 0) {
-        const nextDirection = Math.sign(eventDelta);
-
-        if (nextDirection !== scrollDirectionRef.current) {
-          directionAnchorYRef.current = lastObservedScrollYRef.current;
-          scrollDirectionRef.current = nextDirection;
-        }
-        lastObservedScrollYRef.current = currentScrollY;
-      }
-
-      if (frameId === 0) {
-        frameId = window.requestAnimationFrame(updateHeader);
-      }
-    };
-
-    const handleResize = () => {
-      headerHeight = headerRef.current?.offsetHeight ?? 0;
-      handleScroll();
-    };
-
-    const initialScrollY = Math.max(0, window.scrollY);
-    const restoredState = bootstrapWindow.__portfolioLocaleSwitchHeaderState;
-
-    directionAnchorYRef.current = initialScrollY;
-    lastObservedScrollYRef.current = initialScrollY;
-    scrollDirectionRef.current = 0;
-    isInitialDepartureRef.current = restoredState
-      ? initialScrollY <= headerHeight && !restoredState.scrolled
-      : initialScrollY <= headerHeight;
-
-    if (restoredState) {
-      setHeaderOffset(restoredState.offset, true);
-      /* eslint-disable react-hooks/set-state-in-effect -- Adopt the pre-hydration header state before the first paint. */
-      setIsVisible(!restoredState.hidden);
-      setIsScrolled(restoredState.scrolled);
-      /* eslint-enable react-hooks/set-state-in-effect */
-    } else if (!isInitialDepartureRef.current) {
-      setHeaderOffset(headerHeight, true);
-      setIsVisible(false);
-      setIsScrolled(true);
-    }
-
-    if (!restoredState) updateHeader();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleResize);
-
+    const header = headerRef.current;
+    if (!header) return;
+    const bootstrap = getBrowserBootstrapState();
+    bootstrap.cancelHeaderBoot?.();
+    delete bootstrap.cancelHeaderBoot;
+    const controller = bootstrap.header ?? initializeHeaderScroll(header);
+    controllerRef.current = controller;
+    delete bootstrap.header;
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
-      if (frameId !== 0) window.cancelAnimationFrame(frameId);
+      controller.destroy();
+      controllerRef.current = null;
     };
-  }, [isHome]);
+  }, [isHome, isProject]);
+
+  useLayoutEffect(() => {
+    controllerRef.current?.setMenuOpen(isMenuOpen);
+  }, [isMenuOpen]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -208,6 +90,13 @@ export function Header({
     const previousScrollLock = document.body.dataset.scrollLocked;
     const lockedBodyWidth = body.getBoundingClientRect().width;
     const drawer = drawerRef.current;
+    const menuButton = menuButtonRef.current;
+    const background = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        '.site-header, #main-content, .site-footer, .skip-link',
+      ),
+    ).map((element) => ({ element, inert: element.inert }));
+    for (const { element } of background) element.inert = true;
     const focusableElements = drawer?.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled])',
     );
@@ -221,7 +110,11 @@ export function Header({
     body.dataset.scrollLocked = 'true';
     focusableElements?.[0]?.focus();
 
-    const preventScroll = (event: Event) => event.preventDefault();
+    const preventScroll = (event: Event) => {
+      if (!(event.target instanceof Node) || !drawer?.contains(event.target)) {
+        event.preventDefault();
+      }
+    };
     const restoreScrollPosition = () => {
       if (
         window.scrollX !== lockedScrollX ||
@@ -237,8 +130,8 @@ export function Header({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        restoreMenuFocusRef.current = true;
         setIsMenuOpen(false);
-        menuButtonRef.current?.focus();
         return;
       }
 
@@ -246,7 +139,10 @@ export function Header({
         const firstElement = focusableElements[0];
         const lastElement = focusableElements[focusableElements.length - 1];
 
-        if (event.shiftKey && document.activeElement === firstElement) {
+        if (!drawer?.contains(document.activeElement)) {
+          event.preventDefault();
+          firstElement.focus();
+        } else if (event.shiftKey && document.activeElement === firstElement) {
           event.preventDefault();
           lastElement.focus();
         } else if (!event.shiftKey && document.activeElement === lastElement) {
@@ -266,6 +162,7 @@ export function Header({
 
       if (
         scrollLockKeys.has(event.key) &&
+        !(target instanceof Node && drawer?.contains(target)) &&
         !isEditableTarget &&
         !isButtonActivation
       ) {
@@ -290,6 +187,11 @@ export function Header({
       body.style.right = previousBodyRight;
       body.style.left = previousBodyLeft;
       body.style.width = previousBodyWidth;
+      for (const { element, inert } of background) element.inert = inert;
+      if (restoreMenuFocusRef.current) {
+        restoreMenuFocusRef.current = false;
+        menuButton?.focus({ preventScroll: true });
+      }
 
       if (previousScrollLock === undefined) {
         delete body.dataset.scrollLocked;
@@ -317,23 +219,11 @@ export function Header({
 
   const closeMenu = () => setIsMenuOpen(false);
   const closeMenuAndRestoreFocus = () => {
+    restoreMenuFocusRef.current = true;
     closeMenu();
-    menuButtonRef.current?.focus();
   };
   const openMenu = () => {
-    const currentScrollY = Math.max(0, window.scrollY);
-
-    isInitialDepartureRef.current = currentScrollY <= 0;
-    directionAnchorYRef.current = currentScrollY;
-    lastObservedScrollYRef.current = currentScrollY;
-    scrollDirectionRef.current = 0;
-    headerRef.current?.style.setProperty('--header-translate-y', '0px');
-    headerRef.current?.style.setProperty(
-      '--header-transition-duration',
-      '320ms',
-    );
-    setIsVisible(true);
-    setIsScrolled(currentScrollY > 0);
+    controllerRef.current?.show();
     setIsMenuOpen(true);
   };
 
@@ -344,9 +234,6 @@ export function Header({
         suppressHydrationWarning
         className={[
           'site-header',
-          !isVisible && 'site-header--hidden',
-          isScrolled &&
-            'site-header--scrolled backdrop-blur-xl backdrop-saturate-125',
           isHome && 'site-header--home',
           isProject && 'site-header--project',
         ]
@@ -363,7 +250,7 @@ export function Header({
               O.
             </span>
             <span className="wordmark-text">
-              <strong>{siteConfig.name}</strong>
+              <strong>{name}</strong>
               <span>{messages.tagline}</span>
             </span>
           </Link>

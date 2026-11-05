@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getDictionary } from '@/content/i18n';
 import { siteConfig } from '@/content/site';
-import { localizePath, type Locale } from './locales';
+import { getLanguageAlternates, localizePath, type Locale } from './locales';
 
 export function createSiteMetadata(locale: Locale): Metadata {
   const dictionary = getDictionary(locale);
@@ -16,7 +16,7 @@ export function createSiteMetadata(locale: Locale): Metadata {
     description: dictionary.metadata.description,
     alternates: {
       canonical,
-      languages: { ru: '/ru', en: '/', 'x-default': '/' },
+      languages: getLanguageAlternates(),
     },
     openGraph: {
       type: 'website',
@@ -28,7 +28,7 @@ export function createSiteMetadata(locale: Locale): Metadata {
       url: canonical,
       images: [
         {
-          url: '/images/og.svg',
+          url: '/opengraph-image',
           width: 1200,
           height: 630,
           alt: dictionary.metadata.ogImageAlt,

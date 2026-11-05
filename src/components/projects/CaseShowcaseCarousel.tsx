@@ -2,15 +2,12 @@
 
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { useRef, useState } from 'react';
-import type { Swiper as SwiperInstance } from 'swiper';
-import { A11y, FreeMode, Keyboard } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import 'swiper/css';
-import 'swiper/css/a11y';
+import { useState } from 'react';
+import useEmblaCarousel from 'embla-carousel-react';
 import { ArrowRight } from '@/components/layout/Icons';
 import type { Dictionary } from '@/content/i18n';
 import type { ProjectImage } from '@/types/content';
+import { useCaseCarousel, useShortSwipeSnap } from './useCaseCarousel';
 
 const loadShowcaseLightbox = () => import('./ShowcaseLightbox');
 
@@ -22,7 +19,9 @@ const ShowcaseLightbox = dynamic(
 
 function preloadShowcaseLightbox() {
   if (typeof window !== 'undefined') {
-    void loadShowcaseLightbox();
+    void loadShowcaseLightbox().catch(() => {
+      // Prefetching is optional; opening the preview can retry the request.
+    });
   }
 }
 
@@ -35,92 +34,73 @@ export function CaseShowcaseCarousel({
   projectTitle: string;
   messages: Dictionary['caseStudy'];
 }) {
-  const [edges, setEdges] = useState({
-    isBeginning: true,
-    isEnd: images.length <= 1,
-  });
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
-  const swiperRef = useRef<SwiperInstance | null>(null);
-  const updateEdges = (swiper: SwiperInstance) => {
-    setEdges((current) => {
-      const next = {
-        isBeginning: swiper.isBeginning,
-        isEnd: swiper.isEnd,
-      };
-
-      return current.isBeginning === next.isBeginning &&
-        current.isEnd === next.isEnd
-        ? current
-        : next;
-    });
-  };
+  const [emblaRef, api] = useEmblaCarousel({
+    align: 'start',
+    loop: false,
+    dragFree: false,
+    skipSnaps: false,
+    containScroll: 'trimSnaps',
+    duration: 24,
+    breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } },
+  });
+  const { canScrollPrev, canScrollNext, navigate } = useCaseCarousel(api);
+  useShortSwipeSnap(api);
 
   return (
     <div className="case-showcase-carousel" data-reveal>
-      <Swiper
-        a11y={{
-          containerMessage: `${projectTitle}: ${messages.visualShowcase}`,
-          itemRoleDescriptionMessage: messages.showcaseImage,
-        }}
-        className="case-showcase-swiper"
-        breakpoints={{
-          768: { spaceBetween: 24 },
-        }}
-        effect="slide"
-        freeMode
-        keyboard={{ enabled: true, onlyInViewport: true }}
-        modules={[A11y, FreeMode, Keyboard]}
-        onProgress={updateEdges}
-        onSlideChange={updateEdges}
-        onSwiper={(swiper) => {
-          swiperRef.current = swiper;
-          updateEdges(swiper);
-        }}
-        slidesPerView="auto"
-        spaceBetween={16}
-        speed={700}
+      <div
+        ref={emblaRef}
+        className="case-showcase-viewport"
+        role="region"
+        aria-roledescription={messages.lightbox.carousel}
+        aria-label={`${projectTitle}: ${messages.visualShowcase}`}
       >
-        {images.map((image, index) => (
-          <SwiperSlide
-            key={`${image.src}-${index}`}
-            style={{ aspectRatio: `${image.width} / ${image.height}` }}
-          >
-            <figure className="case-showcase-slide">
-              <button
-                type="button"
-                className="case-showcase-preview"
-                aria-label={`${messages.openImagePreview}: ${image.alt}`}
-                aria-haspopup="dialog"
-                onClick={() => {
-                  if (swiperRef.current?.allowClick !== false) {
-                    setPreviewIndex(index);
-                  }
-                }}
-                onFocus={preloadShowcaseLightbox}
-                onMouseEnter={preloadShowcaseLightbox}
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  sizes="(max-width: 767px) calc(100vw - 32px), 88vw"
-                />
-              </button>
-            </figure>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+        <div className="case-showcase-container">
+          {images.map((image, index) => (
+            <div
+              key={`${image.src}-${index}`}
+              className="case-showcase-item"
+              style={{ aspectRatio: `${image.width} / ${image.height}` }}
+              role="group"
+              aria-roledescription={messages.showcaseImage}
+              aria-label={`${index + 1} / ${images.length}`}
+            >
+              <figure className="case-showcase-slide">
+                <button
+                  type="button"
+                  className="case-showcase-preview"
+                  aria-label={`${messages.openImagePreview}: ${image.alt}`}
+                  aria-haspopup="dialog"
+                  onClick={() => setPreviewIndex(index)}
+                  onFocus={preloadShowcaseLightbox}
+                  onMouseEnter={preloadShowcaseLightbox}
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    sizes="(max-width: 767px) calc(100vw - 32px), 88vw"
+                    draggable={false}
+                  />
+                </button>
+              </figure>
+            </div>
+          ))}
+        </div>
+      </div>
       <div
         className="case-showcase-controls"
+        role="group"
         aria-label={messages.showcaseNavigation}
       >
         <button
           type="button"
           className="case-carousel-control case-carousel-control--previous"
           aria-label={messages.previousShowcaseImage}
-          disabled={edges.isBeginning}
-          onClick={() => swiperRef.current?.slidePrev()}
+          disabled={!canScrollPrev}
+          onClick={() => navigate('previous')}
         >
           <ArrowRight width="20" height="20" />
         </button>
@@ -128,8 +108,8 @@ export function CaseShowcaseCarousel({
           type="button"
           className="case-carousel-control"
           aria-label={messages.nextShowcaseImage}
-          disabled={edges.isEnd}
-          onClick={() => swiperRef.current?.slideNext()}
+          disabled={!canScrollNext}
+          onClick={() => navigate('next')}
         >
           <ArrowRight width="20" height="20" />
         </button>

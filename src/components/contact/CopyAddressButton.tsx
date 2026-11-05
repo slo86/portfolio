@@ -6,6 +6,7 @@ interface CopyAddressButtonProps {
   value: string;
   copyLabel: string;
   copiedLabel: string;
+  failedLabel: string;
 }
 
 function CopyIcon() {
@@ -48,22 +49,30 @@ export function CopyAddressButton({
   value,
   copyLabel,
   copiedLabel,
+  failedLabel,
 }: CopyAddressButtonProps) {
   const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const mounted = useRef(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
       if (resetTimer.current) {
         clearTimeout(resetTimer.current);
       }
-    },
-    [],
-  );
+    };
+  }, []);
 
   async function copyAddress() {
+    setFailed(false);
+    setCopied(false);
+    if (resetTimer.current) clearTimeout(resetTimer.current);
     try {
       await navigator.clipboard.writeText(value);
+      if (!mounted.current) return;
       setCopied(true);
 
       if (resetTimer.current) {
@@ -72,7 +81,9 @@ export function CopyAddressButton({
 
       resetTimer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
+      if (!mounted.current) return;
       setCopied(false);
+      setFailed(true);
     }
   }
 
@@ -88,8 +99,8 @@ export function CopyAddressButton({
       data-copied={copied || undefined}
     >
       {copied ? <CheckIcon /> : <CopyIcon />}
-      <span className="sr-only" aria-live="polite">
-        {copied ? `${copiedLabel}: ${value}` : ''}
+      <span className={failed ? 'contact-copy-error' : 'sr-only'} role="status">
+        {failed ? failedLabel : copied ? `${copiedLabel}: ${value}` : ''}
       </span>
     </button>
   );

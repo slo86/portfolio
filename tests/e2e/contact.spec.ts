@@ -45,7 +45,7 @@ test('contact addresses can be copied to the clipboard', async ({
 
   const copyEmail = page
     .locator('#contact')
-    .getByRole('button', { name: 'Copy address: slepov.ol.n@gmail.com' });
+    .getByRole('button', { name: /slepov\.ol\.n@gmail\.com$/ });
 
   await copyEmail.click();
 

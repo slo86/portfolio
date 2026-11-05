@@ -5,7 +5,7 @@ test('the Approach section presents the working process and Contact link', async
   page,
 }) => {
   await page.goto('/');
-  const section = page.locator('#approach');
+  const section = page.locator('#about');
 
   await expect(section.getByText('Approach', { exact: true })).toBeVisible();
   await expect(section.getByRole('heading', { level: 2 })).toHaveText(
@@ -31,7 +31,7 @@ test('the Approach section fits narrow and wide viewports', async ({
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
 
-    const dimensions = await page.locator('#approach').evaluate((section) => ({
+    const dimensions = await page.locator('#about').evaluate((section) => ({
       viewport: document.documentElement.clientWidth,
       page: document.documentElement.scrollWidth,
       section: section.scrollWidth,
@@ -47,7 +47,7 @@ test('the Approach section passes automated accessibility checks', async ({
 }) => {
   await page.goto('/');
   const result = await new AxeBuilder({ page })
-    .include('#approach')
+    .include('#about')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
 
@@ -66,7 +66,7 @@ test('the Approach section remains available without JavaScript', async ({
   try {
     const page = await context.newPage();
     await page.goto('/');
-    const section = page.locator('#approach');
+    const section = page.locator('#about');
 
     await expect(
       section.getByRole('heading', { name: 'From idea to impact.' }),

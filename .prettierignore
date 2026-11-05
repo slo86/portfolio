@@ -9,3 +9,4 @@ artifacts
 .codex
 .git
 public/images/*.svg
+public/scripts/

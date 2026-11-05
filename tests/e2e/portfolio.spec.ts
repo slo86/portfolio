@@ -279,7 +279,9 @@ test('browser back restores the homepage without smooth root scrolling', async (
     )
     .toBe('auto');
 
-  const projectLink = page.locator('.project-title-link').first();
+  const projectLink = page.locator(
+    '.project-title-link[href="/projects/vision-vpn"]',
+  );
   await projectLink.scrollIntoViewIfNeeded();
   const homepageScrollY = await page.evaluate(() => window.scrollY);
   expect(homepageScrollY).toBeGreaterThan(0);
@@ -288,7 +290,7 @@ test('browser back restores the homepage without smooth root scrolling', async (
   await expect(page).toHaveURL('/projects/vision-vpn');
 
   await page.goBack();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL(/\/(?:#work)?$/);
   await expect
     .poll(() =>
       page.evaluate((expectedScrollY) => {
@@ -296,30 +298,6 @@ test('browser back restores the homepage without smooth root scrolling', async (
       }, homepageScrollY),
     )
     .toBeLessThan(2);
-});
-
-test('the mobile CV link is vertically centered with the work button', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-
-  const workButton = page.locator('.hero-work-link');
-  const cvLink = page.locator('.hero-cv-link');
-  await expect(workButton).toBeVisible();
-  await expect(cvLink).toBeVisible();
-
-  const [workBounds, cvBounds] = await Promise.all([
-    workButton.boundingBox(),
-    cvLink.boundingBox(),
-  ]);
-  if (!workBounds || !cvBounds) {
-    throw new Error('The hero action bounds are unavailable');
-  }
-
-  const workCenterY = workBounds.y + workBounds.height / 2;
-  const cvCenterY = cvBounds.y + cvBounds.height / 2;
-  expect(Math.abs(workCenterY - cvCenterY)).toBeLessThan(1);
 });
 
 test('the homepage has a clear main landmark and a working skip link', async ({
@@ -338,15 +316,15 @@ test('the homepage has a clear main landmark and a working skip link', async ({
 
 for (const { label, sectionId } of [
   { label: 'Work', sectionId: 'work' },
-  { label: 'Skills', sectionId: 'skills' },
-  { label: 'About', sectionId: 'about' },
+  { label: 'About', sectionId: 'skills' },
+  { label: 'Contact', sectionId: 'contact' },
 ]) {
   test(`the ${label} menu link scrolls to the start of its section`, async ({
     page,
   }) => {
     await page.goto('/');
     await page
-      .getByRole('navigation')
+      .getByRole('navigation', { name: 'Main navigation', exact: true })
       .getByRole('link', { name: label })
       .click();
 
@@ -391,7 +369,9 @@ test('project scrolling does not add an automatic hash', async ({ page }) => {
 
 test('a project card opens its case study', async ({ page }) => {
   await page.goto('/');
-  const card = page.locator('.project-card').first();
+  const card = page.locator('.project-card').filter({
+    has: page.locator('.project-title-link[href="/projects/vision-vpn"]'),
+  });
 
   await expect(card).toHaveJSProperty('tagName', 'ARTICLE');
   expect(
@@ -535,7 +515,7 @@ test('section copy and calls to action reveal as they enter the viewport', async
   await expect
     .poll(() =>
       page
-        .getByRole('link', { name: /view the projects/i })
+        .locator('.hero-work-link')
         .evaluate((element) =>
           Number.parseFloat(getComputedStyle(element).opacity),
         ),
@@ -557,7 +537,7 @@ test('section copy and calls to action reveal as they enter the viewport', async
   await expect
     .poll(() =>
       page
-        .getByRole('link', { name: /let’s talk/i })
+        .locator('.skills-cta')
         .evaluate((element) =>
           Number.parseFloat(getComputedStyle(element).opacity),
         ),
@@ -658,8 +638,17 @@ test('the shared project layout exposes its core sections and project links', as
   await page.goto('/projects/shopify-theme');
 
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Shopify Theme' }),
+    page.getByRole('heading', { level: 1, name: 'Tiles' }),
   ).toBeVisible();
+  await expect(page.locator('.case-summary')).toHaveText(
+    'Part of Bricks • Flexible shopify theme with nested blocks for vibrant, standout pet stores.',
+  );
+  await expect(
+    page.locator('.case-summary').getByRole('link', { name: 'Bricks' }),
+  ).toHaveAttribute(
+    'href',
+    'https://themes.shopify.com/themes/bricks/presets/tiles#presets',
+  );
   await expect(page.locator('.case-hero .case-section-label')).toHaveText(
     'Project',
   );
@@ -669,7 +658,7 @@ test('the shared project layout exposes its core sections and project links', as
   const projectLinks = page.getByLabel('Project links');
   await expect(projectLinks).toBeVisible();
   await expect(
-    projectLinks.getByRole('link', { name: /tiles live demo/i }),
+    projectLinks.getByRole('link', { name: /live demo/i }),
   ).toHaveAttribute('href', 'https://tiles-theme-demo.myshopify.com/');
   await expect(
     projectLinks.getByRole('link', { name: /view on shopify/i }),
@@ -677,21 +666,24 @@ test('the shared project layout exposes its core sections and project links', as
     'href',
     'https://themes.shopify.com/themes/bricks/presets/tiles',
   );
-  await expect(
-    page.getByText('Official Shopify Theme Store', { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByText('Bricks and Tiles presets', { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByText('217 total: 63 sections · 154 blocks', { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator('#results dt')).toHaveText([
+    '200+',
+    '<3s',
+    '90+',
+    '100%',
+  ]);
+  await expect(page.locator('#results dd')).toHaveText([
+    'Components',
+    'Performance',
+    'Accessibility',
+    'Responsive',
+  ]);
   await expect(
     page.getByRole('link', { name: /let's talk/i }).last(),
   ).toHaveAttribute('href', '/#contact');
 
   await page.locator('#showcase').scrollIntoViewIfNeeded();
-  await expect(page).toHaveURL(/#showcase$/);
+  await expect(page).toHaveURL('/projects/shopify-theme');
 });
 
 test('project carousel controls and showcase slides follow their media layout', async ({
@@ -708,15 +700,15 @@ test('project carousel controls and showcase slides follow their media layout', 
 
   expect(hero).not.toBeNull();
   expect(nextControl).not.toBeNull();
-  expect(nextControl!.x + nextControl!.width / 2).toBeGreaterThan(
-    hero!.x + hero!.width * 0.75,
+  expect(nextControl!.x + nextControl!.width / 2).toBeLessThan(
+    hero!.x + hero!.width * 0.25,
   );
   expect(nextControl!.y + nextControl!.height / 2).toBeGreaterThan(
     hero!.y + hero!.height * 0.75,
   );
 
   const slideRatios = await page
-    .locator('.case-showcase-swiper .swiper-slide')
+    .locator('.case-showcase-viewport .case-showcase-item')
     .evaluateAll((slides) =>
       slides.map((slide) => {
         const image = slide.querySelector('img');
@@ -747,7 +739,7 @@ test('showcase slides stay clipped to the carousel viewport', async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/projects/vision-vpn');
 
-  const carousel = page.locator('.case-showcase-swiper');
+  const carousel = page.locator('.case-showcase-viewport');
   await carousel.scrollIntoViewIfNeeded();
 
   const contentSpillsIntoRightGutter = await carousel.evaluate((element) => {
@@ -760,49 +752,6 @@ test('showcase slides stay clipped to the carousel viewport', async ({
   });
 
   expect(contentSpillsIntoRightGutter).toBe(false);
-});
-
-test('a short showcase swipe advances no more than one slide', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/projects/shopify-theme');
-
-  const carousel = page.locator('.case-showcase-swiper');
-  await carousel.scrollIntoViewIfNeeded();
-  await expect(carousel).toHaveClass(/swiper-free-mode/);
-  const bounds = await carousel.boundingBox();
-
-  if (!bounds) throw new Error('The showcase carousel has no bounding box');
-
-  const startX = bounds.x + bounds.width * 0.7;
-  const y = bounds.y + bounds.height * 0.5;
-
-  await page.mouse.move(startX, y);
-  await page.mouse.down();
-  await page.mouse.move(startX - 60, y, { steps: 2 });
-  await page.mouse.up();
-
-  await carousel.locator('.swiper-wrapper').evaluate(async (wrapper) => {
-    if (parseFloat(getComputedStyle(wrapper).transitionDuration) === 0) return;
-
-    await new Promise<void>((resolve) => {
-      wrapper.addEventListener('transitionend', () => resolve(), {
-        once: true,
-      });
-    });
-  });
-
-  const activeIndex = await carousel
-    .locator('.swiper-slide-active')
-    .evaluate((slide) =>
-      Array.from(slide.parentElement?.children ?? []).indexOf(slide),
-    );
-
-  expect(activeIndex).toBeLessThanOrEqual(1);
-  await expect(
-    page.getByRole('button', { name: 'Next showcase image' }),
-  ).toBeEnabled();
 });
 
 test('showcase images use responsive optimized assets in the carousel and preview', async ({
@@ -852,14 +801,12 @@ test('project content remains available without client-side JavaScript', async (
   await page.goto('/projects/shopify-theme');
 
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Shopify Theme' }),
+    page.getByRole('heading', { level: 1, name: 'Tiles' }),
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: /built for modern brands/i }),
   ).toBeVisible();
-  await expect(
-    page.getByText(/primary goal was to take the theme/i),
-  ).toBeVisible();
+  await expect(page.locator('.case-prose p').first()).toBeVisible();
 });
 
 test('an unknown case responds with 404', async ({ page }) => {

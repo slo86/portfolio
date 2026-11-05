@@ -31,7 +31,7 @@ export const skills = [
     shortName: 'TS',
     categoryId: 'frontend',
     description:
-      'Typed content models and explicit component interfaces make relationships and edge cases easier to understand. These sample concepts use TypeScript as their shared foundation.',
+      'Typed content models and explicit component interfaces make relationships and edge cases easier to understand. These portfolio projects use TypeScript as a shared foundation.',
   },
   {
     id: 'react',
@@ -39,7 +39,7 @@ export const skills = [
     shortName: 'Re',
     categoryId: 'frontend',
     description:
-      'Small, composable components keep presentation separate from state. In these concepts, React connects reusable interface patterns with focused interactions.',
+      'Small, composable components keep presentation separate from state. Across these projects, React connects reusable interface patterns with focused interactions.',
   },
   {
     id: 'vue',
@@ -143,7 +143,7 @@ export const skills = [
     shortName: 'Git',
     categoryId: 'tooling',
     description:
-      'Versioned source and content support clear review and small, reversible changes. Each sample concept is designed around a repository-based workflow.',
+      'Versioned source and content support clear review and small, reversible changes across production work and sample projects.',
   },
   {
     id: 'docker',
@@ -191,7 +191,7 @@ export const skills = [
     shortName: 'Fi',
     categoryId: 'design',
     description:
-      'Interface exploration helps clarify hierarchy, layout, and interaction before implementation. The HMI and editorial concepts show the kinds of decisions a design prototype can help test.',
+      'Interface exploration helps clarify hierarchy, layout, and interaction before implementation. The production HMI and editorial work show how design decisions carry from prototype to working interface.',
   },
   {
     id: 'liquid',

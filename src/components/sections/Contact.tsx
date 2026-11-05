@@ -143,6 +143,7 @@ export function Contact({ messages }: { messages: Dictionary['contact'] }) {
                       value={link.value}
                       copyLabel={messages.copyAddress}
                       copiedLabel={messages.addressCopied}
+                      failedLabel={messages.copyFailed}
                     />
                   </span>
                 </span>

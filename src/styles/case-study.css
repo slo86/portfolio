@@ -161,6 +161,11 @@ body:has(.project-case-page)
   line-height: 1.55;
 }
 
+.case-summary a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .case-links {
   display: flex;
   flex-wrap: wrap;
@@ -234,22 +239,23 @@ body:has(.project-case-page)
   box-shadow: none;
 }
 
-.case-hero-swiper,
-.case-hero-swiper .swiper-wrapper,
-.case-hero-swiper .swiper-slide {
+.case-hero-viewport,
+.case-hero-container,
+.case-hero-slide {
   width: 100%;
   min-height: 100svh;
   height: 100svh;
 }
 
-.case-hero-swiper.case-hero-media {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
+.case-hero-container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
 }
 
-.case-hero-swiper .swiper-slide {
+.case-hero-slide {
   position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
 }
 
 .case-hero-media::after {
@@ -295,13 +301,15 @@ body:has(.project-case-page)
   bottom: clamp(28px, 3vw, 52px);
   left: 50%;
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 10px;
   pointer-events: none;
   translate: -50% 0;
 }
 
 .case-hero-controls .case-carousel-control {
+  width: 56px;
+  height: 56px;
   animation: case-hero-copy-fade 620ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
 }
 
@@ -528,20 +536,28 @@ body:has(.project-case-page)
   position: relative;
 }
 
-.case-showcase-swiper {
+.case-showcase-viewport {
   width: 100%;
   aspect-ratio: 3172 / 992;
-}
-
-.case-showcase-carousel .case-showcase-swiper {
   overflow: clip;
 }
 
-.case-showcase-swiper .swiper-wrapper {
+.case-showcase-container {
+  display: flex;
+  gap: 16px;
   height: 100%;
+  touch-action: pan-y pinch-zoom;
 }
 
-.case-showcase-swiper .swiper-slide {
+@media (min-width: 768px) {
+  .case-showcase-container {
+    gap: 24px;
+  }
+}
+
+.case-showcase-item {
+  flex: 0 0 auto;
+  min-width: 0;
   width: auto;
   height: 100%;
 }
@@ -606,6 +622,13 @@ body:has(.project-case-page)
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   margin: 0;
+}
+
+.case-results-label {
+  margin: 0;
+  color: var(--case-muted);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .case-results-grid > div {
@@ -799,6 +822,11 @@ body:has(.project-case-page)
     height: 44px;
   }
 
+  .case-hero-controls .case-carousel-control {
+    width: 52px;
+    height: 52px;
+  }
+
   .case-facts,
   .case-results-grid {
     grid-template-columns: 1fr;
@@ -869,7 +897,7 @@ body:has(.project-case-page)
     font-size: 15px;
   }
 
-  .case-showcase-swiper {
+  .case-showcase-viewport {
     aspect-ratio: 16 / 15;
   }
 

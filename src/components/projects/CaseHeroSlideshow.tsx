@@ -1,32 +1,15 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
-import type { Swiper as SwiperInstance } from 'swiper';
-import { A11y, Autoplay, EffectFade, Keyboard } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import 'swiper/css';
-import 'swiper/css/a11y';
-import 'swiper/css/effect-fade';
+import { useMemo } from 'react';
+import useEmblaCarousel from 'embla-carousel-react';
+import Fade from 'embla-carousel-fade';
 import { ArrowRight } from '@/components/layout/Icons';
 import type { Dictionary } from '@/content/i18n';
 import type { ProjectCover, ProjectCoverAutoplay } from '@/types/content';
 import { CaseHeroContent } from './CaseHeroContent';
-
-function usePrefersReducedMotion() {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updatePreference = () => setPrefersReducedMotion(query.matches);
-
-    updatePreference();
-    query.addEventListener('change', updatePreference);
-    return () => query.removeEventListener('change', updatePreference);
-  }, []);
-
-  return prefersReducedMotion;
-}
+import { createCoverAutoplay } from './createCoverAutoplay';
+import { useCaseCarousel } from './useCaseCarousel';
 
 export function CaseHeroSlideshow({
   covers,
@@ -39,62 +22,71 @@ export function CaseHeroSlideshow({
   projectTitle: string;
   messages: Dictionary['caseStudy'];
 }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const swiperRef = useRef<SwiperInstance | null>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const activeCover = covers[activeIndex] ?? covers[0];
-  const autoplayOptions =
-    autoplay && !prefersReducedMotion
-      ? {
-          delay: autoplay.delay,
-          disableOnInteraction: autoplay.disableOnInteraction ?? false,
-          pauseOnMouseEnter: autoplay.pauseOnMouseEnter ?? true,
-        }
-      : false;
+  const autoplayPlugin = useMemo(
+    () => (autoplay ? createCoverAutoplay(autoplay) : null),
+    [autoplay],
+  );
+  const plugins = useMemo(
+    () => (autoplayPlugin ? [Fade(), autoplayPlugin] : [Fade()]),
+    [autoplayPlugin],
+  );
+  const [emblaRef, api] = useEmblaCarousel(
+    {
+      loop: false,
+      containScroll: false,
+      // Embla uses physics, not milliseconds: this gives a ~700 ms crossfade.
+      duration: 24,
+      breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } },
+    },
+    plugins,
+  );
+  const { selectedIndex, canScrollPrev, canScrollNext, navigate } =
+    useCaseCarousel(api, autoplayPlugin?.onNavigation);
+  const activeCover = covers[selectedIndex] ?? covers[0];
 
   return (
     <>
-      <Swiper
-        a11y={{
-          containerMessage: `${projectTitle}: ${messages.covers}`,
-          itemRoleDescriptionMessage: messages.cover,
-        }}
-        autoplay={autoplayOptions}
-        className="case-hero-media case-hero-swiper"
-        effect="fade"
-        fadeEffect={{ crossFade: true }}
-        keyboard={{ enabled: true, onlyInViewport: true }}
-        modules={[A11y, Autoplay, EffectFade, Keyboard]}
-        onRealIndexChange={(swiper) => setActiveIndex(swiper.realIndex)}
-        onSwiper={(swiper) => {
-          swiperRef.current = swiper;
-        }}
-        speed={700}
-        tag="figure"
+      <div
+        ref={emblaRef}
+        className="case-hero-media case-hero-viewport"
+        role="region"
+        aria-roledescription={messages.lightbox.carousel}
+        aria-label={`${projectTitle}: ${messages.covers}`}
       >
-        {covers.map((cover, index) => (
-          <SwiperSlide key={`${cover.src}-${cover.title}`}>
-            <Image
-              src={cover.src}
-              alt={cover.alt}
-              fill
-              preload={index === 0}
-              sizes="100vw"
-            />
-          </SwiperSlide>
-        ))}
-      </Swiper>
+        <div className="case-hero-container">
+          {covers.map((cover, index) => (
+            <div
+              key={`${cover.src}-${cover.title}`}
+              className="case-hero-slide"
+              role="group"
+              aria-roledescription={messages.cover}
+              aria-label={`${index + 1} / ${covers.length}`}
+              aria-hidden={index !== selectedIndex}
+            >
+              <Image
+                src={cover.src}
+                alt={cover.alt}
+                fill
+                preload={index === 0}
+                sizes="100vw"
+                draggable={false}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
       <div className="case-hero-shade" aria-hidden="true" />
       <div
         className="case-shell case-hero-controls"
+        role="group"
         aria-label={messages.coverNavigation}
       >
         <button
           type="button"
           className="case-carousel-control case-carousel-control--previous"
           aria-label={messages.previousCover}
-          disabled={activeIndex === 0}
-          onClick={() => swiperRef.current?.slidePrev()}
+          disabled={!canScrollPrev}
+          onClick={() => navigate('previous')}
         >
           <ArrowRight width="20" height="20" />
         </button>
@@ -102,14 +94,21 @@ export function CaseHeroSlideshow({
           type="button"
           className="case-carousel-control"
           aria-label={messages.nextCover}
-          disabled={activeIndex === covers.length - 1}
-          onClick={() => swiperRef.current?.slideNext()}
+          disabled={!canScrollNext}
+          onClick={() => navigate('next')}
         >
           <ArrowRight width="20" height="20" />
         </button>
       </div>
+      <span
+        className="sr-only"
+        role="status"
+        aria-live={autoplay ? 'off' : 'polite'}
+      >
+        {messages.cover}: {selectedIndex + 1} / {covers.length}
+      </span>
       <CaseHeroContent
-        key={activeIndex}
+        key={selectedIndex}
         cover={activeCover}
         animate
         messages={messages}

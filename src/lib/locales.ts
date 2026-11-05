@@ -18,6 +18,14 @@ export function localizePath(locale: Locale, path: `/${string}` = '/') {
   return `${prefix}${path}`;
 }
 
+export function getLanguageAlternates(path: `/${string}` = '/') {
+  return {
+    ru: localizePath('ru', path),
+    en: localizePath('en', path),
+    'x-default': localizePath(defaultLocale, path),
+  };
+}
+
 export function switchLocalePath(pathname: string, locale: Locale) {
   const pathWithoutLocale =
     pathname === '/ru'

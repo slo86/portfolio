@@ -1,12 +1,27 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import type Lenis from 'lenis';
+import { getBrowserBootstrapState } from '@/lib/browser-bootstrap/state';
 
 const mobileInputQuery = '(max-width: 767px), (pointer: coarse), (hover: none)';
 
 export function SmoothScroll() {
+  const pathname = usePathname();
   useEffect(() => {
+    const bootstrap = getBrowserBootstrapState();
+    // The App Router initializes history during hydration. Restore the fragment
+    // afterwards as well, so it cannot overwrite the pre-hydration restoration.
+    const restoreHashFrame = window.requestAnimationFrame(() => {
+      const hash = bootstrap.restoredHash;
+      if (hash) {
+        const url = new URL(window.location.href);
+        url.hash = hash;
+        window.history.replaceState(window.history.state, '', url);
+      }
+      delete bootstrap.restoredHash;
+    });
     let isDisposed = false;
     let isLoading = false;
     let hashScrollFrame = 0;
@@ -68,8 +83,22 @@ export function SmoothScroll() {
       }
 
       const commitHash = () => {
-        if (!shouldUpdateHistory) return;
-        window.history.replaceState(window.history.state, '', destination);
+        if (isDisposed || window.location.pathname !== destination.pathname)
+          return;
+        if (shouldUpdateHistory) {
+          window.history.replaceState(window.history.state, '', destination);
+        }
+        // Custom scrolling must preserve the keyboard behavior of native anchors.
+        const temporaryTabIndex = !target.hasAttribute('tabindex');
+        if (temporaryTabIndex) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        if (temporaryTabIndex) {
+          target.addEventListener(
+            'blur',
+            () => target.removeAttribute('tabindex'),
+            { once: true },
+          );
+        }
       };
 
       window.clearTimeout(hashScrollTimer);
@@ -122,7 +151,7 @@ export function SmoothScroll() {
     };
 
     const syncLenis = () => {
-      if (mobileInput.matches) {
+      if (mobileInput.matches || reducedMotion.matches) {
         lenis?.destroy();
         lenis = undefined;
         return;
@@ -131,25 +160,34 @@ export function SmoothScroll() {
       if (lenis || isLoading) return;
 
       isLoading = true;
-      void import('lenis').then(({ default: Lenis }) => {
-        isLoading = false;
-        if (isDisposed || mobileInput.matches) return;
+      void import('lenis')
+        .then(({ default: Lenis }) => {
+          isLoading = false;
+          if (isDisposed || mobileInput.matches || reducedMotion.matches)
+            return;
 
-        lenis = new Lenis({
-          autoRaf: true,
-          lerp: 0.16,
-          stopInertiaOnNavigate: true,
+          lenis = new Lenis({
+            autoRaf: true,
+            lerp: 0.16,
+            stopInertiaOnNavigate: true,
+          });
+        })
+        .catch(() => {
+          // Native scrolling remains available if the optional enhancement fails.
+          isLoading = false;
         });
-      });
     };
 
     syncLenis();
     mobileInput.addEventListener('change', syncLenis);
+    reducedMotion.addEventListener('change', syncLenis);
     document.addEventListener('click', handleHashClick, true);
 
     return () => {
+      window.cancelAnimationFrame(restoreHashFrame);
       isDisposed = true;
       mobileInput.removeEventListener('change', syncLenis);
+      reducedMotion.removeEventListener('change', syncLenis);
       document.removeEventListener('click', handleHashClick, true);
       window.clearTimeout(hashScrollTimer);
       if (hashScrollFrame !== 0) {
@@ -157,7 +195,7 @@ export function SmoothScroll() {
       }
       lenis?.destroy();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

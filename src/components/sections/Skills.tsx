@@ -58,7 +58,6 @@ export function Skills({ messages }: { messages: Dictionary['skills'] }) {
               width={1446}
               height={1088}
               sizes="(max-width: 680px) 120vw, (max-width: 1100px) 54vw, 58vw"
-              loading="eager"
               className="skill-mosaic-image"
             />
           </div>

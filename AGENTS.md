@@ -2,20 +2,26 @@
 
 ## Project Structure & Module Organization
 
-This is a Next.js App Router portfolio using strict TypeScript, Tailwind CSS, and local MDX case studies. Routes live in `src/app/`; components are grouped by responsibility in `src/components/`; typed content and case studies live in `src/content/`; content helpers live in `src/lib/`. Keep shared types in `src/types/`, design tokens in `src/styles/globals.css`, and static assets in `public/images/`. Tests live in `tests/content/` and `tests/e2e/`. See `README.md` for setup and content authoring.
+This is a Next.js App Router portfolio using strict TypeScript, Tailwind CSS, and local MDX case studies. Routes live in `src/app/`; components are grouped by responsibility in `src/components/`; typed content and case studies live in `src/content/`; content and browser helpers live in `src/lib/`. Early browser code lives in `src/lib/browser-bootstrap/` and shares the header controller and reveal helper with React. Keep it typed; do not serialize functions or embed JavaScript strings in JSX. Keep shared types in `src/types/`, design tokens in `src/styles/globals.css`, and static assets in `public/images/`. Tests live in `tests/unit/` and `tests/e2e/`. See `README.md` for setup and content authoring.
 
 ## Build, Test, and Development Commands
 
-Use npm and preserve `package-lock.json`. Install dependencies with `npm ci`.
+Use Node.js 24 LTS (`.nvmrc`), npm, and preserve `package-lock.json`. Install dependencies with `npm ci`.
 
 - `npm run dev` — start development.
 - `npm run build` / `npm run start` — build / serve production.
 - `npm run typecheck` — check TypeScript.
 - `npm run lint` — run ESLint.
 - `npm run format:check` / `npm run format` — check / apply Prettier.
-- `npm test` — run content tests with Vitest.
+- `npm test` — run content, localization, metadata, and server-rendering tests with Vitest.
+- `npm run check` — run Prettier, ESLint (zero warnings), TypeScript, and Vitest.
+- `npm audit` — audit all dependency groups.
 - `npx playwright install chromium` — install the browser used by tests.
 - `npm run test:e2e` — build and test the production site with Playwright.
+
+CI in `.github/workflows/ci.yml` runs `npm ci`, `npm run check`, the dependency audit, and the production Playwright suite.
+
+The dev/build commands use `scripts/next.mjs` to bundle early browser code with esbuild before starting Next.js (watch mode in dev). Generated `public/scripts/` files are ignored by Git; use npm scripts instead of invoking Next.js directly. Preserve visible content when the bootstrap bundle or hydration is unavailable.
 
 Keep commands and setup instructions synchronized with `package.json` and `README.md`. Add dependencies only when required by a concrete feature.
 

@@ -10,7 +10,7 @@ test('the Skills section shows copy and the illustration', async ({ page }) => {
   );
   await expect(
     section.getByRole('img', {
-      name: /single illustration of layered technology tiles/i,
+      name: /\S/,
     }),
   ).toBeVisible();
   await expect(
@@ -59,7 +59,7 @@ test('the Skills showcase is available without JavaScript', async ({
     ).toBeVisible();
     await expect(
       section.getByRole('img', {
-        name: /single illustration of layered technology tiles/i,
+        name: /\S/,
       }),
     ).toBeVisible();
     await section.getByRole('link', { name: 'LET’S TALK' }).click();

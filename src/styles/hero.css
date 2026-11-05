@@ -16,6 +16,10 @@
   pointer-events: none;
   transform: translateY(calc(-100% - 1px));
 }
+.site-header:focus-within {
+  pointer-events: auto;
+  transform: translateY(0);
+}
 .site-header--scrolled {
   border-color: rgb(32 36 58 / 10%);
   background: rgb(255 255 255 / 76%);
@@ -374,6 +378,9 @@ html[lang='ru'] .hero-description {
     display: flex;
     width: min(88vw, 420px);
     min-height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     flex-direction: column;
     padding: max(22px, env(safe-area-inset-top)) 24px
       max(24px, env(safe-area-inset-bottom));
@@ -429,7 +436,7 @@ html[lang='ru'] .hero-description {
     text-decoration: none;
   }
   .mobile-nav a > span {
-    color: #747579;
+    color: #929397;
     font-size: 7.65px;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -500,7 +507,6 @@ html[lang='ru'] .hero-description {
   }
   .hero-actions {
     align-items: center;
-    gap: 18px;
     justify-content: flex-start;
     margin-top: 28px;
   }

@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getDictionary } from '@/content/i18n';
-import {
-  getCaseStudy,
-  getProjectBySlug,
-  getProjects,
-  getSkills,
-} from '@/lib/content';
+import { getCaseStudy, getProjectBySlug, getProjects } from '@/lib/content';
 import { CaseStudyLayout } from '@/components/projects/CaseStudyLayout';
-import { localizePath, type Locale } from '@/lib/locales';
+import {
+  getLanguageAlternates,
+  localizePath,
+  type Locale,
+} from '@/lib/locales';
+import { createSiteMetadata } from '@/lib/metadata';
 
 export function generateProjectStaticParams() {
   return getProjects().map(({ slug }) => ({ slug }));
@@ -30,13 +30,10 @@ export async function generateProjectMetadata(
     description: project.summary,
     alternates: {
       canonical,
-      languages: {
-        ru: `/ru/projects/${slug}`,
-        en: `/projects/${slug}`,
-        'x-default': `/projects/${slug}`,
-      },
+      languages: getLanguageAlternates(`/projects/${slug}`),
     },
     openGraph: {
+      ...createSiteMetadata(locale).openGraph,
       title: project.title,
       description: project.summary,
       url: canonical,
@@ -68,7 +65,6 @@ export async function ProjectPage({
     <main id="main-content" tabIndex={-1}>
       <CaseStudyLayout
         project={project}
-        skills={getSkills(locale)}
         locale={locale}
         messages={dictionary.caseStudy}
       >

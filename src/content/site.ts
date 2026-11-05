@@ -6,10 +6,10 @@ export const siteConfig: SiteConfig = {
   tagline: 'Portfolio',
   role: 'Senior software engineer',
   description:
-    'A developer portfolio exploring thoughtful interfaces, clear technical decisions, and accessible web experiences. Featured projects are sample concepts.',
+    'A developer portfolio featuring production work and clearly labeled sample projects across thoughtful interfaces, technical systems, and accessible web experiences.',
   language: 'en',
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
-  showCvButton: true,
+  showCvButton: false,
   cvUrls: {
     en: '/cv/oleg-slepov-cv-en.pdf',
     ru: '/cv/oleg-slepov-resume-ru.pdf',
