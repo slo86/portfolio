@@ -125,8 +125,6 @@ export function initializeHeaderScroll(
     );
     header.classList.toggle('site-header--hidden', hidden);
     header.classList.toggle('site-header--scrolled', scrolled);
-    header.classList.toggle('backdrop-blur-xl', scrolled);
-    header.classList.toggle('backdrop-saturate-125', scrolled);
   };
   const update = () => {
     frame = 0;
