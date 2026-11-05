@@ -56,7 +56,7 @@ body:has(.project-case-page)
   border-color: rgb(255 255 255 / 42%);
 }
 
-.site-header--project .header-cta:hover {
+.site-header--project .header-cta:focus-visible {
   color: var(--case-bg);
 }
 
@@ -205,10 +205,6 @@ body:has(.project-case-page)
   color: var(--case-bg);
 }
 
-.case-contact-button:hover {
-  transform: translateY(-2px);
-}
-
 .case-text-link {
   display: inline-flex;
   align-items: center;
@@ -333,19 +329,35 @@ body:has(.project-case-page)
   backdrop-filter: blur(12px);
 }
 
-.case-carousel-control:hover {
-  border-color: var(--case-text);
-  color: var(--case-bg);
-  transform: translateY(-2px);
-}
-
-.case-carousel-control:disabled,
-.case-carousel-control:disabled:hover {
+.case-carousel-control:disabled {
   border-color: rgb(255 255 255 / 20%);
   background: rgb(9 10 11 / 24%);
   color: rgb(244 244 241 / 38%);
   cursor: default;
   transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-header--project .header-cta:hover {
+    color: var(--case-bg);
+  }
+
+  .case-contact-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .case-carousel-control:hover {
+    border-color: var(--case-text);
+    color: var(--case-bg);
+    transform: translateY(-2px);
+  }
+
+  .case-carousel-control:disabled:hover {
+    border-color: rgb(255 255 255 / 20%);
+    background: rgb(9 10 11 / 24%);
+    color: rgb(244 244 241 / 38%);
+    transform: none;
+  }
 }
 
 .case-carousel-control--previous svg {

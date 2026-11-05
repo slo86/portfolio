@@ -37,9 +37,9 @@ test('renders English and Russian homepages with language alternatives', async (
   await expect(page).toHaveURL('/ru');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await expect(heroTitle).toHaveText('Привет.');
-  await expect(page.getByRole('link', { name: 'CV' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Резюме' })).toHaveAttribute(
     'href',
-    '/cv/oleg-slepov-cv-ru.pdf',
+    '/cv/oleg-slepov-resume-ru.pdf',
   );
   const russianTitleSize = await heroTitle.evaluate((element) =>
     Number.parseFloat(getComputedStyle(element).fontSize),

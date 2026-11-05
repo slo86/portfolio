@@ -1,13 +1,36 @@
 'use client';
 
+import Image from 'next/image';
 import { useMemo } from 'react';
-import Lightbox from 'yet-another-react-lightbox';
+import Lightbox, {
+  isImageSlide,
+  type RenderSlideProps,
+} from 'yet-another-react-lightbox';
 import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import 'yet-another-react-lightbox/styles.css';
 import type { ProjectImage } from '@/types/content';
 import type { Dictionary } from '@/content/i18n';
 
 const LIGHTBOX_PLUGINS = [Zoom];
+const LIGHTBOX_IMAGE_SIZES = '100vw';
+
+function renderLightboxSlide({ slide }: RenderSlideProps) {
+  if (!isImageSlide(slide) || !slide.width || !slide.height) return null;
+
+  return (
+    <Image
+      className="yarl__slide_image"
+      src={slide.src}
+      alt={slide.alt ?? ''}
+      width={slide.width}
+      height={slide.height}
+      sizes={LIGHTBOX_IMAGE_SIZES}
+      draggable={false}
+    />
+  );
+}
+
+const LIGHTBOX_RENDER = { slide: renderLightboxSlide };
 
 export function ShowcaseLightbox({
   images,
@@ -38,6 +61,7 @@ export function ShowcaseLightbox({
       index={index}
       slides={slides}
       plugins={LIGHTBOX_PLUGINS}
+      render={LIGHTBOX_RENDER}
       controller={{ closeOnBackdropClick: true }}
       labels={{
         Previous: messages.previous,

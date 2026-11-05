@@ -9,14 +9,14 @@ export function SmoothScroll() {
   useEffect(() => {
     let isDisposed = false;
     let isLoading = false;
+    let hashScrollFrame = 0;
     let hashScrollTimer = 0;
     let lenis: Lenis | undefined;
     const mobileInput = window.matchMedia(mobileInputQuery);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const handleMobileHashClick = (event: MouseEvent) => {
+    const handleHashClick = (event: MouseEvent) => {
       if (
-        !mobileInput.matches ||
         event.defaultPrevented ||
         event.button !== 0 ||
         event.metaKey ||
@@ -29,7 +29,14 @@ export function SmoothScroll() {
       }
 
       const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
-      if (!anchor || anchor.target || anchor.hasAttribute('download')) return;
+      if (
+        !anchor ||
+        anchor.matches('.skip-link') ||
+        anchor.target ||
+        anchor.hasAttribute('download')
+      ) {
+        return;
+      }
 
       const destination = new URL(anchor.href, window.location.href);
       if (
@@ -53,17 +60,62 @@ export function SmoothScroll() {
 
       event.preventDefault();
 
-      if (window.location.hash !== destination.hash) {
-        window.history.pushState(window.history.state, '', destination);
+      const shouldUpdateHistory = window.location.hash !== destination.hash;
+      if (shouldUpdateHistory) {
+        const pendingUrl = new URL(window.location.href);
+        pendingUrl.hash = '';
+        window.history.pushState(window.history.state, '', pendingUrl);
       }
 
+      const commitHash = () => {
+        if (!shouldUpdateHistory) return;
+        window.history.replaceState(window.history.state, '', destination);
+      };
+
       window.clearTimeout(hashScrollTimer);
+      if (hashScrollFrame !== 0) {
+        window.cancelAnimationFrame(hashScrollFrame);
+        hashScrollFrame = 0;
+      }
       hashScrollTimer = window.setTimeout(
         () => {
+          if (lenis && !mobileInput.matches && !reducedMotion.matches) {
+            lenis.scrollTo(target, { onComplete: commitHash });
+            return;
+          }
+
           target.scrollIntoView({
             behavior: reducedMotion.matches ? 'auto' : 'smooth',
             block: 'start',
           });
+
+          if (reducedMotion.matches) {
+            commitHash();
+            return;
+          }
+
+          const destinationY = Math.max(
+            0,
+            Math.min(
+              document.documentElement.scrollHeight - window.innerHeight,
+              target.getBoundingClientRect().top + window.scrollY,
+            ),
+          );
+          const startedAt = window.performance.now();
+          const finishNativeScroll = () => {
+            if (
+              Math.abs(window.scrollY - destinationY) <= 1 ||
+              window.performance.now() - startedAt >= 2000
+            ) {
+              hashScrollFrame = 0;
+              commitHash();
+              return;
+            }
+
+            hashScrollFrame = window.requestAnimationFrame(finishNativeScroll);
+          };
+
+          hashScrollFrame = window.requestAnimationFrame(finishNativeScroll);
         },
         anchor.closest('.mobile-menu-layer') ? 50 : 0,
       );
@@ -84,7 +136,6 @@ export function SmoothScroll() {
         if (isDisposed || mobileInput.matches) return;
 
         lenis = new Lenis({
-          anchors: true,
           autoRaf: true,
           lerp: 0.16,
           stopInertiaOnNavigate: true,
@@ -94,13 +145,16 @@ export function SmoothScroll() {
 
     syncLenis();
     mobileInput.addEventListener('change', syncLenis);
-    document.addEventListener('click', handleMobileHashClick);
+    document.addEventListener('click', handleHashClick, true);
 
     return () => {
       isDisposed = true;
       mobileInput.removeEventListener('change', syncLenis);
-      document.removeEventListener('click', handleMobileHashClick);
+      document.removeEventListener('click', handleHashClick, true);
       window.clearTimeout(hashScrollTimer);
+      if (hashScrollFrame !== 0) {
+        window.cancelAnimationFrame(hashScrollFrame);
+      }
       lenis?.destroy();
     };
   }, []);

@@ -306,7 +306,7 @@ export function Header({
   }, [isMenuOpen]);
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    const desktopQuery = window.matchMedia('(min-width: 1200px)');
     const closeMenuOnDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) setIsMenuOpen(false);
     };

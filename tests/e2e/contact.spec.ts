@@ -20,6 +20,17 @@ test('the Contact section presents the closing call to action', async ({
     ).toBeVisible();
   }
 
+  for (const [label, href] of [
+    ['Telegram', 'https://t.me/olegslepov'],
+    ['Email', 'mailto:slepov.ol.n@gmail.com'],
+    ['WhatsApp', 'https://wa.me/79875349408'],
+    ['Discord', 'https://discord.com/app'],
+  ]) {
+    await expect(
+      section.getByRole('link', { name: new RegExp(label) }),
+    ).toHaveAttribute('href', href);
+  }
+
   await expect(
     section.getByRole('button', { name: /Copy address:/ }),
   ).toHaveCount(4);
@@ -34,16 +45,16 @@ test('contact addresses can be copied to the clipboard', async ({
 
   const copyEmail = page
     .locator('#contact')
-    .getByRole('button', { name: 'Copy address: hello@example.com' });
+    .getByRole('button', { name: 'Copy address: slepov.ol.n@gmail.com' });
 
   await copyEmail.click();
 
   await expect(copyEmail).toHaveAccessibleName(
-    'Address copied: hello@example.com',
+    'Address copied: slepov.ol.n@gmail.com',
   );
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-    .toBe('hello@example.com');
+    .toBe('slepov.ol.n@gmail.com');
 });
 
 test('copy buttons appear on desktop hover and stay visible on mobile', async ({

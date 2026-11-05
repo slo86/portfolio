@@ -21,6 +21,76 @@ test('Lenis enhances wheel scrolling after hydration', async ({ page }) => {
     .toBeGreaterThan(0);
 });
 
+test('desktop hash links animate without a native scroll jump', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
+
+  await page.evaluate(() => {
+    const testWindow = window as Window & {
+      __portfolioHashClickPrevented?: boolean;
+      __portfolioHashScrollPositions?: number[];
+    };
+
+    testWindow.__portfolioHashScrollPositions = [window.scrollY];
+    window.addEventListener(
+      'scroll',
+      () => testWindow.__portfolioHashScrollPositions?.push(window.scrollY),
+      { passive: true },
+    );
+    document.addEventListener(
+      'click',
+      (event) => {
+        if (
+          event.target instanceof Element &&
+          event.target.closest('.hero-work-link')
+        ) {
+          testWindow.__portfolioHashClickPrevented = event.defaultPrevented;
+        }
+      },
+      { once: true },
+    );
+  });
+
+  await page.locator('.hero-work-link').click();
+
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (
+            window as Window & {
+              __portfolioHashClickPrevented?: boolean;
+            }
+          ).__portfolioHashClickPrevented,
+      ),
+    )
+    .toBe(true);
+  await expect
+    .poll(() =>
+      page
+        .locator('#work')
+        .evaluate((section) => Math.abs(section.getBoundingClientRect().top)),
+    )
+    .toBeLessThan(1);
+
+  const positions = await page.evaluate(
+    () =>
+      (
+        window as Window & {
+          __portfolioHashScrollPositions?: number[];
+        }
+      ).__portfolioHashScrollPositions ?? [],
+  );
+  expect(positions.length).toBeGreaterThan(2);
+  expect(
+    positions.every(
+      (position, index) => index === 0 || position >= positions[index - 1] - 1,
+    ),
+  ).toBe(true);
+});
+
 test('mobile uses native scrolling without Lenis', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
@@ -61,16 +131,29 @@ test('mobile uses native scrolling without Lenis', async ({ page }) => {
     .toMatch(/^data:image\/gif/);
 });
 
-test('mobile hash links use native smooth scrolling', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('mobile hash links use native smooth scrolling', async ({ browser }) => {
+  const context = await browser.newContext({
+    baseURL: 'http://127.0.0.1:3100',
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 390, height: 844 },
+  });
+  const page = await context.newPage();
   await page.goto('/');
 
   await page.evaluate(() => {
     const testWindow = window as Window & {
       __portfolioScrollBehavior?: ScrollBehavior;
+      __portfolioHashScrollPositions?: number[];
     };
     const originalScrollIntoView = Element.prototype.scrollIntoView;
 
+    testWindow.__portfolioHashScrollPositions = [window.scrollY];
+    window.addEventListener(
+      'scroll',
+      () => testWindow.__portfolioHashScrollPositions?.push(window.scrollY),
+      { passive: true },
+    );
     Element.prototype.scrollIntoView = function scrollIntoView(options) {
       if (typeof options === 'object') {
         testWindow.__portfolioScrollBehavior = options.behavior;
@@ -94,6 +177,75 @@ test('mobile hash links use native smooth scrolling', async ({ page }) => {
       ),
     )
     .toBe('smooth');
+  await expect
+    .poll(() =>
+      page
+        .locator('#work')
+        .evaluate((section) => Math.abs(section.getBoundingClientRect().top)),
+    )
+    .toBeLessThan(1);
+
+  const positions = await page.evaluate(
+    () =>
+      (
+        window as Window & {
+          __portfolioHashScrollPositions?: number[];
+        }
+      ).__portfolioHashScrollPositions ?? [],
+  );
+  expect(positions.length).toBeGreaterThan(2);
+  expect(
+    positions.every(
+      (position, index) => index === 0 || position >= positions[index - 1] - 1,
+    ),
+  ).toBe(true);
+
+  await context.close();
+});
+
+test('tablet menu hash links close the drawer before smooth scrolling', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 800, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
+  await page.locator('.mobile-menu-toggle').click();
+
+  await page.evaluate(() => {
+    const testWindow = window as Window & {
+      __portfolioMenuHashClickPrevented?: boolean;
+    };
+
+    document.addEventListener(
+      'click',
+      (event) => {
+        if (
+          event.target instanceof Element &&
+          event.target.closest('.mobile-nav a[href$="#work"]')
+        ) {
+          testWindow.__portfolioMenuHashClickPrevented = event.defaultPrevented;
+        }
+      },
+      { once: true },
+    );
+  });
+
+  await page.locator('.mobile-nav a[href$="#work"]').click();
+
+  await expect(page.locator('.mobile-menu-layer')).toBeHidden();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (
+            window as Window & {
+              __portfolioMenuHashClickPrevented?: boolean;
+            }
+          ).__portfolioMenuHashClickPrevented,
+      ),
+    )
+    .toBe(true);
+  await expect(page).toHaveURL(/#work$/);
   await expect
     .poll(() =>
       page
@@ -278,6 +430,44 @@ test('a project card reveals its second cover on hover when available', async ({
 
   await shopifyCard.hover();
   await expect(secondaryCover).toHaveCSS('opacity', '1');
+});
+
+test('a project arrow stays still when a touch device hovers the card', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    baseURL: 'http://127.0.0.1:3100',
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 800, height: 900 },
+  });
+  const page = await context.newPage();
+  await page.goto('/');
+
+  const card = page.locator('.project-card').first();
+  const arrow = card.locator('.project-arrow');
+  const initialStyles = await arrow.evaluate((element) => ({
+    borderColor: getComputedStyle(element).borderColor,
+    color: getComputedStyle(element).color,
+    transform: getComputedStyle(element).transform,
+    washTransform: getComputedStyle(element, '::before').transform,
+  }));
+
+  await card.hover({ force: true });
+  await page.waitForTimeout(550);
+
+  await expect
+    .poll(() =>
+      arrow.evaluate((element) => ({
+        borderColor: getComputedStyle(element).borderColor,
+        color: getComputedStyle(element).color,
+        transform: getComputedStyle(element).transform,
+        washTransform: getComputedStyle(element, '::before').transform,
+      })),
+    )
+    .toEqual(initialStyles);
+
+  await context.close();
 });
 
 test('a project card keeps its hover state at the bottom edge', async ({
@@ -604,7 +794,7 @@ test('a short showcase swipe advances no more than one slide', async ({
   ).toBeEnabled();
 });
 
-test('showcase images open their original asset in an accessible preview', async ({
+test('showcase images use responsive optimized assets in the carousel and preview', async ({
   page,
 }) => {
   await page.goto('/projects/vision-vpn');
@@ -612,16 +802,32 @@ test('showcase images open their original asset in an accessible preview', async
   const previewButton = page
     .getByRole('button', { name: /open image preview/i })
     .first();
+  const showcaseImage = previewButton.locator('img');
+  await expect(showcaseImage).toHaveAttribute(
+    'sizes',
+    '(max-width: 767px) calc(100vw - 32px), 88vw',
+  );
+  await expect(showcaseImage).toHaveAttribute(
+    'srcset',
+    /\/_next\/image\?.+ 640w/,
+  );
+  await expect(showcaseImage).toHaveAttribute('src', /\/_next\/image\?/);
   await previewButton.scrollIntoViewIfNeeded();
   await expect(previewButton).toHaveCSS('cursor', 'zoom-in');
   await previewButton.focus();
   await page.keyboard.press('Enter');
 
   const lightbox = page.getByRole('dialog', { name: 'Lightbox' });
+  const lightboxImage = lightbox.locator(
+    '.yarl__slide_current .yarl__slide_image',
+  );
   await expect(lightbox).toBeVisible();
-  await expect(
-    lightbox.locator('.yarl__slide_current .yarl__slide_image'),
-  ).toHaveAttribute('src', '/images/projects/vision-vpn/hero-v2.png');
+  await expect(lightboxImage).toHaveAttribute('src', /\/_next\/image\?/);
+  await expect(lightboxImage).toHaveAttribute(
+    'srcset',
+    /\/_next\/image\?.+ 640w/,
+  );
+  await expect(lightboxImage).toHaveAttribute('sizes', '100vw');
 
   await page.keyboard.press('Escape');
   await expect(lightbox).toBeHidden();

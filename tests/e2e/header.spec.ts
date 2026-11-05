@@ -85,6 +85,77 @@ test('the header initializes after scrolling before hydration', async ({
   await expect(header).toHaveClass(/site-header--hidden/);
 });
 
+test('the header collapses before tablet navigation overflows', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 800, height: 900 });
+  await page.goto('/');
+
+  const menuButton = page.locator('.mobile-menu-toggle');
+  const desktopNavigation = page.locator('.main-nav');
+  const desktopCta = page.locator('.site-header .header-cta');
+
+  await expect(menuButton).toBeVisible();
+  await expect(desktopNavigation).toBeHidden();
+  await expect(desktopCta).toBeHidden();
+
+  const initialMenuWash = await menuButton.evaluate(
+    (element) => getComputedStyle(element, '::before').transform,
+  );
+  await menuButton.hover();
+  await page.waitForTimeout(550);
+  await expect
+    .poll(() =>
+      menuButton.evaluate(
+        (element) => getComputedStyle(element, '::before').transform,
+      ),
+    )
+    .toBe(initialMenuWash);
+
+  await menuButton.click();
+  await expect(page.locator('.mobile-menu-drawer')).toBeVisible();
+
+  await page.setViewportSize({ width: 1200, height: 900 });
+
+  await expect(page.locator('.mobile-menu-layer')).toBeHidden();
+  await expect(menuButton).toBeHidden();
+  await expect(desktopNavigation).toBeVisible();
+  await expect(desktopCta).toBeVisible();
+});
+
+test('button hover animation is disabled for touch pointers', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    baseURL: 'http://127.0.0.1:3100',
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 800, height: 900 },
+  });
+  const page = await context.newPage();
+  await page.goto('/');
+
+  const button = page.locator('.hero-work-link');
+  const initialStyles = await button.evaluate((element) => ({
+    color: getComputedStyle(element).color,
+    washTransform: getComputedStyle(element, '::before').transform,
+  }));
+
+  await button.hover({ force: true });
+  await page.waitForTimeout(550);
+
+  await expect
+    .poll(() =>
+      button.evaluate((element) => ({
+        color: getComputedStyle(element).color,
+        washTransform: getComputedStyle(element, '::before').transform,
+      })),
+    )
+    .toEqual(initialStyles);
+
+  await context.close();
+});
+
 test('the mobile menu opens as a drawer and restores the page on close', async ({
   page,
 }) => {

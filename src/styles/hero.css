@@ -91,7 +91,7 @@
   border-radius: 100px;
   padding: 0 22px;
 }
-.header-cta:hover {
+.header-cta:focus-visible {
   color: #fff;
 }
 .site-header--home .header-language-switcher,
@@ -124,7 +124,7 @@ body:has(.home-page) .wordmark-text > span {
 body:has(.home-page) .header-cta {
   border-color: #ffffff73;
 }
-body:has(.home-page) .header-cta:hover {
+body:has(.home-page) .header-cta:focus-visible {
   color: #101113;
 }
 
@@ -244,7 +244,7 @@ html[lang='ru'] .hero-description {
   text-transform: uppercase;
   transition: opacity 180ms ease;
 }
-.hero-cv-link:hover {
+.hero-cv-link:focus-visible {
   opacity: 0.68;
 }
 .hero-side-note {
@@ -265,7 +265,22 @@ html[lang='ru'] .hero-description {
   flex: none;
   background: #a9aaac;
 }
-@media (max-width: 767px) {
+
+@media (hover: hover) and (pointer: fine) {
+  .header-cta:hover {
+    color: #fff;
+  }
+
+  body:has(.home-page) .header-cta:hover {
+    color: #101113;
+  }
+
+  .hero-cv-link:hover {
+    opacity: 0.68;
+  }
+}
+
+@media (max-width: 1199px) {
   .site-header {
     will-change: transform;
   }
@@ -438,6 +453,9 @@ html[lang='ru'] .hero-description {
     width: max-content;
     margin-bottom: 18px;
   }
+}
+
+@media (max-width: 767px) {
   .hero {
     min-height: 100svh;
   }

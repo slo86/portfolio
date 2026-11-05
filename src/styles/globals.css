@@ -145,7 +145,7 @@ body:not(:has(.home-page)) > #main-content {
   background: var(--language-switcher-active-background);
   color: var(--language-switcher-active-color, #fff);
 }
-.language-switcher a:not([aria-current='page']):is(:hover, :focus-visible) {
+.language-switcher a:not([aria-current='page']):focus-visible {
   background: var(--language-switcher-hover-background);
   color: var(--language-switcher-hover-color);
 }
@@ -202,7 +202,7 @@ body:not(:has(.home-page)) > #main-content {
     transform 0.2s ease,
     background 0.2s ease;
 }
-.button:hover {
+.button:focus-visible {
   transform: translateY(-2px);
 }
 .button-dark {
@@ -275,7 +275,7 @@ body:not(:has(.home-page)) > #main-content {
     .mobile-menu-toggle,
     .mobile-menu-close,
     .mobile-menu-cta
-  ):is(:hover, :focus-visible):not(:disabled) {
+  ):focus-visible:not(:disabled) {
   color: var(--button-hover-text);
 }
 
@@ -291,8 +291,49 @@ body:not(:has(.home-page)) > #main-content {
     .mobile-menu-toggle,
     .mobile-menu-close,
     .mobile-menu-cta
-  ):is(:hover, :focus-visible):not(:disabled)::before {
+  ):focus-visible:not(:disabled)::before {
   transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .language-switcher a:not([aria-current='page']):hover {
+    background: var(--language-switcher-hover-background);
+    color: var(--language-switcher-hover-color);
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+  }
+
+  :is(
+      .button,
+      .header-cta,
+      .skills-cta,
+      .case-button,
+      .case-contact-button,
+      .case-carousel-control,
+      .project-arrow,
+      .contact-copy-button,
+      .mobile-menu-close,
+      .mobile-menu-cta
+    ):hover:not(:disabled) {
+    color: var(--button-hover-text);
+  }
+
+  :is(
+      .button,
+      .header-cta,
+      .skills-cta,
+      .case-button,
+      .case-contact-button,
+      .case-carousel-control,
+      .project-arrow,
+      .contact-copy-button,
+      .mobile-menu-close,
+      .mobile-menu-cta
+    ):hover:not(:disabled)::before {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
 }
 
 body:has(.home-page) :is(.header-cta, .mobile-menu-toggle),

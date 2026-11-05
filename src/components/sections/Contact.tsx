@@ -128,6 +128,8 @@ export function Contact({ messages }: { messages: Dictionary['contact'] }) {
                 <a
                   className="contact-link-target"
                   href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${link.label}: ${link.value}`}
                 />
                 <span className="contact-link-icon">
