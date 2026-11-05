@@ -91,25 +91,36 @@ test('desktop hash links animate without a native scroll jump', async ({
   ).toBe(true);
 });
 
-test('mobile uses native scrolling without Lenis', async ({ page }) => {
+test('mobile uses native scrolling without Lenis and keeps reveal animations', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
   const root = page.locator('html');
-  const firstReveal = page.locator('[data-reveal]').first();
+  const heroTitle = page.getByRole('heading', { name: 'Hello.' });
   await expect(root).not.toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
-  await expect(firstReveal).toHaveCSS('opacity', '1');
-  await expect(firstReveal).toHaveCSS('translate', 'none');
   await expect
     .poll(() =>
-      page.evaluate(
-        () =>
-          document
-            .getAnimations()
-            .filter((animation) => animation.id === 'reveal-slide-up').length,
+      heroTitle.evaluate((element) =>
+        element
+          .getAnimations()
+          .some(
+            (animation) =>
+              animation.id === 'reveal-slide-up' ||
+              (animation instanceof CSSAnimation &&
+                animation.animationName === 'reveal-slide-up'),
+          ),
       ),
     )
-    .toBe(0);
+    .toBe(true);
+  await expect
+    .poll(() =>
+      heroTitle.evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).opacity),
+      ),
+    )
+    .toBe(1);
 
   await page.mouse.wheel(0, 600);
   await expect(root).not.toHaveClass(/(?:^|\s)lenis(?:\s|$)/);

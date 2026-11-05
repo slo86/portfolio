@@ -3,8 +3,6 @@
 import { useEffect } from 'react';
 
 const revealSelector = '[data-reveal]';
-const mobileMotionQuery =
-  '(max-width: 767px), (pointer: coarse), (hover: none)';
 
 export function ScrollReveal() {
   useEffect(() => {
@@ -16,7 +14,6 @@ export function ScrollReveal() {
     if (
       elements.length === 0 ||
       !('IntersectionObserver' in window) ||
-      window.matchMedia(mobileMotionQuery).matches ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       root.classList.remove('reveal-ready');
