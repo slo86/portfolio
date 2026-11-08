@@ -1,39 +1,34 @@
-**Production interface.** Range Rover Lower Touch Screen is a frontend application installed in Range Rover Velar vehicles. My role was frontend developer, implementing the in-vehicle interface for the lower display.
+Range Rover Lower Touch Screen is an application for the lower touchscreen in the Range Rover Velar. I worked on its frontend at Harman, where our team developed the project for Range Rover.
 
-### The problem
+### The task
 
-A lower console display brings climate, seating, and vehicle-comfort controls into one surface. That convenience can also create a dense interface where frequently used actions become difficult to locate without looking away for too long.
+The lower screen in the Range Rover Velar lets the driver and passenger adjust the climate, turn on seat heating or ventilation, and choose a massage mode.
 
-The application uses a clear hierarchy for those controls. Driver and passenger zones remain visually distinct, the current seat state is visible at a glance, and related actions stay close to the physical rotary controls beneath the display.
+My task was to implement these screens: handle touch input, switch between modes, and display the current settings. The touchscreen controls also needed to work with the rotary dials below the display.
 
-### Role and constraints
+### What I had to account for
 
-I worked on the frontend implementation of the lower HMI, including its interaction states and key comfort screens.
+The application supported more than 100 vehicle configurations. Cars came with different equipment and features, so the interface had to account for each combination.
 
-- Driver and passenger controls need clearly separated zones.
-- Heating, cooling, massage, and power states must be identifiable without relying on color alone.
-- Common climate actions should remain available without opening a deep menu.
-- The layout must account for touch use, quick glances, and the adjacent physical dials.
-- The interface must support right-to-left layouts without breaking its control hierarchy.
+- Separate settings for the driver and passenger.
+- Indicators that show which functions are on and the level selected.
+- Access to the main climate settings without going through several menus.
+- Touch controls that work alongside the rotary dials.
+- Support for right-hand-drive vehicles in countries with left-hand traffic.
+- Localization for languages around the world, including right-to-left (RTL) scripts.
 
-### Information architecture and decisions
+### How the screens work
 
-The implemented upper navigation keeps Climate, Seats, Vehicle, and Settings in consistent positions. The active section uses both a highlighted surface and a label, while the central seat illustrations make the selected zone and intensity visible before a user reaches for a secondary control.
+Climate, Seats, Vehicle, and Settings sit at the top of the screen and stay in the same order when switching sections. The seat illustrations show which side a function is active on and the level selected.
 
-The application treats the two rotary controls as part of the interface rather than decoration. Screen content aligns with their positions so that temperature or seat-comfort feedback has a stable visual anchor. Secondary functions such as massage patterns open in a compact panel without displacing the primary seat zones.
+Temperature readings and seat settings sit next to the corresponding rotary dials. Massage modes open in a separate panel while the main seat settings stay on screen.
 
-### Interaction and accessibility
+### Buttons and labels
 
-Selected controls use shape, outline, text, and icon changes in addition to turquoise, red, or blue accents. Power states remain explicit, and the two seat zones keep the same spatial relationship across the application screens.
+When a function is on, its control changes color, outline, and icon. Labels help show what is selected. The driver and passenger settings stay in the same positions across screens.
 
-Because the application runs in a vehicle, its frontend must remain predictable across the installed viewing angle, touch interactions, and changing lighting conditions. Clear states and stable control positions help keep common actions easy to recognize.
+I also had to account for the viewing angle and cabin lighting: selected modes and labels needed to remain visible.
 
 ### Result
 
-The result is a production lower-screen application installed in Range Rover Velar vehicles. It covers dual-zone seat climate, massage modes, and seat ventilation, coordinating the touchscreen with the physical controls below it.
-
-This case study presents the interface and my frontend role; it does not claim measured usability or safety results.
-
-### Lessons to carry forward
-
-Frontend engineering for an in-vehicle interface benefits from restraint. Consistent zones, persistent state, and a short path to frequent actions matter more than fitting every available feature onto the first screen.
+The application is used in production Range Rover Velar vehicles. The driver and passenger can each adjust their own seat heating, ventilation, and massage settings.

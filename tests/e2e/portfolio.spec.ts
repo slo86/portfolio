@@ -650,33 +650,38 @@ test('the shared project layout exposes its core sections and project links', as
     'https://themes.shopify.com/themes/bricks/presets/tiles#presets',
   );
   await expect(page.locator('.case-hero .case-section-label')).toHaveText(
-    'Project',
+    'Projects / Shopify Theme',
   );
+  await expect(
+    page.locator('.case-hero .case-section-label').getByRole('link', {
+      name: 'Projects',
+    }),
+  ).toHaveAttribute('href', '/#work');
   await expect(
     page.locator('.case-showcase .case-section-label'),
   ).toContainText('Visual showcase');
   const projectLinks = page.getByLabel('Project links');
   await expect(projectLinks).toBeVisible();
   await expect(
-    projectLinks.getByRole('link', { name: /live demo/i }),
+    projectLinks.getByRole('link', { name: 'Demo', exact: true }),
   ).toHaveAttribute('href', 'https://tiles-theme-demo.myshopify.com/');
   await expect(
-    projectLinks.getByRole('link', { name: /view on shopify/i }),
+    projectLinks.getByRole('link', { name: 'View on Shopify', exact: true }),
   ).toHaveAttribute(
     'href',
     'https://themes.shopify.com/themes/bricks/presets/tiles',
   );
   await expect(page.locator('#results dt')).toHaveText([
     '200+',
-    '<3s',
-    '90+',
+    '2',
     '100%',
+    'Published',
   ]);
   await expect(page.locator('#results dd')).toHaveText([
-    'Components',
-    'Performance',
-    'Accessibility',
+    'Sections and blocks',
+    'Theme presets',
     'Responsive',
+    'Shopify Theme Store',
   ]);
   await expect(
     page.getByRole('link', { name: /let's talk/i }).last(),

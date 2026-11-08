@@ -1,21 +1,19 @@
+import Link from 'next/link';
 import { ArrowUpRight } from '@/components/layout/Icons';
 import type { Dictionary } from '@/content/i18n';
+import { localizePath, type Locale } from '@/lib/locales';
 import type { ProjectCover } from '@/types/content';
-
-function SectionLabel({ reveal, label }: { reveal: boolean; label: string }) {
-  return (
-    <p className="case-section-label" data-reveal={reveal || undefined}>
-      {label}
-    </p>
-  );
-}
 
 export function CaseHeroContent({
   cover,
+  projectTitle,
+  locale,
   animate = false,
   messages,
 }: {
   cover: ProjectCover;
+  projectTitle: string;
+  locale: Locale;
   animate?: boolean;
   messages: Dictionary['caseStudy'];
 }) {
@@ -42,7 +40,11 @@ export function CaseHeroContent({
           animate ? 'case-hero-copy case-hero-copy--fade' : 'case-hero-copy'
         }
       >
-        <SectionLabel reveal={reveal} label={messages.project} />
+        <p className="case-section-label" data-reveal={reveal || undefined}>
+          <Link href={`${localizePath(locale)}#work`}>{messages.projects}</Link>
+          <span aria-hidden="true">{' / '}</span>
+          <span>{projectTitle}</span>
+        </p>
         <h1
           data-reveal={reveal || undefined}
           data-reveal-delay={reveal ? '1' : undefined}

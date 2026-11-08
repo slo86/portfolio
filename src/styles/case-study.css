@@ -144,6 +144,11 @@ body:has(.project-case-page)
   text-transform: uppercase;
 }
 
+.case-section-label a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .case-hero h1 {
   max-width: 720px;
   margin: clamp(28px, 4vw, 62px) 0 24px;
@@ -632,6 +637,7 @@ body:has(.project-case-page)
 }
 
 .case-results-grid > div {
+  container-type: inline-size;
   min-width: 0;
   padding-inline: clamp(22px, 3vw, 48px);
 }
@@ -645,8 +651,14 @@ body:has(.project-case-page)
 }
 
 .case-results-grid dt {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(39px, 4vw, 66px);
   font-family: var(--font-display);
-  font-size: clamp(39px, 4vw, 66px);
+  font-size: min(
+    clamp(39px, 4vw, 66px),
+    calc(150cqi / var(--result-value-length))
+  );
   font-weight: 700;
   letter-spacing: var(--letter-spacing-heading);
   line-height: 1;

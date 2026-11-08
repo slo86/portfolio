@@ -82,7 +82,7 @@ export interface Dictionary {
     note: string;
   };
   caseStudy: {
-    project: string;
+    projects: string;
     projectLinks: string;
     details: string;
     facts: {
@@ -179,7 +179,7 @@ const ru: Dictionary = {
     title: 'Избранные',
     accent: 'проекты.',
     intro:
-      'Коллекция продуктовых и интерфейсных проектов с фокусом на пользу, ясность и продуманную разработку.',
+      'Продуктовый подход, ясные интерфейсы и аккуратная разработка на всём пути от идеи до готового продукта.',
     cta: 'О моём подходе',
     conceptProject: 'Концепт',
     contactCard: {
@@ -244,7 +244,7 @@ const ru: Dictionary = {
     note: 'Хорошие проекты начинаются с разговора.',
   },
   caseStudy: {
-    project: 'Проект',
+    projects: 'Проекты',
     projectLinks: 'Ссылки проекта',
     details: 'Информация о проекте',
     facts: {
@@ -343,7 +343,7 @@ const en: Dictionary = {
     title: 'Selected',
     accent: 'projects.',
     intro:
-      'A collection of projects exploring useful products, clear interfaces, and thoughtful engineering.',
+      'A product-focused approach, clear interfaces, and thoughtful development at every stage from idea to finished product.',
     cta: 'About my work',
     conceptProject: 'Concept project',
     contactCard: {
@@ -407,7 +407,7 @@ const en: Dictionary = {
     note: 'Good things start with a conversation.',
   },
   caseStudy: {
-    project: 'Project',
+    projects: 'Projects',
     projectLinks: 'Project links',
     details: 'Project details',
     facts: {

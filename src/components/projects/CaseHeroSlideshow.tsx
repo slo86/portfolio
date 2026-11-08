@@ -6,6 +6,7 @@ import useEmblaCarousel from 'embla-carousel-react';
 import Fade from 'embla-carousel-fade';
 import { ArrowRight } from '@/components/layout/Icons';
 import type { Dictionary } from '@/content/i18n';
+import type { Locale } from '@/lib/locales';
 import type { ProjectCover, ProjectCoverAutoplay } from '@/types/content';
 import { CaseHeroContent } from './CaseHeroContent';
 import { createCoverAutoplay } from './createCoverAutoplay';
@@ -15,11 +16,13 @@ export function CaseHeroSlideshow({
   covers,
   autoplay,
   projectTitle,
+  locale,
   messages,
 }: {
   covers: readonly [ProjectCover, ...ProjectCover[]];
   autoplay?: ProjectCoverAutoplay;
   projectTitle: string;
+  locale: Locale;
   messages: Dictionary['caseStudy'];
 }) {
   const autoplayPlugin = useMemo(
@@ -110,6 +113,8 @@ export function CaseHeroSlideshow({
       <CaseHeroContent
         key={selectedIndex}
         cover={activeCover}
+        projectTitle={projectTitle}
+        locale={locale}
         animate
         messages={messages}
       />

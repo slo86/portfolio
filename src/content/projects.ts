@@ -24,7 +24,7 @@ export const projects = [
         },
         links: [
           {
-            label: 'Live demo',
+            label: 'Demo',
             href: 'https://tiles-theme-demo.myshopify.com/',
             kind: 'demo',
           },
@@ -45,7 +45,7 @@ export const projects = [
           'Bricks is one of two responsive presets built on a library of 200+ reusable theme components and published after Shopify’s review.',
         links: [
           {
-            label: 'Live demo',
+            label: 'Demo',
             href: 'https://bricks-theme-demo.myshopify.com/',
             kind: 'demo',
           },
@@ -131,22 +131,22 @@ export const projects = [
       results: [
         {
           value: '200+',
-          label: 'Components',
+          label: 'Sections and blocks',
           kind: 'measured',
         },
         {
-          value: '<3s',
-          label: 'Performance',
-          kind: 'measured',
-        },
-        {
-          value: '90+',
-          label: 'Accessibility',
+          value: '2',
+          label: 'Theme presets',
           kind: 'measured',
         },
         {
           value: '100%',
           label: 'Responsive',
+          kind: 'measured',
+        },
+        {
+          value: 'Published',
+          label: 'Shopify Theme Store',
           kind: 'measured',
         },
       ],
@@ -171,7 +171,7 @@ export const projects = [
         summary:
           'A Remnawave-based VPN platform that brings together a Telegram subscription sales system, a dedicated subscription page, monitoring, and automated backups.',
         links: [
-          { label: 'Explore the service', href: '#overview', kind: 'demo' },
+          { label: 'Overview', href: '#overview', kind: 'demo' },
           { label: 'View showcase', href: '#showcase', kind: 'source' },
         ],
       },
@@ -260,23 +260,23 @@ export const projects = [
   {
     slug: 'range-rover-hmi',
     title: 'Range Rover Lower Touch Screen',
-    category: 'Automotive HMI',
+    category: 'In-car interface',
     summary:
-      'A production application for the Range Rover lower screen, providing quick access to climate, seat, and comfort controls.',
+      'An application for climate and seat controls on the Range Rover Velar lower screen. I worked on its frontend at Harman.',
     role: 'Frontend developer',
     period: '2018',
     cover: [
       {
         src: '/images/projects/range-rover-hmi/hero.webp',
-        alt: 'Range Rover Velar lower touchscreen with dual-zone seat climate controls integrated into a dark center console.',
+        alt: 'Range Rover Velar lower screen in a dark console, with separate seat settings for the driver and passenger.',
         width: 1672,
         height: 941,
         title: 'Range Rover Lower Touch Screen',
         summary:
-          'Climate, seating, and comfort controls shaped for quick recognition and confident use.',
+          'Climate, seat heating, ventilation, and massage controls on the Range Rover Velar lower screen.',
         links: [
-          { label: 'View overview', href: '#overview', kind: 'demo' },
-          { label: 'View showcase', href: '#showcase', kind: 'source' },
+          { label: 'Overview', href: '#overview', kind: 'demo' },
+          { label: 'View gallery', href: '#showcase', kind: 'source' },
         ],
       },
     ],
@@ -284,48 +284,60 @@ export const projects = [
     order: 3,
     presentation: { size: 'standard', surface: 'dark' },
     caseStudy: {
-      overview: { title: 'Everyday controls,', accent: 'within easy reach.' },
-      outcome: 'Glanceable comfort',
+      overview: { title: 'Climate and seats', accent: 'on the lower screen.' },
+      outcome: 'In production Velar vehicles',
       showcase: {
         desktop: {
-          src: '/images/projects/range-rover-hmi/massage-modes.webp',
-          alt: 'Range Rover Velar lower touchscreen showing two active seats and a menu of massage patterns.',
-          width: 1670,
-          height: 941,
+          src: '/images/projects/range-rover-hmi/massage-modes-v2.webp',
+          alt: 'Range Rover Velar lower screen in a light theme, showing seat cooling and the Down massage mode selected.',
+          width: 1536,
+          height: 1024,
         },
         mobile: {
-          src: '/images/projects/range-rover-hmi/ventilation-modes.webp',
-          alt: 'Range Rover Velar lower touchscreen showing seat ventilation zones and massage-position controls.',
+          src: '/images/projects/range-rover-hmi/seat-comfort-v2.webp',
+          alt: 'Range Rover Velar lower screen with both seats highlighted in turquoise and set to level 5.',
           width: 1672,
           height: 941,
         },
         gallery: [
           {
-            src: '/images/projects/range-rover-hmi/seat-climate.webp',
-            alt: 'Range Rover Velar lower touchscreen with independent red and blue seat climate zones.',
+            src: '/images/projects/range-rover-hmi/touch-pro-duo-overview.webp',
+            alt: 'Range Rover Velar and three Touch Pro Duo screens showing climate, vehicle, and seat settings.',
             width: 1671,
             height: 941,
           },
           {
-            src: '/images/projects/range-rover-hmi/ventilation-modes.webp',
-            alt: 'Range Rover Velar lower touchscreen showing seat ventilation zones and massage-position controls.',
+            src: '/images/projects/range-rover-hmi/seat-comfort-v2.webp',
+            alt: 'Range Rover Velar lower screen with both seats highlighted in turquoise and set to level 5.',
             width: 1672,
             height: 941,
           },
           {
-            src: '/images/projects/range-rover-hmi/massage-modes.webp',
-            alt: 'Range Rover Velar lower touchscreen showing two active seats and a menu of massage patterns.',
-            width: 1670,
+            src: '/images/projects/range-rover-hmi/seat-climate-v2.webp',
+            alt: 'Range Rover Velar lower screen with heating at +3 for the left seat and cooling at -3 for the right seat.',
+            width: 1672,
             height: 941,
+          },
+          {
+            src: '/images/projects/range-rover-hmi/massage-modes-v2.webp',
+            alt: 'Range Rover Velar lower screen in a light theme, showing seat cooling and the Down massage mode selected.',
+            width: 1536,
+            height: 1024,
+          },
+          {
+            src: '/images/projects/range-rover-hmi/seat-heating.webp',
+            alt: 'Angled view of the Range Rover Velar lower screen, with both seats highlighted in red and heating set to +3.',
+            width: 1448,
+            height: 1086,
           },
         ],
       },
-      resultsLabel: 'Production implementation',
+      resultsLabel: 'Application details',
       results: [
-        { value: '60 FPS', label: 'Performance', kind: 'measured' },
-        { value: '<100 ms', label: 'Interaction response', kind: 'measured' },
-        { value: '<2 s', label: 'Application startup', kind: 'measured' },
-        { value: 'RTL', label: 'Interface support', kind: 'measured' },
+        { value: '60 FPS', label: 'Frame rate', kind: 'measured' },
+        { value: '<100 ms', label: 'Touch response', kind: 'measured' },
+        { value: '<2 s', label: 'Startup time', kind: 'measured' },
+        { value: 'RTL', label: 'Right-to-left layout', kind: 'measured' },
       ],
     },
     sample: false,
@@ -336,7 +348,7 @@ export const projects = [
     category: 'Voice assistant administration',
     summary:
       'An admin dashboard for managing Zoe voice-assistant speakers and their supporting services across 2,000+ cruise-ship cabins.',
-    role: 'Admin application development · Team delivery',
+    role: 'Full-stack developer',
     period: '2019-2020',
     cover: [
       {
@@ -348,8 +360,8 @@ export const projects = [
         summary:
           'One admin dashboard for managing Zoe speakers, user access, and a distributed service infrastructure across 2,000+ cabins.',
         links: [
-          { label: 'View overview', href: '#overview', kind: 'demo' },
-          { label: 'See platform scope', href: '#results', kind: 'source' },
+          { label: 'Overview', href: '#overview', kind: 'demo' },
+          { label: 'Platform scope', href: '#results', kind: 'source' },
         ],
       },
     ],
@@ -437,7 +449,7 @@ export const projects = [
         summary:
           'Launch influencer campaigns, collect responses, and move from brief to publication in one service.',
         links: [
-          { label: 'Explore the product', href: '#overview', kind: 'demo' },
+          { label: 'Overview', href: '#overview', kind: 'demo' },
           {
             label: 'View showcase',
             href: '#showcase',
@@ -546,7 +558,7 @@ export const projects = [
         summary:
           'A calm event discovery concept that helps people browse, compare, and save local experiences.',
         links: [
-          { label: 'Explore the concept', href: '#overview', kind: 'demo' },
+          { label: 'Concept', href: '#overview', kind: 'demo' },
           {
             label: 'View showcase',
             href: '#showcase',

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { ArrowRight } from '@/components/layout/Icons';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import type { Dictionary } from '@/content/i18n';
@@ -48,6 +48,7 @@ export function CaseStudyLayout({
             covers={project.cover}
             autoplay={project.coverAutoplay}
             projectTitle={project.title}
+            locale={locale}
             messages={messages}
           />
         ) : (
@@ -63,7 +64,12 @@ export function CaseStudyLayout({
               />
             </figure>
             <div className="case-hero-shade" aria-hidden="true" />
-            <CaseHeroContent cover={primaryCover} messages={messages} />
+            <CaseHeroContent
+              cover={primaryCover}
+              projectTitle={project.title}
+              locale={locale}
+              messages={messages}
+            />
           </>
         )}
       </header>
@@ -131,7 +137,15 @@ export function CaseStudyLayout({
                 data-reveal
                 data-reveal-delay={index}
               >
-                <dt>{result.value}</dt>
+                <dt
+                  style={
+                    {
+                      '--result-value-length': result.value.length,
+                    } as CSSProperties
+                  }
+                >
+                  {result.value}
+                </dt>
                 <dd>{result.label}</dd>
               </div>
             ))}
