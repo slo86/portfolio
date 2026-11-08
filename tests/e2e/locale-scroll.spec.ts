@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('locale switching keeps the current document and never shows the top', async ({
   page,
 }, testInfo) => {
-  await page.goto('/?ref=locale');
+  await page.goto('/en?ref=locale');
   await expect(page.locator('html')).toHaveClass(/\blenis\b/);
   await page.evaluate(() =>
     window.scrollTo({ top: 1100, behavior: 'instant' }),
@@ -35,10 +35,10 @@ test('locale switching keeps the current document and never shows the top', asyn
       .locator('.header-language-switcher')
       .getByRole('link', { name: 'RU' })
       .click({ noWaitAfter: true });
-    await page.waitForURL('/ru?ref=locale*', { waitUntil: 'commit' });
+    await page.waitForURL('/?ref=locale*', { waitUntil: 'commit' });
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(900);
     await expect(page.locator('body')).toHaveCSS('visibility', 'visible');
-    await expect(page).toHaveURL('/ru?ref=locale#work');
+    await expect(page).toHaveURL('/?ref=locale#work');
     await testInfo.attach('locale-switched-without-document-reload', {
       body: await page.screenshot(),
       contentType: 'image/png',
@@ -73,7 +73,7 @@ for (const source of ['header', 'footer', 'mobile-menu'] as const) {
     if (source === 'mobile-menu')
       await page.setViewportSize({ width: 390, height: 844 });
     await page.route('**/scripts/*.js', (route) => route.abort());
-    await page.goto('/?ref=locale');
+    await page.goto('/en?ref=locale');
     for (const language of ['RU', 'EN']) {
       const switcher = page.locator(
         source === 'mobile-menu'
@@ -82,6 +82,7 @@ for (const source of ['header', 'footer', 'mobile-menu'] as const) {
       );
       if (source === 'footer') {
         await switcher.scrollIntoViewIfNeeded();
+        await expect(page).toHaveURL(/#contact$/);
       } else {
         await page.evaluate(() =>
           window.scrollTo({ top: 1100, behavior: 'instant' }),
@@ -105,7 +106,7 @@ for (const source of ['header', 'footer', 'mobile-menu'] as const) {
       }));
       await switcher.getByRole('link', { name: language, exact: true }).click();
       await expect(page).toHaveURL(
-        `${language === 'RU' ? '/ru' : '/'}?ref=locale${before.hash}`,
+        `${language === 'RU' ? '/' : '/en'}?ref=locale${before.hash}`,
       );
       await expect
         .poll(() =>

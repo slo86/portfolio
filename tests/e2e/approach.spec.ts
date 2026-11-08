@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test('the Approach section presents the working process and Contact link', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
   const section = page.locator('#about');
 
   await expect(section.getByText('Approach', { exact: true })).toBeVisible();
@@ -29,7 +29,7 @@ test('the Approach section fits narrow and wide viewports', async ({
 }) => {
   for (const width of [320, 375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('/en');
 
     const dimensions = await page.locator('#about').evaluate((section) => ({
       viewport: document.documentElement.clientWidth,
@@ -45,7 +45,7 @@ test('the Approach section fits narrow and wide viewports', async ({
 test('the Approach section passes automated accessibility checks', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
   const result = await new AxeBuilder({ page })
     .include('#about')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -65,7 +65,7 @@ test('the Approach section remains available without JavaScript', async ({
 
   try {
     const page = await context.newPage();
-    await page.goto('/');
+    await page.goto('/en');
     const section = page.locator('#about');
 
     await expect(

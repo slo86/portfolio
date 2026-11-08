@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { siteConfig } from '../../src/content/site';
 
 for (const path of ['/', '/projects/vision-vpn']) {
   test(`locale changes and browser history keep the document on ${path}`, async ({
@@ -17,19 +18,19 @@ for (const path of ['/', '/projects/vision-vpn']) {
     page.on('request', (request) => {
       if (request.isNavigationRequest()) requests.push(request.url());
     });
-    const russianPath = path === '/' ? '/ru' : `/ru${path}`;
-    for (const locale of ['ru', 'en'] as const) {
+    const englishPath = path === '/' ? '/en' : `/en${path}`;
+    for (const locale of ['en', 'ru'] as const) {
       await page
         .locator('.header-language-switcher')
         .getByRole('link', { name: locale.toUpperCase(), exact: true })
         .click();
       await expect(page).toHaveURL(
-        `${locale === 'ru' ? russianPath : path}?ref=locale`,
+        `${locale === 'en' ? englishPath : path}?ref=locale`,
       );
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        new RegExp(`${locale === 'ru' ? russianPath : path}$`),
+        `${siteConfig.url}${locale === 'en' ? englishPath : path === '/' ? '' : path}`,
       );
       await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
         'content',
@@ -37,11 +38,11 @@ for (const path of ['/', '/projects/vision-vpn']) {
       );
     }
     await page.goBack();
-    await expect(page).toHaveURL(`${russianPath}?ref=locale`);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+    await expect(page).toHaveURL(`${englishPath}?ref=locale`);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await page.goForward();
     await expect(page).toHaveURL(`${path}?ref=locale`);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     expect(
       await page.evaluate(
         () =>
@@ -60,31 +61,31 @@ test('locale links and localized 404 pages work without JavaScript', async ({
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   try {
-    await page.goto('/');
+    await page.goto('/en');
     await page
       .locator('.header-language-switcher')
       .getByRole('link', { name: 'RU', exact: true })
       .click();
-    await expect(page).toHaveURL('/ru');
+    await expect(page).toHaveURL('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Привет.');
     await page
       .locator('.header-language-switcher')
       .getByRole('link', { name: 'EN', exact: true })
       .click();
-    await expect(page).toHaveURL('/');
+    await expect(page).toHaveURL('/en');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    for (const prefix of ['', '/ru']) {
+    for (const prefix of ['', '/en']) {
       const response = await page.goto(`${prefix}/projects/missing-case`);
       expect(response?.status()).toBe(404);
       await expect(page.locator('html')).toHaveAttribute(
         'lang',
-        prefix ? 'ru' : 'en',
+        prefix ? 'en' : 'ru',
       );
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(
         prefix
-          ? 'Эта страница пока только идея.'
-          : 'This page is still an idea.',
+          ? 'This page is still an idea.'
+          : 'Эта страница пока только идея.',
       );
     }
   } finally {

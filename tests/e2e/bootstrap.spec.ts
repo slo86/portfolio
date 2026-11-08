@@ -21,7 +21,7 @@ test('text reveals while images and React chunks are still loading', async ({
   });
 
   try {
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/en', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1');
     await expect(page.locator('.hero-actions')).toHaveCSS('opacity', '1');
     expect(stalledTypes).toEqual(new Set(['image', 'script']));
@@ -51,7 +51,7 @@ test('CSS reveals content before the delayed bootstrap takes over below the fold
   await page.route('**/_next/**/*.js', (route) => route.abort());
 
   try {
-    await page.goto('/', { waitUntil: 'commit' });
+    await page.goto('/en', { waitUntil: 'commit' });
     await expect(page.locator('.hero h1')).toHaveCSS(
       'animation-name',
       'reveal-slide-up',
@@ -82,7 +82,7 @@ test('a late bootstrap preserves the header behavior already initialized by Reac
     await route.continue();
   });
   try {
-    await page.goto('/', { waitUntil: 'commit' });
+    await page.goto('/en', { waitUntil: 'commit' });
     await expect(page.locator('html')).toHaveClass(/\blenis\b/);
     await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1');
     pending.resolve();
@@ -112,12 +112,12 @@ test('content stays visible when both the bootstrap bundle and React fail to loa
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.route('**/*.js', (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/en');
   await expect(page.locator('body')).toHaveCSS('visibility', 'visible');
   await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1');
   await expect(page.locator('#contact h2')).toHaveCSS('opacity', '1');
   await page.locator('.hero-work-link').click();
-  await expect(page).toHaveURL('/#work');
+  await expect(page).toHaveURL('/en#work');
   await expect(page.locator('#work')).toBeInViewport();
   expect(errors).toEqual([]);
 });
@@ -130,7 +130,7 @@ test('React initializes header behavior when the bootstrap bundle is unavailable
   await page.route('**/scripts/portfolio-bootstrap.js', (route) =>
     route.abort(),
   );
-  await page.goto('/');
+  await page.goto('/en');
   await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1');
   await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
   await expect(page.locator('.site-header')).toHaveClass(/site-header--hidden/);
@@ -146,7 +146,7 @@ for (const scrollBottom of [null, 40]) {
     page,
   }) => {
     const position: LocaleScrollPosition = {
-      pathname: '/ru',
+      pathname: '/',
       search: '?ref=interview',
       hash: '#work',
       scrollX: 0,
@@ -164,9 +164,9 @@ for (const scrollBottom of [null, 40]) {
       },
     );
     await page.route('**/_next/**/*.js', (route) => route.abort());
-    await page.goto('/ru?ref=interview');
+    await page.goto('/?ref=interview');
     await expect(page.locator('body')).toHaveCSS('visibility', 'visible');
-    await expect(page).toHaveURL('/ru?ref=interview#work');
+    await expect(page).toHaveURL('/?ref=interview#work');
     await expect
       .poll(() =>
         page.evaluate((bottom) => {
@@ -204,7 +204,7 @@ test('malformed saved scroll data cannot hide the page or break initialization',
     localeSwitchScrollStorageKey,
   );
   await page.route('**/_next/**/*.js', (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/en');
   await expect(page.locator('body')).toHaveCSS('visibility', 'visible');
   await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1');
   await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
@@ -218,7 +218,8 @@ for (const path of ['/', '/projects/vision-vpn']) {
   }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(`${path}?ref=interview`);
+    const englishPath = path === '/' ? '/en' : `/en${path}`;
+    await page.goto(`${englishPath}?ref=interview`);
     await expect(page.locator('html')).toHaveClass(/\blenis\b/);
     const header = page.locator('.site-header');
     await page.evaluate(() =>
@@ -233,8 +234,7 @@ for (const path of ['/', '/projects/vision-vpn']) {
     await expect(header).not.toHaveClass(/site-header--hidden/);
     for (const language of ['RU', 'EN']) {
       await header.getByRole('link', { name: language, exact: true }).click();
-      const destination =
-        language === 'EN' ? path : path === '/' ? '/ru' : `/ru${path}`;
+      const destination = language === 'EN' ? englishPath : path;
       await expect(page).toHaveURL(`${destination}?ref=interview${hash}`);
       await expect(page.locator('html')).toHaveClass(/\blenis\b/);
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(900);

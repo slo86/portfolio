@@ -2,11 +2,11 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const homepages = [
-  { path: '/', title: 'Your project here', casePath: '/projects/lumen' },
+  { path: '/en', title: 'Your project here', casePath: '/en/projects/lumen' },
   {
-    path: '/ru',
+    path: '/',
     title: 'Ваш проект может быть здесь',
-    casePath: '/ru/projects/lumen',
+    casePath: '/projects/lumen',
   },
 ] as const;
 
@@ -132,7 +132,7 @@ for (const target of [
   test(`clicking the contact card ${target} leads to contacts`, async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto('/en');
     const card = page.locator('.project-contact-card');
 
     if (target === 'title') {
@@ -147,14 +147,14 @@ for (const target of [
       await card.getByRole('link').click({ position: { x: 12, y: 100 } });
     }
 
-    await expect(page).toHaveURL('/#contact');
+    await expect(page).toHaveURL('/en#contact');
     await expect(page.locator('#contact')).toBeInViewport();
   });
 }
 
 test('contact card respects reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/en');
   const card = page.locator('.project-contact-card');
   await card.scrollIntoViewIfNeeded();
   await expect(card).toHaveCSS('opacity', '1');
@@ -165,7 +165,7 @@ test('contact card respects reduced motion', async ({ page }) => {
     );
   expect(transitionDuration).toBeLessThanOrEqual(0.001);
   await card.getByRole('link').click();
-  await expect(page).toHaveURL('/#contact');
+  await expect(page).toHaveURL('/en#contact');
   await expect(page.locator('#contact')).toBeInViewport();
 });
 
@@ -173,7 +173,7 @@ test('contact illustration gains color on hover and returns to grayscale', async
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/en');
   const card = page.locator('.project-contact-card');
   const artwork = card.locator('.project-contact-art');
   await card.scrollIntoViewIfNeeded();

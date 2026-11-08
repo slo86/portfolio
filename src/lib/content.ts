@@ -8,7 +8,7 @@ import {
 import { projects } from '../content/projects';
 import { localizeProjects } from '../content/project-translations';
 import { categories, skills } from '../content/skills';
-import type { Locale } from './locales';
+import { defaultLocale, type Locale } from './locales';
 import { validateContent } from './validation';
 
 const englishCaseStudyLoaders = {
@@ -46,7 +46,7 @@ export {
 
 export async function getCaseStudy(
   slug: string,
-  locale: Locale = 'en',
+  locale: Locale = defaultLocale,
 ): Promise<MDXContent | undefined> {
   const loaders =
     locale === 'ru' ? russianCaseStudyLoaders : englishCaseStudyLoaders;

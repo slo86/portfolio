@@ -2,17 +2,17 @@ import { expect, test } from '@playwright/test';
 
 for (const locale of [
   {
-    prefix: '',
+    prefix: '/en',
     previous: 'Previous project cover',
     next: 'Next project cover',
   },
   {
-    prefix: '/ru',
+    prefix: '',
     previous: 'Предыдущая обложка проекта',
     next: 'Следующая обложка проекта',
   },
 ]) {
-  test(`hero crossfades and keeps its copy and links synchronized (${locale.prefix || 'en'})`, async ({
+  test(`hero crossfades and keeps its copy and links synchronized (${locale.prefix || 'ru'})`, async ({
     page,
   }) => {
     await page.goto(`${locale.prefix}/projects/shopify-theme`);
@@ -78,7 +78,7 @@ test('hero respects reduced motion and keeps keyboard input isolated', async ({
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/projects/shopify-theme');
+  await page.goto('/en/projects/shopify-theme');
   const next = page.getByRole('button', { name: 'Next project cover' });
   await expect(next).toBeEnabled();
   await next.click();
@@ -108,7 +108,7 @@ test('hero respects reduced motion and keeps keyboard input isolated', async ({
 });
 
 test('a single cover stays static', async ({ page }) => {
-  await page.goto('/projects/vision-vpn');
+  await page.goto('/en/projects/vision-vpn');
   await expect(page.locator('.case-hero-media img')).toBeVisible();
   await expect(page.locator('.case-hero-viewport')).toHaveCount(0);
   await expect(page.locator('.case-hero-controls')).toHaveCount(0);
@@ -119,7 +119,7 @@ test.describe('server-rendered carousel content', () => {
   test('the first cover and showcase remain visible without JavaScript', async ({
     page,
   }) => {
-    await page.goto('/projects/shopify-theme');
+    await page.goto('/en/projects/shopify-theme');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tiles');
     await expect(
       page.locator('.case-hero-slide').first().locator('img'),

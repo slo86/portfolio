@@ -3,12 +3,12 @@ import { expect, test } from '@playwright/test';
 type ReloadFrame = { y: number; headerTop: number; headerBottom: number };
 
 for (const { path, width, hidden = true } of [
-  { path: '/', width: 1280 },
-  { path: '/ru', width: 390 },
-  { path: '/', width: 1280, hidden: false },
-  { path: '/ru', width: 390, hidden: false },
-  { path: '/projects/vision-vpn', width: 1280 },
-  { path: '/ru/projects/vision-vpn', width: 390 },
+  { path: '/en', width: 1280 },
+  { path: '/', width: 390 },
+  { path: '/en', width: 1280, hidden: false },
+  { path: '/', width: 390, hidden: false },
+  { path: '/en/projects/vision-vpn', width: 1280 },
+  { path: '/projects/vision-vpn', width: 390 },
 ]) {
   test(`reload paints the saved viewport before slow scripts on ${path} at ${width}px (header hidden: ${hidden})`, async ({
     page,
@@ -132,7 +132,7 @@ test('repeated reloads restore without React or the deferred bootstrap', async (
   await page.route('**/scripts/portfolio-bootstrap.js', (route) =>
     route.abort(),
   );
-  await page.goto('/ru');
+  await page.goto('/');
   for (const top of [1200, 1800, 0]) {
     await page.evaluate(
       (top) => window.scrollTo({ top, behavior: 'instant' }),

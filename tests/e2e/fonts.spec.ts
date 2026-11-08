@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const path of ['/', '/ru']) {
+for (const path of ['/en', '/']) {
   test(`reload does not flash fallback text while fonts load on ${path}`, async ({
     page,
   }, testInfo) => {
@@ -96,7 +96,7 @@ test('text remains readable when font files are unavailable', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.route('**/*.woff2', (route) => route.abort());
   await page.route('**/_next/**/*.js', (route) => route.abort());
-  await page.goto('/ru');
+  await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   const session = await page.context().newCDPSession(page);
   await session.send('DOM.enable');

@@ -5,7 +5,7 @@ import { caseStudySlugs } from '../../src/content/case-studies/registry';
 test('keyboard focus brings the hidden header back into view', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await page.mouse.wheel(0, 700);
   const header = page.locator('.site-header');
   await expect(header).toHaveClass(/site-header--hidden/);
@@ -23,7 +23,7 @@ test('reduced motion disables smooth wheel scrolling and reacts to preference ch
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/en');
   await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1');
   await expect(page.locator('html')).not.toHaveClass(/\blenis\b/);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -44,7 +44,7 @@ test('content stays visible when animation APIs and hydration are unavailable', 
     Reflect.deleteProperty(Element.prototype, 'animate');
   });
   await page.route('**/_next/**/*.js', (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/en');
   await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1');
   await expect(page.locator('#contact h2')).toHaveCSS('opacity', '1');
   expect(errors).toEqual([]);
@@ -58,7 +58,7 @@ test('language switching preserves search and fragment when session storage is b
       throw new DOMException('Blocked', 'SecurityError');
     };
   });
-  await page.goto('/projects/vision-vpn?ref=interview');
+  await page.goto('/en/projects/vision-vpn?ref=interview');
   // Mutate history after hydration, as a real in-app anchor action would.
   await expect(page.locator('html')).toHaveClass(/\blenis\b/);
   await page.evaluate(() =>
@@ -68,9 +68,7 @@ test('language switching preserves search and fragment when session storage is b
     .locator('.header-language-switcher')
     .getByRole('link', { name: 'RU' })
     .click();
-  await expect(page).toHaveURL(
-    '/ru/projects/vision-vpn?ref=interview#overview',
-  );
+  await expect(page).toHaveURL('/projects/vision-vpn?ref=interview#overview');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
 });
 
@@ -78,7 +76,7 @@ test('mobile menu isolates focus, wraps Tab and restores focus on Escape', async
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/en');
   const opener = page.getByRole('button', { name: 'Open menu' });
   await opener.click();
   const dialog = page.getByRole('dialog', { name: 'Menu' });
@@ -101,7 +99,7 @@ test('short mobile screens can scroll to all menu controls', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 568, height: 320 });
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByRole('button', { name: 'Open menu' }).click();
   const dialog = page.getByRole('dialog', { name: 'Menu' });
   await dialog.hover();
@@ -115,8 +113,8 @@ test('short mobile screens can scroll to all menu controls', async ({
 });
 
 for (const [path, errorText] of [
-  ['/', 'Could not copy. Select the address manually.'],
-  ['/ru', 'Не удалось скопировать. Выделите адрес вручную.'],
+  ['/en', 'Could not copy. Select the address manually.'],
+  ['/', 'Не удалось скопировать. Выделите адрес вручную.'],
 ]) {
   test(`clipboard failure is announced and retryable on ${path}`, async ({
     page,
@@ -142,7 +140,7 @@ for (const [path, errorText] of [
 }
 
 for (const locale of ['en', 'ru'] as const) {
-  const prefix = locale === 'ru' ? '/ru' : '';
+  const prefix = locale === 'en' ? '/en' : '';
   test(`all ${locale} cases render without runtime errors and retain localized metadata`, async ({
     page,
   }) => {
@@ -196,7 +194,7 @@ test('social preview is a real PNG and sitemap covers both languages', async ({
   page,
   request,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
   const imageUrl = await page
     .locator('meta[property="og:image"]')
     .getAttribute('content');
@@ -213,10 +211,12 @@ test('social preview is a real PNG and sitemap covers both languages', async ({
   const xml = await sitemap.text();
   expect(xml.match(/<loc>/g)).toHaveLength((caseStudySlugs.length + 1) * 2);
   for (const slug of caseStudySlugs) {
+    expect(xml).toContain(`/en/projects/${slug}</loc>`);
     expect(xml).toContain(`/projects/${slug}</loc>`);
-    expect(xml).toContain(`/ru/projects/${slug}</loc>`);
   }
   for (const slug of ['relay', 'lumen', 'atlas']) {
     expect(xml).not.toContain(`/projects/${slug}</loc>`);
+    expect(xml).not.toContain(`/en/projects/${slug}</loc>`);
   }
+  expect(xml).not.toContain('/ru');
 });

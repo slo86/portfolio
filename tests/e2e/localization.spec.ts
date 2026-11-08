@@ -2,10 +2,53 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { siteConfig } from '../../src/content/site';
 
+test('Russian is the default language at the root URL', async ({ page }) => {
+  const response = await page.goto('/');
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveURL('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Привет.');
+  for (const selector of [
+    'link[rel="canonical"]',
+    'link[hreflang="ru"]',
+    'link[hreflang="x-default"]',
+  ]) {
+    await expect(page.locator(selector)).toHaveAttribute(
+      'href',
+      siteConfig.url,
+    );
+  }
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
+    'href',
+    new URL('/en', siteConfig.url).href,
+  );
+});
+
+for (const [legacy, canonical] of [
+  ['/ru', '/'],
+  ['/Ru', '/'],
+  ['/ru/projects/vision-vpn', '/projects/vision-vpn'],
+]) {
+  test(`legacy Russian URL ${legacy} redirects to ${canonical}`, async ({
+    page,
+    request,
+  }) => {
+    const response = await request.get(`${legacy}?ref=legacy`, {
+      maxRedirects: 0,
+    });
+    expect(response.status()).toBe(308);
+    expect(response.headers().location).toBe(`${canonical}?ref=legacy`);
+    const hash = canonical === '/' ? '#work' : '#overview';
+    await page.goto(`${legacy}?ref=legacy${hash}`);
+    await expect(page).toHaveURL(`${canonical}?ref=legacy${hash}`);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  });
+}
+
 test('renders English and Russian homepages with language alternatives', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   const heroTitle = page.getByRole('heading', { level: 1 });
@@ -22,7 +65,7 @@ test('renders English and Russian homepages with language alternatives', async (
   );
   await expect(page.locator('link[hreflang="ru"]')).toHaveAttribute(
     'href',
-    /\/ru$/,
+    siteConfig.url,
   );
 
   await page
@@ -30,7 +73,7 @@ test('renders English and Russian homepages with language alternatives', async (
     .getByRole('link', { name: 'RU' })
     .click();
 
-  await expect(page).toHaveURL('/ru');
+  await expect(page).toHaveURL('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await expect(heroTitle).toHaveText('Привет.');
   await expect(page.locator('.hero-cv-link')).toHaveCount(
@@ -46,14 +89,14 @@ test('renders English and Russian homepages with language alternatives', async (
   expect(russianDescriptionSize).toBeCloseTo(englishDescriptionSize * 0.9, 2);
   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
     'href',
-    siteConfig.url,
+    new URL('/en', siteConfig.url).href,
   );
 });
 
 test('language switchers preserve the project route and current section', async ({
   page,
 }) => {
-  await page.goto('/projects/vision-vpn');
+  await page.goto('/en/projects/vision-vpn');
   await expect(page.locator('html')).toHaveClass(/\blenis\b/);
   await page.evaluate(() => {
     window.history.replaceState(null, '', '#overview');
@@ -64,17 +107,17 @@ test('language switchers preserve the project route and current section', async 
     .getByRole('link', { name: 'RU' })
     .click();
 
-  await expect(page).toHaveURL('/ru/projects/vision-vpn#overview');
+  await expect(page).toHaveURL('/projects/vision-vpn#overview');
   await expect(page.getByText('Самостоятельный проект.')).toBeVisible();
   await expect(
     page.locator('.footer-language-switcher').getByRole('link', { name: 'EN' }),
-  ).toHaveAttribute('href', '/projects/vision-vpn');
+  ).toHaveAttribute('href', '/en/projects/vision-vpn');
 });
 
 test('both language switchers have an accessible label and active language', async ({
   page,
 }) => {
-  await page.goto('/ru');
+  await page.goto('/');
 
   for (const switcher of [
     page.locator('.header-language-switcher'),
@@ -91,7 +134,7 @@ test('both language switchers have an accessible label and active language', asy
 test('footer navigation uses localized labels and home section links', async ({
   page,
 }) => {
-  await page.goto('/ru/projects/vision-vpn');
+  await page.goto('/projects/vision-vpn');
 
   const footerNavigation = page
     .locator('.site-footer')
@@ -99,13 +142,13 @@ test('footer navigation uses localized labels and home section links', async ({
 
   await expect(
     footerNavigation.getByRole('link', { name: 'Главная' }),
-  ).toHaveAttribute('href', '/ru#home');
+  ).toHaveAttribute('href', '/#home');
   await expect(
     footerNavigation.getByRole('link', { name: 'Проекты' }),
-  ).toHaveAttribute('href', '/ru#work');
+  ).toHaveAttribute('href', '/#work');
   await expect(
     footerNavigation.getByRole('link', { name: 'Обо мне' }),
-  ).toHaveAttribute('href', '/ru#skills');
+  ).toHaveAttribute('href', '/#skills');
   await expect(footerNavigation.getByRole('link')).toHaveCount(3);
   await expect(
     footerNavigation.getByRole('link', { name: 'Контакты' }),
@@ -116,7 +159,7 @@ test('mobile footer aligns its menu left and keeps actions on the menu row', asy
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 900 });
-  await page.goto('/ru');
+  await page.goto('/');
 
   const footerLayout = await page
     .locator('.footer-inner')
@@ -164,9 +207,9 @@ test('Russian pages fit responsive viewports and pass accessibility checks', asy
     await page.setViewportSize({ width, height: 900 });
 
     for (const path of [
-      '/ru',
-      '/ru/projects/vision-vpn',
-      '/ru/projects/shopify-theme',
+      '/',
+      '/projects/vision-vpn',
+      '/projects/shopify-theme',
     ]) {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -180,7 +223,7 @@ test('Russian pages fit responsive viewports and pass accessibility checks', asy
   }
 
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/ru');
+  await page.goto('/');
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();

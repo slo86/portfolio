@@ -8,28 +8,28 @@ import { createSiteMetadata } from '@/lib/metadata';
 
 describe('locale routing', () => {
   it.each([
-    ['/', '/', '/ru'],
-    ['/en', '/', '/ru'],
-    ['/en/', '/', '/ru'],
-    ['/ru', '/', '/ru'],
-    ['/ru/', '/', '/ru'],
+    ['/', '/en', '/'],
+    ['/en', '/en', '/'],
+    ['/en/', '/en', '/'],
+    ['/ru', '/en', '/'],
+    ['/ru/', '/en', '/'],
     [
       '/projects/get-content',
+      '/en/projects/get-content',
       '/projects/get-content',
-      '/ru/projects/get-content',
     ],
     [
       '/en/projects/get-content',
+      '/en/projects/get-content',
       '/projects/get-content',
-      '/ru/projects/get-content',
     ],
     [
       '/ru/projects/get-content',
+      '/en/projects/get-content',
       '/projects/get-content',
-      '/ru/projects/get-content',
     ],
-    ['/russian', '/russian', '/ru/russian'],
-    ['/english', '/english', '/ru/english'],
+    ['/russian', '/en/russian', '/russian'],
+    ['/english', '/en/english', '/english'],
   ])(
     'switches %s without losing or duplicating path segments',
     (path, en, ru) => {
@@ -40,8 +40,8 @@ describe('locale routing', () => {
 
   it('keeps canonical paths and language alternatives consistent', () => {
     expect(getLanguageAlternates('/projects/get-content')).toEqual({
-      en: '/projects/get-content',
-      ru: '/ru/projects/get-content',
+      en: '/en/projects/get-content',
+      ru: '/projects/get-content',
       'x-default': '/projects/get-content',
     });
     for (const locale of ['ru', 'en'] as const) {

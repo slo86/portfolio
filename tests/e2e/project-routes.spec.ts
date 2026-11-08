@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const prefix of ['', '/ru']) {
+for (const prefix of ['', '/en']) {
   test(`Get content uses its own URL and retired cases are removed in ${prefix || '/'}`, async ({
     page,
     request,

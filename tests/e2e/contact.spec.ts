@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test('the Contact section presents the closing call to action', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
   const section = page.locator('#contact');
 
   await expect(section.getByText('Contact', { exact: true })).toBeVisible();
@@ -41,7 +41,7 @@ test('contact addresses can be copied to the clipboard', async ({
   page,
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/');
+  await page.goto('/en');
 
   const copyEmail = page
     .locator('#contact')
@@ -61,7 +61,7 @@ test('copy buttons appear on desktop hover and stay visible on mobile', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/en');
 
   const firstContactValue = page
     .locator('#contact .contact-link-value')
@@ -79,7 +79,7 @@ test('copy buttons appear on desktop hover and stay visible on mobile', async ({
 test('the Contact section fits narrow and wide viewports', async ({ page }) => {
   for (const width of [320, 375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('/en');
 
     const dimensions = await page.locator('#contact').evaluate((section) => ({
       viewport: document.documentElement.clientWidth,
@@ -95,7 +95,7 @@ test('the Contact section fits narrow and wide viewports', async ({ page }) => {
 test('the Contact section passes automated accessibility checks', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
   const result = await new AxeBuilder({ page })
     .include('#contact')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -115,7 +115,7 @@ test('the Contact section remains available without JavaScript', async ({
 
   try {
     const page = await context.newPage();
-    await page.goto('/');
+    await page.goto('/en');
     const section = page.locator('#contact');
 
     await expect(

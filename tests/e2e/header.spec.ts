@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test.describe('prerendered header theme', () => {
   test.use({ javaScriptEnabled: false });
 
-  for (const locale of ['', '/ru']) {
+  for (const locale of ['', '/en']) {
     for (const path of ['/', '/projects/vision-vpn']) {
       const url = path === '/' ? locale || '/' : `${locale}${path}`;
 
@@ -23,17 +23,17 @@ test.describe('prerendered header theme', () => {
         ]) {
           await expect(
             page.locator(switcher).getByRole('link', { name: 'EN' }),
-          ).toHaveAttribute('href', path);
+          ).toHaveAttribute('href', path === '/' ? '/en' : `/en${path}`);
           await expect(
             page.locator(switcher).getByRole('link', { name: 'RU' }),
-          ).toHaveAttribute('href', path === '/' ? '/ru' : `/ru${path}`);
+          ).toHaveAttribute('href', path);
         }
       });
     }
   }
 });
 
-for (const locale of ['', '/ru']) {
+for (const locale of ['', '/en']) {
   for (const width of [1280, 390]) {
     test(`project contact navigation keeps the header hidden on ${locale || '/'} at ${width}px`, async ({
       page,
@@ -90,15 +90,15 @@ for (const locale of ['', '/ru']) {
 test('clicking navigation hides the header while scrolling to the section', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await expect(page.locator('html')).toHaveClass(/\blenis\b/);
-  await page.locator('.main-nav a[href="/#contact"]').click();
+  await page.locator('.main-nav a[href="/en#contact"]').click();
 
   const hiddenBeforeArrival = await page.evaluate(
     () =>
       new Promise<boolean>((resolve) => {
         const header = document.querySelector<HTMLElement>('.site-header')!;
-        const link = header.querySelector('a[href="/#contact"]')!;
+        const link = header.querySelector('a[href="/en#contact"]')!;
         const sample = () => {
           // Pointer focus stays on the link until smooth scrolling finishes.
           // It must not keep the header visible throughout that animation.
@@ -116,7 +116,7 @@ test('clicking navigation hides the header while scrolling to the section', asyn
 test('the header hides on scroll down and returns with blur on scroll up', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
   const header = page.locator('.site-header');
   const headerHeight = await header.evaluate(
     (element) => element.getBoundingClientRect().height,
@@ -180,7 +180,7 @@ test('the header initializes after scrolling before hydration', async ({
     await route.continue();
   });
 
-  await page.goto('/', { waitUntil: 'commit' });
+  await page.goto('/en', { waitUntil: 'commit' });
   const header = page.locator('.site-header');
   await header.waitFor({ state: 'attached' });
   const headerHeight = await header.evaluate(
@@ -202,7 +202,7 @@ test('the header collapses before tablet navigation overflows', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 800, height: 900 });
-  await page.goto('/');
+  await page.goto('/en');
 
   const menuButton = page.locator('.mobile-menu-toggle');
   const desktopNavigation = page.locator('.main-nav');
@@ -246,7 +246,7 @@ test('button hover animation is disabled for touch pointers', async ({
     viewport: { width: 800, height: 900 },
   });
   const page = await context.newPage();
-  await page.goto('/');
+  await page.goto('/en');
 
   const button = page.locator('.hero-work-link');
   const initialStyles = await button.evaluate((element) => ({
@@ -273,7 +273,7 @@ test('the mobile menu opens as a drawer and restores the page on close', async (
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/en');
   const lockedScrollY = await page.evaluate(() => window.scrollY);
   const contentWidth = await page
     .locator('.hero-inner')

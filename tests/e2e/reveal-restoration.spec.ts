@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test';
 import { localeSwitchScrollStorageKey } from '../../src/lib/locales';
 
 for (const { pathname, hydrate } of [
+  { pathname: '/en', hydrate: true },
   { pathname: '/', hydrate: true },
-  { pathname: '/ru', hydrate: true },
+  { pathname: '/en', hydrate: false },
   { pathname: '/', hydrate: false },
-  { pathname: '/ru', hydrate: false },
 ]) {
   test(`locale restoration still animates the visible Work section on ${pathname} (hydration: ${hydrate})`, async ({
     page,
@@ -70,17 +70,17 @@ for (const { pathname, hydrate } of [
 }
 
 for (const width of [390, 834]) {
-  test(`reloading /ru#work keeps visible cards still at ${width}px`, async ({
+  test(`reloading /#work keeps visible cards still at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 796 });
-    await page.goto('/ru#work');
+    await page.goto('/#work');
     const card = page.locator('.project-card').filter({
       has: page.getByRole('heading', { name: 'Get content', exact: true }),
     });
     await card.scrollIntoViewIfNeeded();
     await expect(card).toHaveCSS('opacity', '1');
-    await expect(page).toHaveURL('/ru#work');
+    await expect(page).toHaveURL('/#work');
     const initialY = await page.evaluate(() => window.scrollY);
 
     // CSS has already revealed the restored viewport when slow JavaScript

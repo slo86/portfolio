@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test('the Skills section shows copy and the illustration', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   const section = page.locator('#skills');
 
   await expect(section.getByRole('heading', { level: 2 })).toHaveText(
@@ -21,7 +21,7 @@ test('the Skills section shows copy and the illustration', async ({ page }) => {
 test('the Skills section fits narrow and wide viewports', async ({ page }) => {
   for (const width of [320, 375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('/en');
     const fitsViewport = await page.evaluate(
       () =>
         document.documentElement.scrollWidth <=
@@ -34,7 +34,7 @@ test('the Skills section fits narrow and wide viewports', async ({ page }) => {
 test('the Skills section passes automated accessibility checks', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
   const result = await new AxeBuilder({ page })
     .include('#skills')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -52,7 +52,7 @@ test('the Skills showcase is available without JavaScript', async ({
   });
   try {
     const page = await context.newPage();
-    await page.goto('/');
+    await page.goto('/en');
     const section = page.locator('#skills');
     await expect(
       section.getByRole('heading', { name: 'More than code.' }),

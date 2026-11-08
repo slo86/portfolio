@@ -10,7 +10,7 @@ const projectSlugs = [
 ] as const;
 
 test('Lenis enhances wheel scrolling after hydration', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   const root = page.locator('html');
   await expect(root).toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
@@ -25,7 +25,7 @@ test('Lenis enhances wheel scrolling after hydration', async ({ page }) => {
 test('desktop hash links animate without a native scroll jump', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await expect(page.locator('html')).toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
 
   await page.evaluate(() => {
@@ -96,7 +96,7 @@ test('mobile uses native scrolling without Lenis and keeps reveal animations', a
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/en');
 
   const root = page.locator('html');
   const heroTitle = page.getByRole('heading', { name: 'Hello.' });
@@ -151,7 +151,7 @@ test('mobile hash links use native smooth scrolling', async ({ browser }) => {
     viewport: { width: 390, height: 844 },
   });
   const page = await context.newPage();
-  await page.goto('/');
+  await page.goto('/en');
 
   await page.evaluate(() => {
     const testWindow = window as Window & {
@@ -219,7 +219,7 @@ test('tablet menu hash links close the drawer before smooth scrolling', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 800, height: 900 });
-  await page.goto('/');
+  await page.goto('/en');
   await expect(page.locator('html')).toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
   await page.locator('.mobile-menu-toggle').click();
 
@@ -270,7 +270,7 @@ test('tablet menu hash links close the drawer before smooth scrolling', async ({
 test('browser back restores the homepage without smooth root scrolling', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   await expect
     .poll(() =>
@@ -281,17 +281,17 @@ test('browser back restores the homepage without smooth root scrolling', async (
     .toBe('auto');
 
   const projectLink = page.locator(
-    '.project-title-link[href="/projects/vision-vpn"]',
+    '.project-title-link[href="/en/projects/vision-vpn"]',
   );
   await projectLink.scrollIntoViewIfNeeded();
   const homepageScrollY = await page.evaluate(() => window.scrollY);
   expect(homepageScrollY).toBeGreaterThan(0);
 
   await projectLink.click();
-  await expect(page).toHaveURL('/projects/vision-vpn');
+  await expect(page).toHaveURL('/en/projects/vision-vpn');
 
   await page.goBack();
-  await expect(page).toHaveURL(/\/(?:#work)?$/);
+  await expect(page).toHaveURL(/\/en(?:#work)?$/);
   await expect
     .poll(() =>
       page.evaluate((expectedScrollY) => {
@@ -304,7 +304,7 @@ test('browser back restores the homepage without smooth root scrolling', async (
 test('the homepage has a clear main landmark and a working skip link', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   await expect(page.getByRole('main')).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
@@ -323,7 +323,7 @@ for (const { label, sectionId } of [
   test(`the ${label} menu link scrolls to the start of its section`, async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto('/en');
     await page
       .getByRole('navigation', { name: 'Main navigation', exact: true })
       .getByRole('link', { name: label })
@@ -343,8 +343,8 @@ for (const { label, sectionId } of [
 test('the homepage hash follows the active section while scrolling', async ({
   page,
 }) => {
-  await page.goto('/');
-  await expect(page).toHaveURL(/\/$/);
+  await page.goto('/en');
+  await expect(page).toHaveURL('/en');
 
   await page.locator('#skills').evaluate((section) => {
     section.scrollIntoView({ block: 'start' });
@@ -358,8 +358,8 @@ test('the homepage hash follows the active section while scrolling', async ({
 });
 
 test('project scrolling does not add an automatic hash', async ({ page }) => {
-  await page.goto('/projects/vision-vpn');
-  await expect(page).toHaveURL('/projects/vision-vpn');
+  await page.goto('/en/projects/vision-vpn');
+  await expect(page).toHaveURL('/en/projects/vision-vpn');
 
   await page.locator('#results').evaluate((section) => {
     section.scrollIntoView({ block: 'start' });
@@ -369,9 +369,9 @@ test('project scrolling does not add an automatic hash', async ({ page }) => {
 });
 
 test('a project card opens its case study', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   const card = page.locator('.project-card').filter({
-    has: page.locator('.project-title-link[href="/projects/vision-vpn"]'),
+    has: page.locator('.project-title-link[href="/en/projects/vision-vpn"]'),
   });
 
   await expect(card).toHaveJSProperty('tagName', 'ARTICLE');
@@ -383,18 +383,18 @@ test('a project card opens its case study', async ({ page }) => {
   ).toBe(true);
   await expect(card.locator('.project-title-link')).toHaveAttribute(
     'href',
-    '/projects/vision-vpn',
+    '/en/projects/vision-vpn',
   );
   await expect(card.locator('.project-arrow')).toHaveAttribute(
     'href',
-    '/projects/vision-vpn',
+    '/en/projects/vision-vpn',
   );
 
   const bounds = await card.boundingBox();
   if (!bounds) throw new Error('The project card has no bounding box');
   await card.click({ position: { x: bounds.width / 2, y: bounds.height / 2 } });
 
-  await expect(page).toHaveURL('/projects/vision-vpn');
+  await expect(page).toHaveURL('/en/projects/vision-vpn');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
     'Vision VPN',
   );
@@ -406,14 +406,14 @@ test('a project card opens its case study', async ({ page }) => {
 test('a project card reveals its second cover on hover when available', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   const shopifyCard = page.locator('.project-card').filter({
-    has: page.locator('a[href="/projects/shopify-theme"]'),
+    has: page.locator('a[href="/en/projects/shopify-theme"]'),
   });
   const secondaryCover = shopifyCard.locator('.project-art-secondary');
   const hmiCard = page.locator('.project-card').filter({
-    has: page.locator('a[href="/projects/range-rover-hmi"]'),
+    has: page.locator('a[href="/en/projects/range-rover-hmi"]'),
   });
 
   await expect(secondaryCover).toHaveCount(1);
@@ -434,7 +434,7 @@ test('a project arrow stays still when a touch device hovers the card', async ({
     viewport: { width: 800, height: 900 },
   });
   const page = await context.newPage();
-  await page.goto('/');
+  await page.goto('/en');
 
   const card = page.locator('.project-card').first();
   const arrow = card.locator('.project-arrow');
@@ -465,10 +465,10 @@ test('a project arrow stays still when a touch device hovers the card', async ({
 test('a project card keeps its hover state at the bottom edge', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   const shopifyCard = page.locator('.project-card').filter({
-    has: page.locator('a[href="/projects/shopify-theme"]'),
+    has: page.locator('a[href="/en/projects/shopify-theme"]'),
   });
   const secondaryCover = shopifyCard.locator('.project-art-secondary');
 
@@ -488,7 +488,7 @@ test('section copy and calls to action reveal as they enter the viewport', async
   page.on('console', (message) => {
     if (message.type() === 'error') consoleErrors.push(message.text());
   });
-  await page.goto('/');
+  await page.goto('/en');
 
   const heroTitle = page.getByRole('heading', { name: 'Hello.' });
   await expect
@@ -548,7 +548,7 @@ test('section copy and calls to action reveal as they enter the viewport', async
 test('project copy and calls to action reveal as they enter the viewport', async ({
   page,
 }) => {
-  await page.goto('/projects/vision-vpn');
+  await page.goto('/en/projects/vision-vpn');
 
   const projectTitle = page.getByRole('heading', {
     level: 1,
@@ -594,7 +594,7 @@ test('the initial viewport reveals when hydration is unavailable', async ({
   page,
 }) => {
   await page.route(/\/_next\/static\/.*\.js$/, (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/en');
 
   const heroTitle = page.getByRole('heading', { name: 'Hello.' });
   await expect
@@ -617,7 +617,7 @@ test('the initial viewport reveals when hydration is unavailable', async ({
 
 for (const slug of projectSlugs) {
   test(`the ${slug} case supports direct navigation`, async ({ page }) => {
-    const response = await page.goto(`/projects/${slug}`);
+    const response = await page.goto(`/en/projects/${slug}`);
 
     expect(response?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -627,7 +627,7 @@ for (const slug of projectSlugs) {
     );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      new RegExp(`/projects/${slug}$`),
+      new RegExp(`/en/projects/${slug}$`),
     );
   });
 }
@@ -635,7 +635,7 @@ for (const slug of projectSlugs) {
 test('the shared project layout exposes its core sections and project links', async ({
   page,
 }) => {
-  await page.goto('/projects/shopify-theme');
+  await page.goto('/en/projects/shopify-theme');
 
   await expect(
     page.getByRole('heading', { level: 1, name: 'Tiles' }),
@@ -656,7 +656,7 @@ test('the shared project layout exposes its core sections and project links', as
     page.locator('.case-hero .case-section-label').getByRole('link', {
       name: 'Projects',
     }),
-  ).toHaveAttribute('href', '/#work');
+  ).toHaveAttribute('href', '/en#work');
   await expect(
     page.locator('.case-showcase .case-section-label'),
   ).toContainText('Visual showcase');
@@ -685,16 +685,16 @@ test('the shared project layout exposes its core sections and project links', as
   ]);
   await expect(
     page.getByRole('link', { name: /let's talk/i }).last(),
-  ).toHaveAttribute('href', '/#contact');
+  ).toHaveAttribute('href', '/en#contact');
 
   await page.locator('#showcase').scrollIntoViewIfNeeded();
-  await expect(page).toHaveURL('/projects/shopify-theme');
+  await expect(page).toHaveURL('/en/projects/shopify-theme');
 });
 
 test('project carousel controls and showcase slides follow their media layout', async ({
   page,
 }) => {
-  await page.goto('/projects/shopify-theme');
+  await page.goto('/en/projects/shopify-theme');
 
   const hero = await page.locator('.case-hero').boundingBox();
   const nextHeroControl = page.getByRole('button', {
@@ -742,7 +742,7 @@ test('showcase slides stay clipped to the carousel viewport', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/projects/vision-vpn');
+  await page.goto('/en/projects/vision-vpn');
 
   const carousel = page.locator('.case-showcase-viewport');
   await carousel.scrollIntoViewIfNeeded();
@@ -762,7 +762,7 @@ test('showcase slides stay clipped to the carousel viewport', async ({
 test('showcase images use responsive optimized assets in the carousel and preview', async ({
   page,
 }) => {
-  await page.goto('/projects/vision-vpn');
+  await page.goto('/en/projects/vision-vpn');
 
   const previewButton = page
     .getByRole('button', { name: /open image preview/i })
@@ -803,7 +803,7 @@ test('project content remains available without client-side JavaScript', async (
   page,
 }) => {
   await page.route(/\/_next\/static\/.*\.js$/, (route) => route.abort());
-  await page.goto('/projects/shopify-theme');
+  await page.goto('/en/projects/shopify-theme');
 
   await expect(
     page.getByRole('heading', { level: 1, name: 'Tiles' }),
@@ -815,7 +815,7 @@ test('project content remains available without client-side JavaScript', async (
 });
 
 test('an unknown case responds with 404', async ({ page }) => {
-  const response = await page.goto('/projects/not-a-real-project');
+  const response = await page.goto('/en/projects/not-a-real-project');
 
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -829,8 +829,8 @@ for (const width of [320, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
 
     for (const path of [
-      '/',
-      ...projectSlugs.map((slug) => `/projects/${slug}`),
+      '/en',
+      ...projectSlugs.map((slug) => `/en/projects/${slug}`),
     ]) {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -846,7 +846,11 @@ for (const width of [320, 768, 1024, 1440]) {
   });
 }
 
-for (const path of ['/', '/projects/vision-vpn', '/projects/shopify-theme']) {
+for (const path of [
+  '/en',
+  '/en/projects/vision-vpn',
+  '/en/projects/shopify-theme',
+]) {
   test(`${path} has no automatically detectable accessibility violations`, async ({
     page,
   }) => {

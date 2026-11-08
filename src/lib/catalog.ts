@@ -1,7 +1,7 @@
 import { projects } from '../content/projects';
 import { localizeProjects } from '../content/project-translations';
 import { categories, skills } from '../content/skills';
-import { localizePath, type Locale } from './locales';
+import { defaultLocale, localizePath, type Locale } from './locales';
 import type { Project, SkillCategory, SkillView } from '../types/content';
 
 const orderedProjects: readonly Project[] = [...projects].sort(
@@ -21,18 +21,20 @@ export function getSkillNames(ids: readonly string[]): string[] {
   });
 }
 
-export function getProjects(locale: Locale = 'en'): readonly Project[] {
+export function getProjects(
+  locale: Locale = defaultLocale,
+): readonly Project[] {
   return localizedProjects[locale];
 }
 
 export function getProjectBySlug(
   slug: string,
-  locale: Locale = 'en',
+  locale: Locale = defaultLocale,
 ): Project | undefined {
   return getProjects(locale).find((project) => project.slug === slug);
 }
 
-export function getSkills(locale: Locale = 'en'): SkillView[] {
+export function getSkills(locale: Locale = defaultLocale): SkillView[] {
   const localizedProjects = getProjects(locale);
 
   return skills.map((skill) => ({

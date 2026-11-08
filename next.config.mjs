@@ -6,15 +6,16 @@ const nextConfig = {
   turbopack: { root: process.cwd() },
   async redirects() {
     return [
-      { source: '/en/:path*', destination: '/:path*', permanent: true },
+      { source: '/ru', destination: '/', permanent: true },
+      { source: '/ru/:path+', destination: '/:path+', permanent: true },
       {
         source: '/projects/relay',
         destination: '/projects/get-content',
         permanent: true,
       },
       {
-        source: '/ru/projects/relay',
-        destination: '/ru/projects/get-content',
+        source: '/en/projects/relay',
+        destination: '/en/projects/get-content',
         permanent: true,
       },
     ];
@@ -22,8 +23,8 @@ const nextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        { source: '/', destination: '/en' },
-        { source: '/projects/:path*', destination: '/en/projects/:path*' },
+        { source: '/', destination: '/ru' },
+        { source: '/projects/:path*', destination: '/ru/projects/:path*' },
       ],
     };
   },

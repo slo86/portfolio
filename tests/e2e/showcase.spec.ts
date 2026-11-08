@@ -10,7 +10,7 @@ for (const device of [
     test('short swipes snap to the adjacent slide in both directions', async ({
       page,
     }) => {
-      await page.goto('/projects/shopify-theme');
+      await page.goto('/en/projects/shopify-theme');
 
       const carousel = page.locator('.case-showcase-viewport');
       const slides = carousel.locator('.case-showcase-item');
@@ -99,7 +99,7 @@ for (const device of [
       page,
     }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto('/projects/shopify-theme');
+      await page.goto('/en/projects/shopify-theme');
       const carousel = page.locator('.case-showcase-viewport');
       const container = carousel.locator('.case-showcase-container');
       const slides = carousel.locator('.case-showcase-item');
