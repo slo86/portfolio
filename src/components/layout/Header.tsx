@@ -9,7 +9,7 @@ import {
 } from '@/lib/browser-bootstrap/header-scroll';
 import { getBrowserBootstrapState } from '@/lib/browser-bootstrap/state';
 import type { Dictionary } from '@/content/i18n';
-import { localizePath, type Locale } from '@/lib/locales';
+import { localizePath, switchLocalePath, type Locale } from '@/lib/locales';
 import { ArrowRight, CloseIcon, MenuIcon } from './Icons';
 import { Container } from './Container';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -37,7 +37,7 @@ export function Header({
   messages: HeaderMessages;
   languageSwitcherLabel: string;
 }) {
-  const pathname = usePathname();
+  const pathname = switchLocalePath(usePathname(), locale);
   const homeHref = localizePath(locale);
   const projectHref = localizePath(locale, '/projects/');
   const isHome = pathname === homeHref;

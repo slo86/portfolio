@@ -175,11 +175,6 @@ for (const locale of ['en', 'ru'] as const) {
             ),
         );
       expect(missingAnchors).toEqual([]);
-      if (slug === 'lumen') {
-        await expect(page.locator('#results h2')).toHaveText(
-          locale === 'ru' ? 'Целевые показатели' : 'Illustrative targets',
-        );
-      }
     }
     expect(errors).toEqual([]);
   });
@@ -220,5 +215,8 @@ test('social preview is a real PNG and sitemap covers both languages', async ({
   for (const slug of caseStudySlugs) {
     expect(xml).toContain(`/projects/${slug}</loc>`);
     expect(xml).toContain(`/ru/projects/${slug}</loc>`);
+  }
+  for (const slug of ['relay', 'lumen', 'atlas']) {
+    expect(xml).not.toContain(`/projects/${slug}</loc>`);
   }
 });

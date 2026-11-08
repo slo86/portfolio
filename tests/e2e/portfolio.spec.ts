@@ -6,6 +6,7 @@ const projectSlugs = [
   'range-rover-hmi',
   'zoe-admin',
   'shopify-theme',
+  'get-content',
 ] as const;
 
 test('Lenis enhances wheel scrolling after hydration', async ({ page }) => {

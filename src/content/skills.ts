@@ -143,7 +143,7 @@ export const skills = [
     shortName: 'Git',
     categoryId: 'tooling',
     description:
-      'Versioned source and content support clear review and small, reversible changes across production work and sample projects.',
+      'Versioned source and content support clear review and small, reversible changes across production projects.',
   },
   {
     id: 'docker',

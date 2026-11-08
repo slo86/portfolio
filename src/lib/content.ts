@@ -17,8 +17,7 @@ const englishCaseStudyLoaders = {
     import('../content/case-studies/range-rover-hmi.mdx'),
   'zoe-admin': () => import('../content/case-studies/zoe-admin.mdx'),
   'shopify-theme': () => import('../content/case-studies/shopify-theme.mdx'),
-  relay: () => import('../content/case-studies/relay.mdx'),
-  lumen: () => import('../content/case-studies/lumen.mdx'),
+  'get-content': () => import('../content/case-studies/get-content.mdx'),
 } satisfies Record<CaseStudySlug, () => Promise<{ default: MDXContent }>>;
 
 const russianCaseStudyLoaders = {
@@ -27,8 +26,7 @@ const russianCaseStudyLoaders = {
     import('../content/case-studies/range-rover-hmi.ru.mdx'),
   'zoe-admin': () => import('../content/case-studies/zoe-admin.ru.mdx'),
   'shopify-theme': () => import('../content/case-studies/shopify-theme.ru.mdx'),
-  relay: () => import('../content/case-studies/relay.ru.mdx'),
-  lumen: () => import('../content/case-studies/lumen.ru.mdx'),
+  'get-content': () => import('../content/case-studies/get-content.ru.mdx'),
 } satisfies Record<CaseStudySlug, () => Promise<{ default: MDXContent }>>;
 
 validateContent({ projects, skills, categories, caseStudySlugs });

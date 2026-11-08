@@ -432,7 +432,7 @@ export const projects = [
   },
 
   {
-    slug: 'relay',
+    slug: 'get-content',
     title: 'Get content',
     category: 'Influencer advertising platform',
     summary:
@@ -539,74 +539,5 @@ export const projects = [
       ],
     },
     sample: false,
-  },
-  {
-    slug: 'lumen',
-    title: 'Lumen',
-    category: 'Event discovery platform',
-    summary:
-      'A calm event discovery concept that helps people browse, compare, and save local experiences.',
-    role: 'Concept direction · Experience design',
-    period: 'Sample concept',
-    cover: [
-      {
-        src: '/images/lumen.svg',
-        alt: 'Concept illustration of the Lumen event discovery platform with event cards, filters, and a city guide.',
-        width: 1200,
-        height: 800,
-        title: 'Lumen',
-        summary:
-          'A calm event discovery concept that helps people browse, compare, and save local experiences.',
-        links: [
-          { label: 'Concept', href: '#overview', kind: 'demo' },
-          {
-            label: 'View showcase',
-            href: '#showcase',
-            kind: 'source',
-          },
-        ],
-      },
-    ],
-    skillIds: [
-      'typescript',
-      'react',
-      'nextjs',
-      'css',
-      'git',
-      'figma',
-      'playwright',
-    ],
-    order: 6,
-    presentation: {
-      size: 'standard',
-      surface: 'lavender',
-      showInGrid: false,
-    },
-    caseStudy: {
-      overview: { title: 'Local plans,', accent: 'easy to explore.' },
-      outcome: 'Calmer discovery',
-      showcase: {
-        desktop: {
-          src: '/images/lumen.svg',
-          alt: 'Lumen event discovery platform with event cards, filters, and a city guide.',
-          width: 1200,
-          height: 800,
-        },
-        mobile: {
-          src: '/images/lumen.svg',
-          alt: 'Responsive concept view of the Lumen event discovery platform.',
-          width: 1200,
-          height: 800,
-        },
-      },
-      resultsLabel: 'Illustrative targets',
-      results: [
-        { value: '3', label: 'Primary discovery paths', kind: 'target' },
-        { value: '<3', label: 'Steps to save an event', kind: 'target' },
-        { value: '100%', label: 'Responsive views target', kind: 'target' },
-        { value: 'AA', label: 'Contrast target', kind: 'target' },
-      ],
-    },
-    sample: true,
   },
 ] as const satisfies readonly Project[];

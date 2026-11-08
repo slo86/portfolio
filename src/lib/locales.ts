@@ -27,12 +27,8 @@ export function getLanguageAlternates(path: `/${string}` = '/') {
 }
 
 export function switchLocalePath(pathname: string, locale: Locale) {
-  const pathWithoutLocale =
-    pathname === '/ru'
-      ? '/'
-      : pathname.startsWith('/ru/')
-        ? pathname.slice(3)
-        : pathname;
+  // Static rendering sees /en paths before rewrites expose them without a prefix.
+  const pathWithoutLocale = pathname.replace(/^\/(?:en|ru)(?=\/|$)/, '') || '/';
 
   return localizePath(locale, pathWithoutLocale as `/${string}`);
 }

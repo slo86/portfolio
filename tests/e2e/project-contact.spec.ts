@@ -30,10 +30,7 @@ for (const { path, title, casePath } of homepages) {
     await expect(grid.locator(`a[href="${casePath}"]`)).toHaveCount(0);
 
     const response = await page.goto(casePath);
-    expect(response?.status()).toBe(200);
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Lumen' }),
-    ).toBeVisible();
+    expect(response?.status()).toBe(404);
   });
 
   test(`${path} contact card supports keyboard activation and visible focus`, async ({

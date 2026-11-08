@@ -3,8 +3,7 @@ export const caseStudySlugs = [
   'range-rover-hmi',
   'zoe-admin',
   'shopify-theme',
-  'relay',
-  'lumen',
+  'get-content',
 ] as const;
 
 export type CaseStudySlug = (typeof caseStudySlugs)[number];

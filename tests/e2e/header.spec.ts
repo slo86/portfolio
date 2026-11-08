@@ -1,5 +1,38 @@
 import { expect, test } from '@playwright/test';
 
+test.describe('prerendered header theme', () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const locale of ['', '/ru']) {
+    for (const path of ['/', '/projects/vision-vpn']) {
+      const url = path === '/' ? locale || '/' : `${locale}${path}`;
+
+      test(`keeps the dark page styling without JavaScript on ${url}`, async ({
+        page,
+      }) => {
+        await page.goto(url);
+        const header = page.locator('.site-header');
+        await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        await expect(header).toHaveCSS(
+          'color',
+          path === '/' ? 'rgb(244, 243, 241)' : 'rgb(244, 244, 241)',
+        );
+        for (const switcher of [
+          '.header-language-switcher',
+          '.footer-language-switcher',
+        ]) {
+          await expect(
+            page.locator(switcher).getByRole('link', { name: 'EN' }),
+          ).toHaveAttribute('href', path);
+          await expect(
+            page.locator(switcher).getByRole('link', { name: 'RU' }),
+          ).toHaveAttribute('href', path === '/' ? '/ru' : `/ru${path}`);
+        }
+      });
+    }
+  }
+});
+
 for (const locale of ['', '/ru']) {
   for (const width of [1280, 390]) {
     test(`project contact navigation keeps the header hidden on ${locale || '/'} at ${width}px`, async ({

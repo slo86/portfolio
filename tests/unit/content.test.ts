@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { caseStudySlugs } from '../../src/content/case-studies/registry';
 import { projects } from '../../src/content/projects';
@@ -19,6 +19,17 @@ import type { Project } from '../../src/types/content';
 const catalog = { projects, skills, categories, caseStudySlugs };
 
 describe('authored portfolio content', () => {
+  it('keeps localized MDX files in sync with the case study registry', () => {
+    const files = readdirSync(
+      new URL('../../src/content/case-studies/', import.meta.url),
+    ).filter((file) => file.endsWith('.mdx'));
+    const registered = caseStudySlugs.flatMap((slug) => [
+      `${slug}.mdx`,
+      `${slug}.ru.mdx`,
+    ]);
+    expect(files.sort()).toEqual(registered.sort());
+  });
+
   it('requires localized CV files when the download is enabled', () => {
     if (siteConfig.showCvButton) {
       expect(Object.keys(siteConfig.cvUrls ?? {}).sort()).toEqual(
@@ -328,32 +339,12 @@ describe('content validation failures', () => {
   });
 
   it('rejects measured results on sample projects', () => {
-    const sampleProject = projects.find((project) => project.slug === 'lumen');
-    if (!sampleProject) throw new Error('Lumen project is missing');
-
-    const measuredResult = {
-      ...sampleProject.caseStudy.results[0],
-      kind: 'measured' as const,
-    };
-    const changedProject = {
-      ...sampleProject,
-      caseStudy: {
-        ...sampleProject.caseStudy,
-        results: [
-          measuredResult,
-          sampleProject.caseStudy.results[1],
-          sampleProject.caseStudy.results[2],
-          sampleProject.caseStudy.results[3],
-        ] as const,
-      },
-    };
+    const changedProject = { ...projects[0], sample: true };
 
     expect(() =>
       validateContent({
         ...catalog,
-        projects: projects.map((project) =>
-          project.slug === sampleProject.slug ? changedProject : project,
-        ),
+        projects: [changedProject, ...projects.slice(1)],
       }),
     ).toThrow(/cannot claim measured results/i);
   });

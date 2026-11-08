@@ -281,7 +281,7 @@ body:has(.project-case-page)
   object-position: center;
 }
 
-.project-case-page[data-project='relay'] .case-hero-media img {
+.project-case-page[data-project='get-content'] .case-hero-media img {
   object-position: right center;
 }
 
