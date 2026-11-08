@@ -1,14 +1,26 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import type Lenis from 'lenis';
+import {
+  restoreLocaleScroll,
+  restorePendingLocaleScroll,
+} from '@/lib/browser-bootstrap/locale-scroll';
 import { getBrowserBootstrapState } from '@/lib/browser-bootstrap/state';
+import { initializeReloadScroll } from '@/lib/browser-bootstrap/reload-scroll';
 
 const mobileInputQuery = '(max-width: 767px), (pointer: coarse), (hover: none)';
 
 export function SmoothScroll() {
   const pathname = usePathname();
+  useLayoutEffect(() => {
+    // Soft navigation restores synchronously, without hiding the document.
+    // Storage is the fallback for a full load when the early script failed.
+    if (!restorePendingLocaleScroll()) restoreLocaleScroll();
+    initializeReloadScroll();
+  }, [pathname]);
+
   useEffect(() => {
     const bootstrap = getBrowserBootstrapState();
     // The App Router initializes history during hydration. Restore the fragment

@@ -11,8 +11,11 @@ if (command !== 'dev' && command !== 'build') {
 const root = fileURLToPath(new URL('../', import.meta.url));
 const options = {
   absWorkingDir: root,
-  entryPoints: ['src/lib/browser-bootstrap/index.ts'],
-  outfile: 'public/scripts/portfolio-bootstrap.js',
+  entryPoints: {
+    'locale-scroll': 'src/lib/browser-bootstrap/locale-scroll-entry.ts',
+    'portfolio-bootstrap': 'src/lib/browser-bootstrap/index.ts',
+  },
+  outdir: 'public/scripts',
   bundle: true,
   format: 'iife',
   platform: 'browser',

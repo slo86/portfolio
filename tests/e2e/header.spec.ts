@@ -1,5 +1,85 @@
 import { expect, test } from '@playwright/test';
 
+for (const locale of ['', '/ru']) {
+  for (const width of [1280, 390]) {
+    test(`project contact navigation keeps the header hidden on ${locale || '/'} at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`${locale}/projects/shopify-theme`);
+      await page.evaluate(() =>
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'instant',
+        }),
+      );
+      const link = page.locator('.case-contact-button');
+      await link.scrollIntoViewIfNeeded();
+      await expect(link).toHaveCSS('opacity', '1');
+      const projectY = await page.evaluate(() => window.scrollY);
+      await link.click();
+      await expect(page).toHaveURL(`${locale || '/'}#contact`);
+      await expect(page.locator('.home-page #contact')).toBeInViewport();
+      const contactY = await page.evaluate(() => window.scrollY);
+      expect(projectY).toBeGreaterThan(contactY);
+
+      // A route can briefly initialize hidden and then mistake its smaller
+      // scroll offset for upward input. Check the frames after navigation too.
+      const header = page.locator('.site-header');
+      const frames = await header.evaluate(
+        (element) =>
+          new Promise<number[]>((resolve) => {
+            const bottoms: number[] = [];
+            const sample = () => {
+              bottoms.push(element.getBoundingClientRect().bottom);
+              if (bottoms.length < 12) requestAnimationFrame(sample);
+              else resolve(bottoms);
+            };
+            requestAnimationFrame(sample);
+          }),
+      );
+      expect(frames.every((bottom) => bottom <= 0)).toBe(true);
+
+      // Real upward scrolling must still reveal the header after arrival.
+      await page.evaluate(() =>
+        window.scrollBy({ top: -100, behavior: 'instant' }),
+      );
+      await expect(header).not.toHaveClass(/site-header--hidden/);
+      await expect
+        .poll(() =>
+          header.evaluate((element) => element.getBoundingClientRect().top),
+        )
+        .toBe(0);
+    });
+  }
+}
+
+test('clicking navigation hides the header while scrolling to the section', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/\blenis\b/);
+  await page.locator('.main-nav a[href="/#contact"]').click();
+
+  const hiddenBeforeArrival = await page.evaluate(
+    () =>
+      new Promise<boolean>((resolve) => {
+        const header = document.querySelector<HTMLElement>('.site-header')!;
+        const link = header.querySelector('a[href="/#contact"]')!;
+        const sample = () => {
+          // Pointer focus stays on the link until smooth scrolling finishes.
+          // It must not keep the header visible throughout that animation.
+          if (document.activeElement !== link) resolve(false);
+          else if (header.getBoundingClientRect().bottom <= 0) resolve(true);
+          else requestAnimationFrame(sample);
+        };
+        sample();
+      }),
+  );
+  expect(hiddenBeforeArrival).toBe(true);
+  await expect(page.locator('#contact')).toBeFocused();
+});
+
 test('the header hides on scroll down and returns with blur on scroll up', async ({
   page,
 }) => {

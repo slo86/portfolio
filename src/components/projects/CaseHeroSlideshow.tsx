@@ -71,6 +71,7 @@ export function CaseHeroSlideshow({
                 alt={cover.alt}
                 fill
                 preload={index === 0}
+                loading={index === 0 ? 'eager' : 'lazy'}
                 sizes="100vw"
                 draggable={false}
               />

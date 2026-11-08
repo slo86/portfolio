@@ -1,95 +1,103 @@
-/**
- * Shared by the pre-hydration script and client-side navigation.
- * Bundled separately for the initial document, so it also works when React's
- * chunks fail to load. Normal imports and TypeScript checks apply here.
- */
+/** CSS owns the initial reveal; JavaScript pauses only content below the fold. */
 export function initializeScrollReveal(): () => void {
-  const root = document.documentElement;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const elements = Array.from(
-    document.querySelectorAll<HTMLElement>('[data-reveal]'),
-  );
-  let observer: IntersectionObserver | undefined;
-  let disposed = false;
-
-  const revealImmediately = () => {
-    root.classList.remove('reveal-ready');
-    observer?.disconnect();
-    for (const element of elements) {
-      for (const animation of element.getAnimations?.() ?? []) {
-        if (animation.id === 'reveal-slide-up') animation.finish();
-      }
-    }
-  };
-
   if (
+    motion.matches ||
     !('IntersectionObserver' in window) ||
-    !('animate' in Element.prototype) ||
-    motion.matches
+    !('getAnimations' in Element.prototype) ||
+    !('CSSAnimation' in window)
   ) {
-    revealImmediately();
     return () => {};
   }
 
-  root.classList.add('reveal-ready');
-  const isRevealed = (element: Element) =>
-    element
-      .getAnimations()
-      .some((animation) => animation.id === 'reveal-slide-up');
+  const pending = new Map<Element, Animation>();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const animation = pending.get(entry.target);
+        if (animation) {
+          animation.id = 'reveal-slide-up';
+          animation.play();
+          pending.delete(entry.target);
+        }
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.01 },
+  );
+
+  // The native fragment jump may still be pending when this script starts.
+  let viewportBottom = window.innerHeight;
+  try {
+    const target = document.getElementById(
+      decodeURIComponent(window.location.hash.slice(1)),
+    );
+    if (target) {
+      viewportBottom = Math.max(
+        viewportBottom,
+        target.getBoundingClientRect().top + window.innerHeight,
+      );
+    }
+  } catch {
+    // A malformed fragment must not interrupt progressive enhancement.
+  }
+
+  // Read geometry before changing playback. The 30px margin accounts for the
+  // CSS entrance translation, so content at the viewport edge stays visible.
+  const candidates = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-reveal]'),
+  ).map((element) => ({
+    element,
+    belowViewport: element.getBoundingClientRect().top >= viewportBottom + 30,
+    animations: element.getAnimations(),
+  }));
+  for (const { element, belowViewport, animations } of candidates) {
+    if (animations.some(({ id }) => id === 'reveal-slide-up')) continue;
+    const animation = animations.find(
+      (entry) =>
+        entry instanceof CSSAnimation &&
+        entry.animationName === 'reveal-slide-up',
+    );
+    if (!animation) continue;
+    if (!belowViewport) {
+      // Leave the CSS animation running, or finished, exactly as it was.
+      // A released pending animation can enter the viewport between mounts.
+      if (animation.id === 'reveal-pending') {
+        animation.currentTime = 0;
+        animation.play();
+      }
+      animation.id = 'reveal-slide-up';
+      continue;
+    }
+    animation.id = 'reveal-pending';
+    animation.pause();
+    animation.currentTime = 0;
+    pending.set(element, animation);
+    observer.observe(element);
+  }
 
   const observePending = () => {
-    if (document.visibilityState !== 'visible') return;
-    for (const element of elements) {
-      if (isRevealed(element)) continue;
-      observer?.unobserve(element);
-      observer?.observe(element);
+    if (document.visibilityState !== 'visible' || motion.matches) return;
+    for (const element of pending.keys()) {
+      observer.unobserve(element);
+      observer.observe(element);
     }
   };
-  const start = () => {
-    if (disposed || motion.matches) return;
-    observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const element = entry.target;
-          if (!isRevealed(element)) {
-            const delay = Number(
-              element.getAttribute('data-reveal-delay') ?? 0,
-            );
-            const animation = element.animate(
-              [
-                { opacity: 0, translate: '0 30px' },
-                { opacity: 1, translate: '0 0' },
-              ],
-              {
-                duration: 800,
-                delay: (Number.isFinite(delay) ? delay + 1 : 1) * 80,
-                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                fill: 'forwards',
-              },
-            );
-            animation.id = 'reveal-slide-up';
-          }
-          observer?.unobserve(element);
-        }
-      },
-      { threshold: 0.01 },
-    );
-    observePending();
+  const releasePending = () => {
+    observer.disconnect();
+    for (const animation of pending.values()) animation.finish();
+    pending.clear();
   };
   const handleMotionChange = () => {
-    if (motion.matches) revealImmediately();
+    if (motion.matches) releasePending();
   };
-
-  if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start, { once: true });
   document.addEventListener('visibilitychange', observePending);
   motion.addEventListener('change', handleMotionChange);
 
   return () => {
-    disposed = true;
-    observer?.disconnect();
-    window.removeEventListener('load', start);
+    // A stopped enhancement must not leave content hidden.
+    releasePending();
     document.removeEventListener('visibilitychange', observePending);
     motion.removeEventListener('change', handleMotionChange);
   };

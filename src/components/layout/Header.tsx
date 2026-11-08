@@ -53,28 +53,40 @@ export function Header({
   const drawerRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const controllerRef = useRef<HeaderScrollController | null>(null);
+  const previousPathnameRef = useRef<string | null>(null);
   const restoreMenuFocusRef = useRef(false);
 
   useLayoutEffect(() => {
     const header = headerRef.current;
     if (!header) return;
     const bootstrap = getBrowserBootstrapState();
-    bootstrap.cancelHeaderBoot?.();
-    delete bootstrap.cancelHeaderBoot;
+    const changedPage =
+      previousPathnameRef.current !== null &&
+      previousPathnameRef.current !== window.location.pathname;
+    previousPathnameRef.current = window.location.pathname;
     const controller = bootstrap.header ?? initializeHeaderScroll(header);
     controllerRef.current = controller;
-    delete bootstrap.header;
+    bootstrap.header = controller;
+    // Next scrolls to the destination after replacing the route content. A
+    // shorter page must not look like a visitor scrolling the old page upward.
+    // Locale restoration deliberately preserves the previous header state.
+    const navigationFrame =
+      changedPage && !bootstrap.restoringScroll
+        ? window.requestAnimationFrame(controller.resetForNavigation)
+        : 0;
     return () => {
+      window.cancelAnimationFrame(navigationFrame);
       controller.destroy();
       controllerRef.current = null;
+      if (bootstrap.header === controller) delete bootstrap.header;
     };
-  }, [isHome, isProject]);
+  }, [pathname]);
 
   useLayoutEffect(() => {
     controllerRef.current?.setMenuOpen(isMenuOpen);
   }, [isMenuOpen]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isMenuOpen) return;
 
     const lockedScrollX = window.scrollX;
@@ -242,7 +254,7 @@ export function Header({
       >
         <Container className="header-inner">
           <Link
-            href={homeHref}
+            href={`${homeHref}#home`}
             className="wordmark"
             aria-label={messages.homeAriaLabel}
           >

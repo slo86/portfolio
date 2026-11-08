@@ -16,7 +16,7 @@
   pointer-events: none;
   transform: translateY(calc(-100% - 1px));
 }
-.site-header:focus-within {
+.site-header:has(:focus-visible) {
   pointer-events: auto;
   transform: translateY(0);
 }

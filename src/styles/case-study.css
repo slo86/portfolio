@@ -84,6 +84,7 @@ body:has(.project-case-page)
   display: grid;
   min-height: 100svh;
   overflow: hidden;
+  border-bottom: 1px solid var(--case-line);
   background: #0b0c0e;
 }
 

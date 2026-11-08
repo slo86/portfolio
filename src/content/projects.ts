@@ -361,7 +361,7 @@ export const projects = [
           'One admin dashboard for managing Zoe speakers, user access, and a distributed service infrastructure across 2,000+ cabins.',
         links: [
           { label: 'Overview', href: '#overview', kind: 'demo' },
-          { label: 'Platform scope', href: '#results', kind: 'source' },
+          { label: 'View showcase', href: '#showcase', kind: 'source' },
         ],
       },
     ],

@@ -96,6 +96,7 @@ export function createHeaderScrollTracker(
 
 export interface HeaderScrollController {
   show: () => void;
+  resetForNavigation: () => void;
   setMenuOpen: (open: boolean) => void;
   destroy: () => void;
 }
@@ -104,7 +105,7 @@ export function initializeHeaderScroll(
   header: HTMLElement,
 ): HeaderScrollController {
   const bootstrap = getBrowserBootstrapState();
-  const tracker = createHeaderScrollTracker(
+  let tracker = createHeaderScrollTracker(
     window.scrollY,
     header.offsetHeight,
     bootstrap.restoredHeader,
@@ -155,6 +156,13 @@ export function initializeHeaderScroll(
   window.addEventListener('resize', schedule);
   return {
     show: () => apply(tracker.show(window.scrollY)),
+    resetForNavigation: () => {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+      delete bootstrap.restoredHeader;
+      tracker = createHeaderScrollTracker(window.scrollY, header.offsetHeight);
+      apply(tracker.getState());
+    },
     setMenuOpen: (open) => {
       menuOpen = open;
     },

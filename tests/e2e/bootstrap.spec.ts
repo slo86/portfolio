@@ -2,6 +2,110 @@ import { expect, test } from '@playwright/test';
 import { localeSwitchScrollStorageKey } from '../../src/lib/locales';
 import type { LocaleScrollPosition } from '../../src/lib/browser-bootstrap/locale-scroll';
 
+test('text reveals while images and React chunks are still loading', async ({
+  page,
+}, testInfo) => {
+  const pending = Promise.withResolvers<void>();
+  const stalledTypes = new Set<string>();
+  await page.route('**/*', async (route) => {
+    const request = route.request();
+    if (
+      request.resourceType() === 'image' ||
+      (request.resourceType() === 'script' &&
+        new URL(request.url()).pathname.startsWith('/_next/'))
+    ) {
+      stalledTypes.add(request.resourceType());
+      await pending.promise;
+      await route.abort();
+    } else await route.continue();
+  });
+
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1');
+    await expect(page.locator('.hero-actions')).toHaveCSS('opacity', '1');
+    expect(stalledTypes).toEqual(new Set(['image', 'script']));
+    expect(await page.evaluate(() => document.readyState)).toBe('interactive');
+    await testInfo.attach('hero-with-pending-resources', {
+      body: await page.screenshot(),
+      contentType: 'image/png',
+    });
+
+    await page.locator('#contact h2').scrollIntoViewIfNeeded();
+    await expect(page.locator('#contact h2')).toHaveCSS('opacity', '1');
+    expect(await page.evaluate(() => document.readyState)).toBe('interactive');
+  } finally {
+    pending.resolve();
+    await page.unrouteAll({ behavior: 'wait' });
+  }
+});
+
+test('CSS reveals content before the delayed bootstrap takes over below the fold', async ({
+  page,
+}) => {
+  const pending = Promise.withResolvers<void>();
+  await page.route('**/scripts/portfolio-bootstrap.js', async (route) => {
+    await pending.promise;
+    await route.continue();
+  });
+  await page.route('**/_next/**/*.js', (route) => route.abort());
+
+  try {
+    await page.goto('/', { waitUntil: 'commit' });
+    await expect(page.locator('.hero h1')).toHaveCSS(
+      'animation-name',
+      'reveal-slide-up',
+    );
+    await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1');
+    await expect(page.locator('#contact h2')).toHaveCSS('opacity', '1');
+    expect(await page.evaluate(() => document.readyState)).toBe('interactive');
+    pending.resolve();
+    await page.waitForLoadState('domcontentloaded');
+    await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1');
+    await expect(page.locator('#contact h2')).toHaveCSS('opacity', '0');
+    await page.locator('#contact h2').scrollIntoViewIfNeeded();
+    await expect(page.locator('#contact h2')).toHaveCSS('opacity', '1');
+  } finally {
+    pending.resolve();
+    await page.unrouteAll({ behavior: 'wait' });
+  }
+});
+
+test('a late bootstrap preserves the header behavior already initialized by React', async ({
+  page,
+}) => {
+  const pending = Promise.withResolvers<void>();
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.route('**/scripts/portfolio-bootstrap.js', async (route) => {
+    await pending.promise;
+    await route.continue();
+  });
+  try {
+    await page.goto('/', { waitUntil: 'commit' });
+    await expect(page.locator('html')).toHaveClass(/\blenis\b/);
+    await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1');
+    pending.resolve();
+    await page.waitForLoadState('load');
+    await page.evaluate(() =>
+      window.scrollTo({ top: 900, behavior: 'instant' }),
+    );
+    await expect(page.locator('.site-header')).toHaveClass(
+      /site-header--hidden/,
+    );
+    await page.evaluate(() =>
+      window.scrollTo({ top: 600, behavior: 'instant' }),
+    );
+    await expect(page.locator('.site-header')).not.toHaveClass(
+      /site-header--hidden/,
+    );
+    expect(errors).toEqual([]);
+  } finally {
+    pending.resolve();
+    await page.unrouteAll({ behavior: 'wait' });
+  }
+});
+
 test('content stays visible when both the bootstrap bundle and React fail to load', async ({
   page,
 }) => {

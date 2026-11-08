@@ -1,11 +1,11 @@
 import type { Dictionary } from '@/content/i18n';
 import { siteConfig } from '@/content/site';
 import type { Locale } from '@/lib/locales';
+import { portfolioFontVariables } from '@/lib/fonts';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { BrowserScripts } from '@/components/layout/BrowserScripts';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/onest';
 import 'lenis/dist/lenis.css';
 import '@/styles/globals.css';
 import '@/styles/hero.css';
@@ -22,13 +22,15 @@ export function PortfolioDocument({
   dictionary: Dictionary;
 }>) {
   return (
-    <html lang={locale} suppressHydrationWarning>
-      {/* This shared component is the root document for both locale layouts. */}
+    <html
+      lang={locale}
+      className={portfolioFontVariables}
+      suppressHydrationWarning
+    >
+      {/* Both locales use the same dynamic root layout for soft navigation. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
-        {/* Runs before the first paint, even if Next.js chunks fail to load. */}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script src="/scripts/portfolio-bootstrap.js" />
+        <BrowserScripts />
       </head>
       <body id="top">
         <SmoothScroll />

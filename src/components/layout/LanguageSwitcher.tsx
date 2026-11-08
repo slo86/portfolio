@@ -1,8 +1,9 @@
 'use client';
 
 import type { MouseEvent } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import type { LocaleScrollPosition } from '@/lib/browser-bootstrap/locale-scroll';
+import { getBrowserBootstrapState } from '@/lib/browser-bootstrap/state';
 import {
   locales,
   localeSwitchScrollStorageKey,
@@ -20,6 +21,7 @@ export function LanguageSwitcher({
   className?: string;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
 
   const handleLocaleChange = (
     event: MouseEvent<HTMLAnchorElement>,
@@ -68,36 +70,39 @@ export function LanguageSwitcher({
         ) || 0
       ),
     );
+    const position = {
+      pathname: destination.pathname,
+      search: destination.search,
+      hash,
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      scrollBottom: switchedFromFooter ? scrollBottom : null,
+      header: header
+        ? {
+            hidden: switchedFromHeader
+              ? false
+              : header.classList.contains('site-header--hidden'),
+            scrolled: switchedFromHeader
+              ? window.scrollY > 0
+              : header.classList.contains('site-header--scrolled'),
+            offset: switchedFromHeader ? 0 : headerOffset,
+          }
+        : null,
+    } satisfies LocaleScrollPosition;
+    getBrowserBootstrapState().pendingLocaleScroll = position;
     try {
       window.sessionStorage.setItem(
         localeSwitchScrollStorageKey,
-        JSON.stringify({
-          pathname: destination.pathname,
-          search: destination.search,
-          hash,
-          scrollX: window.scrollX,
-          scrollY: window.scrollY,
-          scrollBottom: switchedFromFooter ? scrollBottom : null,
-          header: header
-            ? {
-                hidden: switchedFromHeader
-                  ? false
-                  : header.classList.contains('site-header--hidden'),
-                scrolled: switchedFromHeader
-                  ? window.scrollY > 0
-                  : header.classList.contains('site-header--scrolled'),
-                offset: switchedFromHeader ? 0 : headerOffset,
-              }
-            : null,
-        } satisfies LocaleScrollPosition),
+        JSON.stringify(position),
       );
-      // Remove the hash only after saving it; native navigation is the fallback
-      // when session storage is unavailable.
-      destination.hash = '';
-      event.currentTarget.href = destination.href;
     } catch {
-      // The link still works when storage is unavailable.
+      // In-memory restoration also works when session storage is unavailable.
     }
+    event.preventDefault();
+    router.push(
+      `${destination.pathname}${destination.search}${destination.hash}`,
+      { scroll: false },
+    );
   };
 
   return (

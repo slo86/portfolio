@@ -1,6 +1,10 @@
 'use client';
 
 import { useEffect } from 'react';
+import {
+  readHistoryScrollPosition,
+  saveHistoryScrollPosition,
+} from '@/lib/browser-bootstrap/reload-scroll';
 
 const sectionSelector = '[data-hash-section]';
 const mobileInputQuery = '(max-width: 767px), (pointer: coarse), (hover: none)';
@@ -78,20 +82,6 @@ export function SectionHashSync() {
 
     // A scrollspy hash points to the section start, while Back should return to
     // the exact card the visitor left. Save that position on the history entry.
-    const saveCurrentPosition = () => {
-      window.history.replaceState(
-        {
-          ...window.history.state,
-          portfolioScroll: {
-            pathname: window.location.pathname,
-            x: window.scrollX,
-            y: window.scrollY,
-          },
-        },
-        '',
-        window.location.href,
-      );
-    };
     const savePosition = (event: MouseEvent) => {
       if (
         event.button !== 0 ||
@@ -110,14 +100,10 @@ export function SectionHashSync() {
         destination.pathname === window.location.pathname
       )
         return;
-      saveCurrentPosition();
+      saveHistoryScrollPosition();
     };
-    const savedPosition = window.history.state?.portfolioScroll;
-    if (
-      savedPosition?.pathname === window.location.pathname &&
-      Number.isFinite(savedPosition.x) &&
-      Number.isFinite(savedPosition.y)
-    ) {
+    const savedPosition = readHistoryScrollPosition();
+    if (savedPosition) {
       restoreFrame = window.requestAnimationFrame(() => {
         window.scrollTo({
           left: savedPosition.x,
@@ -133,13 +119,11 @@ export function SectionHashSync() {
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', refreshMetrics);
     document.addEventListener('click', savePosition, true);
-    window.addEventListener('pagehide', saveCurrentPosition);
 
     return () => {
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', refreshMetrics);
       document.removeEventListener('click', savePosition, true);
-      window.removeEventListener('pagehide', saveCurrentPosition);
       resizeObserver.disconnect();
       window.clearTimeout(scrollEndTimer);
       if (frameId !== 0) window.cancelAnimationFrame(frameId);

@@ -489,7 +489,6 @@ test('section copy and calls to action reveal as they enter the viewport', async
   });
   await page.goto('/');
 
-  await expect(page.locator('html')).toHaveClass(/reveal-ready/);
   const heroTitle = page.getByRole('heading', { name: 'Hello.' });
   await expect
     .poll(() =>

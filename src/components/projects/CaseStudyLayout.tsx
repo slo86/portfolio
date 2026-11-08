@@ -60,6 +60,7 @@ export function CaseStudyLayout({
                 width={primaryCover.width}
                 height={primaryCover.height}
                 preload
+                loading="eager"
                 sizes="100vw"
               />
             </figure>
