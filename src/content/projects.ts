@@ -215,10 +215,10 @@ export const projects = [
             height: 1882,
           },
           {
-            src: '/images/projects/vision-vpn/landing-showcase.webp',
-            alt: 'Vision VPN landing page displayed on a laptop and phone against a purple illuminated backdrop.',
-            width: 1536,
-            height: 1024,
+            src: '/images/projects/vision-vpn/landing-showcase-v2.webp',
+            alt: 'Vision VPN landing page with service features, subscription buttons, and supported devices on a purple and pink background.',
+            width: 1769,
+            height: 1063,
           },
           {
             src: '/images/projects/vision-vpn/subscription-details.png',

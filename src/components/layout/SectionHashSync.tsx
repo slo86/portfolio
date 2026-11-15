@@ -2,6 +2,10 @@
 
 import { useEffect } from 'react';
 import {
+  anchorScrollEndEvent,
+  isAnchorScrollActive,
+} from '@/lib/anchor-scroll';
+import {
   readHistoryScrollPosition,
   saveHistoryScrollPosition,
 } from '@/lib/browser-bootstrap/reload-scroll';
@@ -25,8 +29,10 @@ export function SectionHashSync() {
     const shouldDeferHashSync = window.matchMedia(mobileInputQuery).matches;
 
     const updateHash = () => {
+      frameId = 0;
+      if (isAnchorScrollActive()) return;
+
       if (window.scrollY <= 0 && window.location.hash === '') {
-        frameId = 0;
         return;
       }
 
@@ -49,8 +55,6 @@ export function SectionHashSync() {
         url.hash = nextHash;
         window.history.replaceState(window.history.state, '', url);
       }
-
-      frameId = 0;
     };
 
     const queueUpdate = () => {
@@ -118,11 +122,13 @@ export function SectionHashSync() {
     resizeObserver.observe(document.documentElement);
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', refreshMetrics);
+    window.addEventListener(anchorScrollEndEvent, scheduleUpdate);
     document.addEventListener('click', savePosition, true);
 
     return () => {
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', refreshMetrics);
+      window.removeEventListener(anchorScrollEndEvent, scheduleUpdate);
       document.removeEventListener('click', savePosition, true);
       resizeObserver.disconnect();
       window.clearTimeout(scrollEndTimer);

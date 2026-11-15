@@ -3,12 +3,17 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import type Lenis from 'lenis';
+import { beginAnchorScroll } from '@/lib/anchor-scroll';
 import {
   restoreLocaleScroll,
   restorePendingLocaleScroll,
 } from '@/lib/browser-bootstrap/locale-scroll';
 import { getBrowserBootstrapState } from '@/lib/browser-bootstrap/state';
-import { initializeReloadScroll } from '@/lib/browser-bootstrap/reload-scroll';
+import {
+  initializeReloadScroll,
+  readHistoryScrollPosition,
+  saveHistoryScrollPosition,
+} from '@/lib/browser-bootstrap/reload-scroll';
 
 const mobileInputQuery = '(max-width: 767px), (pointer: coarse), (hover: none)';
 
@@ -38,6 +43,7 @@ export function SmoothScroll() {
     let isLoading = false;
     let hashScrollFrame = 0;
     let hashScrollTimer = 0;
+    let cancelHashScroll: (() => void) | undefined;
     let lenis: Lenis | undefined;
     const mobileInput = window.matchMedia(mobileInputQuery);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -87,19 +93,99 @@ export function SmoothScroll() {
 
       event.preventDefault();
 
-      const shouldUpdateHistory = window.location.hash !== destination.hash;
-      if (shouldUpdateHistory) {
-        const pendingUrl = new URL(window.location.href);
-        pendingUrl.hash = '';
-        window.history.pushState(window.history.state, '', pendingUrl);
-      }
+      cancelHashScroll?.();
+      const endAnchorScroll = beginAnchorScroll();
+      let isActive = true;
 
-      const commitHash = () => {
-        if (isDisposed || window.location.pathname !== destination.pathname)
+      const finishScroll = () => {
+        if (!isActive) return false;
+        isActive = false;
+        window.clearTimeout(hashScrollTimer);
+        window.cancelAnimationFrame(hashScrollFrame);
+        hashScrollFrame = 0;
+        window.removeEventListener('wheel', interruptScroll, true);
+        window.removeEventListener('pointerdown', interruptScroll, true);
+        window.removeEventListener('keydown', handleScrollKey, true);
+        window.removeEventListener('popstate', interruptScroll, true);
+        cancelHashScroll = undefined;
+        endAnchorScroll();
+        return true;
+      };
+
+      const interruptScroll = (event?: Event) => {
+        if (!isActive) return;
+        const restoredPosition =
+          event?.type === 'popstate' ? readHistoryScrollPosition() : null;
+        if (restoredPosition && !isDisposed) {
+          window.clearTimeout(hashScrollTimer);
+          window.cancelAnimationFrame(hashScrollFrame);
+          const restorePosition = () => {
+            lenis?.scrollTo(restoredPosition.y, { immediate: true });
+            window.scrollTo({
+              left: restoredPosition.x,
+              top: restoredPosition.y,
+              behavior: 'instant',
+            });
+          };
+          restorePosition();
+          // Native smooth scrolling can paint one more frame after Back.
+          // Keep scrollspy paused until that frame and restore the exact entry.
+          hashScrollFrame = window.requestAnimationFrame(() => {
+            restorePosition();
+            finishScroll();
+          });
           return;
-        if (shouldUpdateHistory) {
-          window.history.replaceState(window.history.state, '', destination);
         }
+        if (!finishScroll() || isDisposed) return;
+        // Stop at the current position before the user's next scroll input.
+        lenis?.scrollTo(window.scrollY, { immediate: true });
+        window.scrollTo({
+          left: window.scrollX,
+          top: window.scrollY,
+          behavior: 'instant',
+        });
+      };
+      const handleScrollKey = (event: KeyboardEvent) => {
+        if (
+          event.target instanceof Element &&
+          event.target.closest('input, textarea, select, [contenteditable]')
+        )
+          return;
+        if (
+          [
+            'ArrowUp',
+            'ArrowDown',
+            'PageUp',
+            'PageDown',
+            'Home',
+            'End',
+            ' ',
+            'Tab',
+            'Escape',
+          ].includes(event.key)
+        ) {
+          interruptScroll();
+        }
+      };
+      cancelHashScroll = interruptScroll;
+      window.addEventListener('wheel', interruptScroll, {
+        passive: true,
+        capture: true,
+      });
+      window.addEventListener('pointerdown', interruptScroll, {
+        passive: true,
+        capture: true,
+      });
+      window.addEventListener('keydown', handleScrollKey, true);
+      window.addEventListener('popstate', interruptScroll, true);
+
+      const completeScroll = () => {
+        if (
+          !finishScroll() ||
+          isDisposed ||
+          window.location.pathname !== destination.pathname
+        )
+          return;
         // Custom scrolling must preserve the keyboard behavior of native anchors.
         const temporaryTabIndex = !target.hasAttribute('tabindex');
         if (temporaryTabIndex) target.setAttribute('tabindex', '-1');
@@ -113,15 +199,19 @@ export function SmoothScroll() {
         }
       };
 
-      window.clearTimeout(hashScrollTimer);
-      if (hashScrollFrame !== 0) {
-        window.cancelAnimationFrame(hashScrollFrame);
-        hashScrollFrame = 0;
-      }
       hashScrollTimer = window.setTimeout(
         () => {
+          if (window.location.hash !== destination.hash) {
+            // Wait until the mobile drawer has restored the viewport before
+            // saving the source entry for Back, then publish only the target.
+            saveHistoryScrollPosition();
+            const state = { ...window.history.state };
+            delete state.portfolioScroll;
+            window.history.pushState(state, '', destination);
+          }
+
           if (lenis && !mobileInput.matches && !reducedMotion.matches) {
-            lenis.scrollTo(target, { onComplete: commitHash });
+            lenis.scrollTo(target, { onComplete: completeScroll });
             return;
           }
 
@@ -131,7 +221,7 @@ export function SmoothScroll() {
           });
 
           if (reducedMotion.matches) {
-            commitHash();
+            completeScroll();
             return;
           }
 
@@ -144,12 +234,13 @@ export function SmoothScroll() {
           );
           const startedAt = window.performance.now();
           const finishNativeScroll = () => {
-            if (
-              Math.abs(window.scrollY - destinationY) <= 1 ||
-              window.performance.now() - startedAt >= 2000
-            ) {
+            if (Math.abs(window.scrollY - destinationY) <= 1) {
               hashScrollFrame = 0;
-              commitHash();
+              completeScroll();
+              return;
+            }
+            if (window.performance.now() - startedAt >= 2000) {
+              interruptScroll();
               return;
             }
 
@@ -164,6 +255,7 @@ export function SmoothScroll() {
 
     const syncLenis = () => {
       if (mobileInput.matches || reducedMotion.matches) {
+        cancelHashScroll?.();
         lenis?.destroy();
         lenis = undefined;
         return;
@@ -198,6 +290,7 @@ export function SmoothScroll() {
     return () => {
       window.cancelAnimationFrame(restoreHashFrame);
       isDisposed = true;
+      cancelHashScroll?.();
       mobileInput.removeEventListener('change', syncLenis);
       reducedMotion.removeEventListener('change', syncLenis);
       document.removeEventListener('click', handleHashClick, true);
