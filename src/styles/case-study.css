@@ -212,8 +212,18 @@ body:has(.project-case-page)
 }
 
 .case-contact-button {
-  background: var(--case-text);
+  background: transparent;
   color: var(--case-bg);
+}
+
+.case-contact-button::after {
+  position: absolute;
+  z-index: -2;
+  /* Keep the light fill inside the hover layer's antialiased edge. */
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--case-text);
+  content: '';
 }
 
 .case-text-link {
@@ -607,20 +617,8 @@ body:has(.project-case-page)
 }
 
 .case-results-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
   margin-bottom: 50px;
-}
-
-.case-results-heading > p {
-  margin: 0;
-  color: var(--case-muted);
-  font-size: 10px;
-  font-weight: 800;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
 .case-results-grid {
@@ -628,13 +626,6 @@ body:has(.project-case-page)
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   margin: 0;
-}
-
-.case-results-label {
-  margin: 0;
-  color: var(--case-muted);
-  font-size: 14px;
-  font-weight: 500;
 }
 
 .case-results-grid > div {
@@ -693,6 +684,20 @@ body:has(.project-case-page)
   color: var(--case-muted);
   font-size: 15px;
   line-height: 1.7;
+}
+
+@media (min-width: 901px) {
+  .case-contact h2 {
+    font-size: clamp(48px, 4.5vw, 74px);
+  }
+
+  .case-contact-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  }
+
+  .case-contact-copy p {
+    max-width: 440px;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -755,6 +760,10 @@ body:has(.project-case-page)
     padding-left: 0;
   }
 
+  .case-results-grid > div:nth-child(odd) {
+    border-left: 0;
+  }
+
   .case-facts > div:nth-child(even) {
     padding-right: 0;
   }
@@ -790,6 +799,7 @@ body:has(.project-case-page)
   .case-contact-grid {
     grid-template-columns: 1fr;
     align-items: start;
+    gap: 28px;
   }
 }
 
@@ -920,8 +930,6 @@ body:has(.project-case-page)
   }
 
   .case-results-heading {
-    display: grid;
-    gap: 16px;
     margin-bottom: 28px;
   }
 

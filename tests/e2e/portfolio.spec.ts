@@ -1,5 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { projects } from '../../src/content/projects';
+
+const shopifyProject = projects.find(
+  (project) => project.slug === 'shopify-theme',
+)!;
 
 const projectSlugs = [
   'vision-vpn',
@@ -641,7 +646,7 @@ test('the shared project layout exposes its core sections and project links', as
     page.getByRole('heading', { level: 1, name: 'Tiles' }),
   ).toBeVisible();
   await expect(page.locator('.case-summary')).toHaveText(
-    'Part of Bricks • Flexible shopify theme with nested blocks for vibrant, standout pet stores.',
+    shopifyProject.cover[0].summary,
   );
   await expect(
     page.locator('.case-summary').getByRole('link', { name: 'Bricks' }),
@@ -809,7 +814,9 @@ test('project content remains available without client-side JavaScript', async (
     page.getByRole('heading', { level: 1, name: 'Tiles' }),
   ).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: /built for modern brands/i }),
+    page.getByRole('heading', {
+      name: `${shopifyProject.caseStudy.overview.title} ${shopifyProject.caseStudy.overview.accent}`,
+    }),
   ).toBeVisible();
   await expect(page.locator('.case-prose p').first()).toBeVisible();
 });

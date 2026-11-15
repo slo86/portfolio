@@ -164,7 +164,7 @@ const ru: Dictionary = {
     backToTop: 'Наверх',
   },
   hero: {
-    experience: '12+ лет опыта',
+    experience: '10+ лет опыта',
     title: 'Привет',
     description:
       'Превращаю сложные идеи в простые, быстрые и тщательно продуманные продукты.',
@@ -328,7 +328,7 @@ const en: Dictionary = {
     backToTop: 'Back to top',
   },
   hero: {
-    experience: '12+ years',
+    experience: '10+ years',
     title: 'Hello',
     description:
       'I turn complex ideas into simple, fast, and beautifully crafted experiences.',

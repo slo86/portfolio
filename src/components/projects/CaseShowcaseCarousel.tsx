@@ -81,6 +81,8 @@ export function CaseShowcaseCarousel({
                     alt={image.alt}
                     width={image.width}
                     height={image.height}
+                    // Both opening slides can be visible on a #showcase visit.
+                    loading={index < 2 ? 'eager' : 'lazy'}
                     sizes="(max-width: 767px) calc(100vw - 32px), 88vw"
                     draggable={false}
                   />

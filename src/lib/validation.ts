@@ -198,8 +198,7 @@ export function validateContent({
     if (
       !project.caseStudy.overview.title.trim() ||
       !project.caseStudy.overview.accent.trim() ||
-      !project.caseStudy.outcome.trim() ||
-      !project.caseStudy.resultsLabel.trim()
+      !project.caseStudy.outcome.trim()
     ) {
       throw new Error(
         `Project "${project.slug}" needs complete case study copy.`,

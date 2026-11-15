@@ -24,7 +24,6 @@ interface ProjectTranslation {
   };
   overview: { title: string; accent: string };
   outcome: string;
-  resultsLabel: string;
   resultValues?: readonly [string, string, string, string];
   resultLabels: readonly [string, string, string, string];
 }
@@ -33,20 +32,20 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
   'shopify-theme': {
     category: 'Интернет-магазин',
     summary:
-      'Полноценная тема Shopify как система из 200+ переиспользуемых компонентов с адаптивными пресетами Bricks и Tiles в Theme Store.',
+      'Тема Shopify с 200+ компонентами и двумя вариантами оформления — Bricks и Tiles. Опубликована в Theme Store.',
     role: 'Frontend-разработка · Архитектура темы',
     period: '2025-2026',
     covers: [
       {
         alt: 'Тема Shopify Tiles для аксессуаров питомцев на ноутбуке и телефоне на оранжевом студийном фоне.',
         summary:
-          'Часть Bricks • Гибкая тема Shopify с вложенными блоками для ярких, запоминающихся зоомагазинов.',
+          'Вариант темы Bricks для магазинов товаров для питомцев. Страницы настраиваются через секции и вложенные блоки.',
         linkLabels: ['Демо', 'Открыть в Shopify'],
       },
       {
         alt: 'Модная тема Shopify Bricks на ноутбуке и телефоне на тёмно-зелёном студийном фоне.',
         summary:
-          'Bricks — один из двух адаптивных пресетов на базе 200+ переиспользуемых компонентов темы, опубликованных после проверки Shopify.',
+          'Тема для магазинов одежды с настраиваемыми страницами каталога, товаров и коллекций.',
         linkLabels: ['Демо', 'Открыть в Shopify'],
       },
     ],
@@ -66,9 +65,8 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
         'Страница товара и редакционные секции коллекции темы Bricks.',
       ],
     },
-    overview: { title: 'Создано для современных', accent: 'брендов.' },
+    overview: { title: 'Разработка темы', accent: 'для Shopify.' },
     outcome: 'Публикация в Shopify Theme Store',
-    resultsLabel: 'Качество реализации',
     resultValues: ['200+', '2', '100%', 'Опубликовано'],
     resultLabels: [
       'Секции и блоки',
@@ -98,6 +96,7 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
         'Мобильный клиент VisionVPN с активным подключением и списком серверных локаций.',
       galleryAlts: [
         'Сервис VisionVPN в мобильных приложениях и административной панели.',
+        'Лендинг Vision VPN на экранах ноутбука и телефона на фоне фиолетового свечения.',
         'Страница подписки VisionVPN со статусом, трафиком, клиентами и инструкциями.',
         'Административная панель VisionVPN с метриками процессов, памяти и трафика.',
         'Список стеков Portainer для прокси, подписок, мониторинга и региональных узлов VisionVPN.',
@@ -110,8 +109,7 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
       accent: 'под единым управлением.',
     },
     outcome: 'Управляемая VPN-платформа',
-    resultsLabel: 'Операционный контур',
-    resultValues: ['15+', '99,9%', '24/7', '1 Гбит/с'],
+    resultValues: ['10+', '99,9%', '24/7', '1 Гбит/с'],
     resultLabels: [
       'Серверных локаций',
       'Доступность сервиса',
@@ -148,7 +146,6 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
     },
     overview: { title: 'Климат и сиденья', accent: 'на нижнем экране.' },
     outcome: 'В серийных Range Rover Velar',
-    resultsLabel: 'Характеристики приложения',
     resultValues: ['60 FPS', '<100 мс', '<2 с', 'RTL'],
     resultLabels: [
       'Частота кадров',
@@ -184,7 +181,6 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
     },
     overview: { title: 'Колонки Zoe,', accent: 'под единым управлением.' },
     outcome: 'Единое управление колонками',
-    resultsLabel: 'Масштаб платформы',
     resultLabels: [
       'Кают под управлением',
       'Ролевое управление доступом',
@@ -197,7 +193,7 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
     summary:
       'Платформа, с помощью которой бренды могут разместить рекламу у сотен блогеров и микроинфлюенсеров всего за несколько кликов.',
     role: 'Full-stack-разработчик · Архитектура',
-    period: '2021',
+    period: '2019-2020',
     covers: [
       {
         alt: 'Сервис Get content на ноутбуке и телефоне с подбором блогеров, охватом кампании и метриками эффективности.',
@@ -224,13 +220,12 @@ const ruProjects: Record<CaseStudySlug, ProjectTranslation> = {
       accent: 'за несколько кликов.',
     },
     outcome: 'Быстрый запуск кампаний',
-    resultsLabel: 'Факты из презентации 2020 года',
     resultValues: ['2×', '1 день', 'iOS + Android', '6+'],
     resultLabels: [
-      'Средний CPM в 2 раза ниже Facebook по данным презентации',
-      'Заявленный путь от подключения до публикации рекламы',
+      'Средний CPM в 2 раза ниже, чем в Facebook',
+      'От подключения до публикации рекламы',
       'Мобильные приложения, представленные в апреле 2020 года',
-      'Первые рестораны и площадки, указанные как рекламодатели',
+      'Рестораны и площадки среди первых рекламодателей',
     ],
   },
 };
@@ -297,7 +292,6 @@ function translateProject(
       ...project.caseStudy,
       overview: translation.overview,
       outcome: translation.outcome,
-      resultsLabel: translation.resultsLabel,
       results,
       showcase: {
         ...project.caseStudy.showcase,

@@ -74,7 +74,7 @@ DATA = {
             "Measure, refine, and scale what proves useful.",
         ],
         "sidebar": [
-            ("EXPERIENCE", ["12+ years", "Product-minded", "Engineering-driven"]),
+            ("EXPERIENCE", ["10+ years", "Product-minded", "Engineering-driven"]),
             (
                 "CORE STACK",
                 [
@@ -139,7 +139,7 @@ DATA = {
             "Измерять, улучшать и масштабировать полезное.",
         ],
         "sidebar": [
-            ("ОПЫТ", ["12+ лет", "Продуктовое мышление", "Инженерный подход"]),
+            ("ОПЫТ", ["10+ лет", "Продуктовое мышление", "Инженерный подход"]),
             (
                 "СТЕК",
                 [

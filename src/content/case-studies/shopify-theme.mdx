@@ -1,58 +1,29 @@
-### Shopify Theme Store release
+### The task
 
-The project covered the end-to-end development of a production Shopify theme: designing its architecture, implementing 200+ reusable components, creating two distinct presets, and taking the finished product through Shopify’s full review process. The theme passed the required checks and is now published in the official Shopify Theme Store with the Bricks and Tiles presets.
+Build a Shopify theme that merchants can adapt to their products and branding. Pages needed to use configurable sections and nested blocks so merchants could update collections, text, and images without changing code.
 
-### The problem
+The theme includes two presets: Bricks for fashion stores and Tiles for pet products. They use different styles and page compositions.
 
-Building a production theme at this scale meant solving more than the storefront’s visual layer. 200+ components needed to remain consistent, configurable, performant, and maintainable while giving merchants enough freedom to shape campaigns and collections without turning every update into custom development.
+### My role
 
-One reusable theme foundation supports two distinct storefront identities. Bricks is tailored to fashion-led brands, while Tiles gives product and lifestyle stores a more playful direction. Both presets share the same section architecture and predictable behavior across screen sizes.
+I was responsible for frontend development and theme architecture, including components, responsive layouts, editor settings, and localization. My work also covered performance and accessibility checks, bug fixes, and preparation for publication.
 
-### Role and constraints
+### Implementation
 
-The work covered the complete theme implementation: component and section architecture, responsive interface behavior, editor configuration, localization, and the quality-assurance cycle required for publication.
+The theme has a library of more than 200 components, including page sections, nested blocks, and shared interface elements. Repeated markup is kept in Liquid snippets. Both presets use the same components, allowing them to be maintained and extended within one codebase.
 
-- 200+ components need to share predictable design and interaction patterns.
-- Merchants should be able to compose pages from documented sections and blocks.
-- Product discovery and purchase paths must remain clear from small mobile screens to wide desktop layouts.
-- Lighthouse performance and accessibility checks must pass, with close attention to LCP and other loading and rendering metrics.
-- Text, controls, icons, and focus states must preserve sufficient contrast for customers with low vision.
-- Theme editor settings must be localized and understandable to merchants in every supported language.
+Liquid handles server rendering, CSS defines styles and layouts, and TypeScript powers interactive elements. Vite builds the assets. The page's main content and links are available immediately, without waiting for JavaScript to load.
 
-### Architecture and decisions
+Section schemas define the settings available in the Shopify editor. Settings are grouped by purpose, with translated labels and help text stored in locale files.
 
-Liquid templates provide the server-rendered storefront structure. The library of 200+ components includes configurable page sections and nested blocks for composing the interface. They cover commerce, content, navigation, and merchandising patterns.
+### Responsive design and accessibility
 
-Section schemas define the content merchants can configure, CSS handles the shared layout and visual tokens, and TypeScript is reserved for focused enhancements that genuinely need browser behavior.
+The catalog, filters, product cards, forms, and cart were adapted for mobile and desktop screens. Image sizes match the viewport, and space is reserved for images to prevent content from shifting as they load.
 
-Shared snippets, schemas, tokens, and interaction patterns keep the large component library consistent without coupling the two presets to a single visual direction. Section code stays close to its styles and configuration. Vite prepares local assets, while the final theme remains compatible with Shopify’s rendering model. Progressive enhancement keeps navigation, product links, and core content available before optional scripts run.
+Accessibility checks covered keyboard controls, visible focus, text and control contrast, image descriptions, and touch target sizes. Product information is available without hover, and the reading order is preserved on mobile.
 
-Editor schemas use clear setting names and structured groups, with translated labels and help text stored in locale files. This keeps Bricks and Tiles flexible without making theme configuration difficult to navigate.
+### Testing and release
 
-### Responsive performance
+Before submission to the Theme Store, the main shopping flows were tested across browsers and screen sizes. Lighthouse was used to assess performance and accessibility.
 
-Layouts, type, spacing, media, navigation, filters, product forms, and cart interactions adapt across viewport sizes. Responsive image sizing and reserved media space reduce unnecessary transfers and layout shifts, while critical storefront paths avoid depending on heavy client-side scripts.
-
-Performance was reviewed through Lighthouse, including LCP and the wider set of loading, interactivity, and rendering signals relevant to the storefront experience. Mobile behavior was treated as a core release requirement rather than a reduced desktop layout.
-
-### Interaction and accessibility
-
-Native controls and links remain the default. Menus expose their state, focus stays visible, and product information does not depend on hover alone. On mobile, content follows the same reading order instead of being visually rearranged away from the document structure.
-
-Contrast was checked across text, controls, borders, icons, and interactive states to support customers with low vision. Keyboard navigation, semantic structure, alternative text, touch targets, and clear focus treatment were part of the accessibility review.
-
-Theme editor settings were localized so merchants can configure sections and blocks in the supported editor languages without falling back to untranslated labels.
-
-### Review and quality assurance
-
-The release was tested against Shopify’s Theme Store requirements across responsive layouts, browser behavior, storefront functionality, accessibility, and Lighthouse performance. Issues found during validation were resolved and retested before submission.
-
-The theme passed the required Shopify checks and was approved for publication in the official Theme Store.
-
-### Result
-
-The production theme, its library of 200+ components, and both responsive presets passed Shopify’s review. Bricks and Tiles are published in the official Shopify Theme Store and use the same technical foundation while presenting clearly different storefront directions for merchants.
-
-### Lessons to carry forward
-
-Theme flexibility works best when configuration choices are deliberate. A smaller, well-documented section vocabulary is easier for merchants to understand and easier for developers to test than an unlimited set of one-off options.
+The theme passed Shopify's review and was published in the Theme Store with the Bricks and Tiles presets.

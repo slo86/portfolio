@@ -172,7 +172,6 @@ describe('authored portfolio content', () => {
         expect(
           project.caseStudy.results.every(({ kind }) => kind === 'target'),
         ).toBe(true);
-        expect(project.caseStudy.resultsLabel).toMatch(/targets|целевые/i);
       }
     },
   );

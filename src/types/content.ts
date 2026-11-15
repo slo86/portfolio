@@ -61,7 +61,6 @@ export interface ProjectCaseStudy {
     mobile: ProjectImage;
     gallery?: readonly [ProjectImage, ...ProjectImage[]];
   };
-  resultsLabel: string;
   results: readonly [
     ProjectResult,
     ProjectResult,

@@ -124,12 +124,9 @@ export function CaseStudyLayout({
 
       <section id="results" className="case-section case-results">
         <div className="case-shell">
-          <div className="case-results-heading">
-            <SectionLabel>{messages.results}</SectionLabel>
-            <h2 className="case-results-label">
-              {project.caseStudy.resultsLabel}
-            </h2>
-          </div>
+          <h2 className="case-section-label case-results-heading" data-reveal>
+            {messages.results}
+          </h2>
           <dl className="case-results-grid">
             {project.caseStudy.results.map((result, index) => (
               <div

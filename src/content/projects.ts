@@ -6,7 +6,7 @@ export const projects = [
     title: 'Shopify Theme',
     category: 'E-commerce storefront',
     summary:
-      'A production Shopify theme built as a system of 200+ reusable components, with responsive Bricks and Tiles presets published in the Theme Store.',
+      'A Shopify theme with 200+ components and two presets, Bricks and Tiles. Published in the Theme Store.',
     role: 'Frontend engineering · Theme architecture',
     period: '2025-2026',
     cover: [
@@ -17,7 +17,7 @@ export const projects = [
         height: 941,
         title: 'Tiles',
         summary:
-          'Part of Bricks • Flexible shopify theme with nested blocks for vibrant, standout pet stores.',
+          'A preset of the Bricks theme for pet stores, with pages built from configurable sections and nested blocks.',
         summaryLink: {
           label: 'Bricks',
           href: 'https://themes.shopify.com/themes/bricks/presets/tiles#presets',
@@ -42,7 +42,7 @@ export const projects = [
         height: 941,
         title: 'Bricks',
         summary:
-          'Bricks is one of two responsive presets built on a library of 200+ reusable theme components and published after Shopify’s review.',
+          'A theme for fashion stores with configurable catalog, product, and collection pages.',
         links: [
           {
             label: 'Demo',
@@ -61,7 +61,7 @@ export const projects = [
     order: 1,
     presentation: { size: 'standard', surface: 'light' },
     caseStudy: {
-      overview: { title: 'Built for modern', accent: 'brands.' },
+      overview: { title: 'Shopify theme', accent: 'development.' },
       outcome: 'Shopify Theme Store release',
       showcase: {
         desktop: {
@@ -127,7 +127,6 @@ export const projects = [
           },
         ],
       },
-      resultsLabel: 'Quality highlights',
       results: [
         {
           value: '200+',
@@ -216,6 +215,12 @@ export const projects = [
             height: 1882,
           },
           {
+            src: '/images/projects/vision-vpn/landing-showcase.webp',
+            alt: 'Vision VPN landing page displayed on a laptop and phone against a purple illuminated backdrop.',
+            width: 1536,
+            height: 1024,
+          },
+          {
             src: '/images/projects/vision-vpn/subscription-details.png',
             alt: 'VisionVPN subscription page with account status, bandwidth details, supported clients, and installation guidance.',
             width: 1700,
@@ -247,9 +252,8 @@ export const projects = [
           },
         ],
       },
-      resultsLabel: 'Operational coverage',
       results: [
-        { value: '15+', label: 'Server locations', kind: 'measured' },
+        { value: '10+', label: 'Server locations', kind: 'measured' },
         { value: '99.9%', label: 'Service uptime', kind: 'measured' },
         { value: '24/7', label: 'Infrastructure monitoring', kind: 'measured' },
         { value: '1 Gbps', label: 'Peak download speed', kind: 'measured' },
@@ -332,7 +336,6 @@ export const projects = [
           },
         ],
       },
-      resultsLabel: 'Application details',
       results: [
         { value: '60 FPS', label: 'Frame rate', kind: 'measured' },
         { value: '<100 ms', label: 'Touch response', kind: 'measured' },
@@ -420,7 +423,6 @@ export const projects = [
           },
         ],
       },
-      resultsLabel: 'Platform scope',
       results: [
         { value: '2,000+', label: 'Cabins managed', kind: 'measured' },
         { value: 'RBAC', label: 'Role-based access control', kind: 'measured' },
@@ -438,7 +440,7 @@ export const projects = [
     summary:
       'A platform that helps brands place advertising with hundreds of bloggers and micro-influencers in just a few clicks.',
     role: 'Full-stack developer · Architecture',
-    period: '2021',
+    period: '2019-2020',
     cover: [
       {
         src: '/images/projects/get-content/hero-v2.png',
@@ -514,16 +516,15 @@ export const projects = [
           },
         ],
       },
-      resultsLabel: '2020 pitch deck highlights',
       results: [
         {
           value: '2×',
-          label: 'Lower average CPM than Facebook, reported in the deck',
+          label: 'Lower average CPM than Facebook',
           kind: 'measured',
         },
         {
           value: '1 day',
-          label: 'Claimed path from onboarding to ad publication',
+          label: 'From onboarding to ad publication',
           kind: 'measured',
         },
         {
@@ -533,7 +534,7 @@ export const projects = [
         },
         {
           value: '6+',
-          label: 'Early restaurants and venues named as advertisers',
+          label: 'Restaurants and venues among the first advertisers',
           kind: 'measured',
         },
       ],

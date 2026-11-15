@@ -108,7 +108,9 @@ test('language switchers preserve the project route and current section', async 
     .click();
 
   await expect(page).toHaveURL('/projects/vision-vpn#overview');
-  await expect(page.getByText('Самостоятельный проект.')).toBeVisible();
+  await expect(
+    page.getByText(/^Vision VPN — VPN-платформа по подписке/),
+  ).toBeVisible();
   await expect(
     page.locator('.footer-language-switcher').getByRole('link', { name: 'EN' }),
   ).toHaveAttribute('href', '/en/projects/vision-vpn');
