@@ -39,16 +39,21 @@ for (const locale of ['', '/en']) {
       page,
     }) => {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto(`${locale}/projects/shopify-theme`);
-      await page.evaluate(() =>
-        window.scrollTo({
-          top: document.documentElement.scrollHeight,
-          behavior: 'instant',
-        }),
+      await page.goto(locale || '/');
+      const homeHeight = await page.evaluate(
+        () => document.documentElement.scrollHeight,
       );
+
+      await page.goto(`${locale}/projects/shopify-theme`);
+      // A long case study makes the route change scroll upward in either locale.
+      await page.locator('.case-overview').evaluate((section, height) => {
+        section.style.minHeight = `${height}px`;
+      }, homeHeight);
       const link = page.locator('.case-contact-button');
       await link.scrollIntoViewIfNeeded();
       await expect(link).toHaveCSS('opacity', '1');
+      const header = page.locator('.site-header');
+      await expect(header).toHaveClass(/site-header--hidden/);
       const projectY = await page.evaluate(() => window.scrollY);
       await link.click();
       await expect(page).toHaveURL(`${locale || '/'}#contact`);
@@ -58,7 +63,6 @@ for (const locale of ['', '/en']) {
 
       // A route can briefly initialize hidden and then mistake its smaller
       // scroll offset for upward input. Check the frames after navigation too.
-      const header = page.locator('.site-header');
       const frames = await header.evaluate(
         (element) =>
           new Promise<number[]>((resolve) => {

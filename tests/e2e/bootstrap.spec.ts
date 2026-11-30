@@ -164,20 +164,34 @@ for (const scrollBottom of [null, 40]) {
       },
     );
     await page.route('**/_next/**/*.js', (route) => route.abort());
-    await page.goto('/?ref=interview');
-    await expect(page.locator('body')).toHaveCSS('visibility', 'visible');
+    // Paint the restored viewport before the browser handles its initial fragment.
+    const delayedBootstrap = Promise.withResolvers<void>();
+    await page.route('**/scripts/portfolio-bootstrap.js', async (route) => {
+      await delayedBootstrap.promise;
+      await route.continue();
+    });
+    const scrollError = () =>
+      page.evaluate(({ scrollY, scrollBottom }) => {
+        const expectedY =
+          scrollBottom === null
+            ? scrollY
+            : document.documentElement.scrollHeight -
+              innerHeight -
+              scrollBottom;
+        return Math.abs(window.scrollY - expectedY);
+      }, position);
+    try {
+      const path =
+        scrollBottom === null ? '/?ref=interview' : '/?ref=interview#work';
+      await page.goto(path, { waitUntil: 'commit' });
+      await expect(page.locator('body')).toHaveCSS('visibility', 'visible');
+      await expect.poll(scrollError).toBeLessThanOrEqual(1);
+    } finally {
+      delayedBootstrap.resolve();
+    }
+    await page.waitForLoadState('load');
     await expect(page).toHaveURL('/?ref=interview#work');
-    await expect
-      .poll(() =>
-        page.evaluate((bottom) => {
-          const expectedY =
-            bottom === null
-              ? 900
-              : document.documentElement.scrollHeight - innerHeight - bottom;
-          return Math.abs(window.scrollY - expectedY);
-        }, scrollBottom),
-      )
-      .toBeLessThanOrEqual(1);
+    await expect.poll(scrollError).toBeLessThanOrEqual(1);
     await expect(page.locator('.site-header')).not.toHaveClass(
       /site-header--hidden/,
     );

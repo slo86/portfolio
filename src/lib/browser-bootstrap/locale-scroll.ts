@@ -111,4 +111,25 @@ export function restoreLocaleScroll(): void {
   }
 
   restoreDocumentScroll(saved);
+  if (!saved.hash || document.readyState === 'complete') return;
+  const target = new URL(location.href);
+  target.hash = saved.hash;
+
+  // Chromium can jump to the fragment after DOMContentLoaded, even after the
+  // saved scroll offset was painted. Restore the URL after that native step.
+  document.addEventListener(
+    'DOMContentLoaded',
+    () => {
+      if (location.href !== target.href) return;
+      const withoutHash = new URL(target);
+      withoutHash.hash = '';
+      history.replaceState(history.state, '', withoutHash);
+      window.requestAnimationFrame(() => {
+        if (location.href === withoutHash.href) {
+          history.replaceState(history.state, '', target);
+        }
+      });
+    },
+    { once: true },
+  );
 }

@@ -9,6 +9,7 @@ import {
   type Locale,
 } from '@/lib/locales';
 import { createSiteMetadata } from '@/lib/metadata';
+import { NotFoundPage } from './NotFoundPage';
 
 export function generateProjectStaticParams() {
   return getProjects().map(({ slug }) => ({ slug }));
@@ -22,7 +23,13 @@ export async function generateProjectMetadata(
 ): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug, locale);
-  if (!project) notFound();
+  if (!project) {
+    return {
+      title: getDictionary(locale).notFound.title,
+      robots: { index: false },
+      alternates: null,
+    };
+  }
   const primaryCover = project.cover[0];
   const canonical = localizePath(locale, `/projects/${slug}`);
   return {
@@ -56,7 +63,7 @@ export async function ProjectPage({
 }: Props & { locale: Locale }) {
   const { slug } = await params;
   const project = getProjectBySlug(slug, locale);
-  if (!project) notFound();
+  if (!project) return <NotFoundPage locale={locale} />;
   const CaseStudy = await getCaseStudy(slug, locale);
   if (!CaseStudy) notFound();
   const dictionary = getDictionary(locale);

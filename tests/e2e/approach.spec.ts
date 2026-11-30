@@ -54,17 +54,12 @@ test('the Approach section passes automated accessibility checks', async ({
   expect(result.violations).toEqual([]);
 });
 
-test('the Approach section remains available without JavaScript', async ({
-  browser,
-  baseURL,
-}) => {
-  const context = await browser.newContext({
-    javaScriptEnabled: false,
-    baseURL,
-  });
+test.describe('server-rendered Approach section', () => {
+  test.use({ javaScriptEnabled: false });
 
-  try {
-    const page = await context.newPage();
+  test('the working process and Contact link work without JavaScript', async ({
+    page,
+  }) => {
     await page.goto('/en');
     const section = page.locator('#about');
 
@@ -72,9 +67,10 @@ test('the Approach section remains available without JavaScript', async ({
       section.getByRole('heading', { name: 'From idea to impact.' }),
     ).toBeVisible();
     await expect(section.getByRole('listitem')).toHaveCount(4);
-    await section.getByRole('link', { name: "Let's talk" }).click();
-    await expect(page).toHaveURL(/#contact$/);
-  } finally {
-    await context.close();
-  }
+    const link = section.getByRole('link', { name: "Let's talk" });
+    await expect(link).toHaveCSS('opacity', '1');
+    await link.click();
+    await expect(page).toHaveURL('/en#contact');
+    await expect(page.locator('#contact')).toBeInViewport();
+  });
 });

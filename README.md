@@ -75,7 +75,7 @@ tests/
 
 Routes, layouts, sections, cards, and MDX case studies use Server Components. The Skills section also renders on the server, so its text and image are available without client-side JavaScript.
 
-The build generates pages for known project slugs at `/projects/[slug]` and `/en/projects/[slug]`. Unknown slugs return a 404. Both locales share the root layout in `src/app/[locale]/layout.tsx`. After hydration, the App Router switches languages within the current document and preserves the query string, URL fragment, and scroll position. Without JavaScript, the language switcher works as a regular link.
+The build generates pages for known project slugs at `/projects/[slug]` and `/en/projects/[slug]`. For unknown slugs, `src/proxy.ts` sets the HTTP 404 status and the project page renders the localized error in the initial HTML. Both locales share the root layout in `src/app/[locale]/layout.tsx`. After hydration, the App Router switches languages within the current document and preserves the query string, URL fragment, and scroll position. Without JavaScript, the language switcher works as a regular link.
 
 Internal rewrites in `next.config.mjs` serve Russian at unprefixed URLs and English under `/en`. Legacy `/ru` and `/ru/*` URLs redirect permanently to their canonical, unprefixed equivalents. Each pair of pages has canonical URLs, `hreflang` links, and sitemap entries.
 
