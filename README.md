@@ -1,122 +1,128 @@
-# Developer portfolio
+# Portfolio
 
-Адаптивное портфолио на Next.js App Router, TypeScript и Tailwind CSS. Главная страница объединяет представление, проекты, обзор навыков, информацию об авторе и контакты. Каждый проект имеет отдельный MDX-кейс. Интерфейс и кейсы доступны на русском (`/`, язык по умолчанию) и английском (`/en`) языках; переключатели в хэдере и футере сохраняют текущую страницу.
+A responsive portfolio built with the Next.js App Router, TypeScript, and Tailwind CSS. The home page includes an introduction, projects, a skills overview, an About section, and contact details. Each project has its own MDX case study. The interface and case studies are available in Russian (`/`, the default) and English (`/en`). The language switchers in the header and footer keep you on the same page.
 
-## Локальный запуск
+## Local setup
 
-Используйте Node.js 24 LTS (версия закреплена в `.nvmrc`) и npm. Минимальная поддерживаемая версия — Node.js 22.12, согласно `engines` в `package.json`.
+Use Node.js 24 LTS (pinned in `.nvmrc`) and npm. The minimum supported version is Node.js 22.12, as specified in the `engines` field of `package.json`.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Приложение доступно по адресу [localhost:3000](http://localhost:3000). Для production-проверки:
+Open the app at [localhost:3000](http://localhost:3000).
+
+You can also build and serve the production app locally.
 
 ```bash
 npm run build
 npm run start
 ```
 
-При первом запуске браузерных тестов установите Chromium:
+Install Chromium before running the browser tests for the first time.
 
 ```bash
 npx playwright install chromium
 ```
 
-Если системе недостаёт библиотек Chromium, используйте `npx playwright install --with-deps chromium` в среде, где разрешена установка системных пакетов.
+If Chromium needs additional system libraries, run `npx playwright install --with-deps chromium` in an environment that allows system package installation.
 
-## Команды
+## Commands
 
-| Команда                | Назначение                                                         |
-| ---------------------- | ------------------------------------------------------------------ |
-| `npm run dev`          | Сервер разработки                                                  |
-| `npm run build`        | Production-сборка и генерация страниц                              |
-| `npm run start`        | Запуск готовой production-сборки                                   |
-| `npm run typecheck`    | Проверка TypeScript                                                |
-| `npm run lint`         | ESLint                                                             |
-| `npm run format:check` | Проверка форматирования                                            |
-| `npm run format`       | Форматирование исходников и документации                           |
-| `npm test`             | Vitest: контент, локализация, metadata и серверный рендеринг CV    |
-| `npm run check`        | Prettier, ESLint без предупреждений, TypeScript и Vitest           |
-| `npm audit`            | Аудит всех npm-зависимостей                                        |
-| `npm run test:e2e`     | Playwright: production-сборка, запуск сервера, браузерные проверки |
+| Command                | Purpose                                                                                         |
+| ---------------------- | ----------------------------------------------------------------------------------------------- |
+| `npm run dev`          | Start the development server                                                                    |
+| `npm run build`        | Create the production build and generate pages                                                  |
+| `npm run start`        | Serve the production build                                                                      |
+| `npm run typecheck`    | Check TypeScript types                                                                          |
+| `npm run lint`         | Run ESLint                                                                                      |
+| `npm run format:check` | Check formatting                                                                                |
+| `npm run format`       | Format source files and documentation                                                           |
+| `npm test`             | Run Vitest checks for content, localization, metadata, and the server-rendered CV download link |
+| `npm run check`        | Run Prettier, ESLint with zero warnings, TypeScript, and Vitest                                 |
+| `npm audit`            | Audit all npm dependencies                                                                      |
+| `npm run test:e2e`     | Build and serve the production app, then run the Playwright tests                               |
 
-Проверки Playwright включают навигацию по кейсам, 404, обзор навыков, клавиатурный фокус, остановку движения, уменьшенное движение, axe, адаптивную ширину и работу без JavaScript. Автоматические проверки доступности дополняйте ручной проверкой со скринридером, клавиатурой и при увеличении текста.
+Playwright covers case study navigation, 404 pages, the Skills showcase, keyboard focus, pausing animations, reduced-motion preferences, responsive layouts, and behavior with JavaScript disabled. It also runs axe accessibility checks. Supplement these tests with manual checks using a screen reader, keyboard navigation, and larger text sizes.
 
-## Архитектура
+## Architecture
 
 ```text
 src/
-├── app/                  # Маршруты, metadata, sitemap, robots
+├── app/                   # Routes, metadata, sitemap, and robots.txt
 ├── components/
-│   ├── layout/           # Общий документ, контейнер и навигация
-│   ├── motion/           # Плавная прокрутка и появление элементов
-│   ├── contact/          # Копирование адресов и обратная связь
-│   ├── pages/            # Общие страницы обеих локалей
-│   ├── sections/         # Секции главной страницы
-│   ├── projects/         # Карточки и шаблон кейса
-│   ├── skills/           # Стили секции Skills
-│   └── mdx/              # Общие компоненты содержимого кейсов
-├── content/              # Типизированные данные и MDX-кейсы
-├── lib/                  # Выборки, проверки, загрузчики и браузерная логика
-│   └── browser-bootstrap/ # Ранний запуск прокрутки, шапки и анимаций
-├── types/                # Общие типы данных
-├── styles/               # Токены и глобальные стили
-└── mdx-components.tsx    # Оформление MDX
-public/images/            # Локальные изображения
-scripts/next.mjs          # Сборка браузерных скриптов и запуск Next.js
+│   ├── layout/            # Shared document, container, and navigation
+│   ├── motion/            # Smooth scrolling and reveal animations
+│   ├── contact/           # Copy-to-clipboard controls and feedback
+│   ├── pages/             # Pages shared by both locales
+│   ├── sections/          # Home page sections
+│   ├── projects/          # Project cards and case study layout
+│   ├── skills/            # Skills section styles
+│   └── mdx/               # Shared components for case study content
+├── content/               # Typed data and MDX case studies
+├── lib/                   # Data queries, validation, loaders, and browser logic
+│   └── browser-bootstrap/ # Early setup for scrolling, the header, and animations
+├── types/                 # Shared data types
+├── styles/                # Design tokens and global styles
+└── mdx-components.tsx     # MDX styling
+public/images/             # Local images
+scripts/next.mjs           # Bundles browser scripts and starts Next.js
 tests/
-├── unit/                 # Данные, локализация, metadata, компоненты, прокрутка
-└── e2e/                  # Браузерные сценарии
+├── unit/                  # Data, localization, metadata, components, and scrolling
+└── e2e/                   # Browser tests
 ```
 
-Маршруты, layout, секции, карточки и MDX-кейсы используют серверные компоненты. Секция Skills также рендерится на сервере: её текст и изображение доступны без клиентского JavaScript.
+Routes, layouts, sections, cards, and MDX case studies use Server Components. The Skills section also renders on the server, so its text and image are available without client-side JavaScript.
 
-Известные адреса `/projects/[slug]` и `/en/projects/[slug]` генерируются при сборке, неизвестные возвращают 404. Обе локали используют общий корневой layout `src/app/[locale]/layout.tsx`: после гидратации язык меняется через App Router без перезагрузки документа, с сохранением параметров URL, фрагмента и прокрутки. Русская версия доступна без префикса благодаря внутренним rewrites в `next.config.mjs`, а английская использует префикс `/en`. Старые адреса `/ru` и `/ru/*` постоянно перенаправляются на канонические адреса без префикса. Без JavaScript переключатель работает как обычная ссылка. Для каждой пары страниц формируются canonical, `hreflang` и записи sitemap. Новый контент публикуется после новой сборки. Приложению нужна среда с поддержкой Next.js; статический экспорт `output: "export"` не настроен. Растровые изображения могут использовать штатную оптимизацию `next/image`.
+The build generates pages for known project slugs at `/projects/[slug]` and `/en/projects/[slug]`. Unknown slugs return a 404. Both locales share the root layout in `src/app/[locale]/layout.tsx`. After hydration, the App Router switches languages within the current document and preserves the query string, URL fragment, and scroll position. Without JavaScript, the language switcher works as a regular link.
 
-## Настройка содержимого
+Internal rewrites in `next.config.mjs` serve Russian at unprefixed URLs and English under `/en`. Legacy `/ru` and `/ru/*` URLs redirect permanently to their canonical, unprefixed equivalents. Each pair of pages has canonical URLs, `hreflang` links, and sitemap entries.
 
-Портфолио содержит пять реальных проектов: Shopify Theme, Vision VPN, Range Rover HMI, Zoe Admin и Get content. Старые демонстрационные проекты удалены. Не добавляйте неподтверждённые достижения, контакты или клиентскую работу.
+Rebuild the app to publish new content. The app requires a Next.js runtime and leaves static export (`output: "export"`) disabled. Raster images can use the built-in `next/image` optimizer.
 
-В `src/content/site.ts` задаются имя, специализация, описание, язык, контакты и ссылки. Необязательные поля email, локализованные адреса CV и портрет заполняйте только проверенными данными. Кнопка скачивания CV отображается, когда `showCvButton` равен `true`, и скрывается при `false`. Для CV добавьте собственные PDF в `public/` и укажите адрес каждой локализованной версии в `cvUrls`. Демонстрационные CV в `public/cv/` нужно заменить перед публикацией. Для фотографий укажите реальные размеры и осмысленный `alt`.
+## Editing content
 
-Перед публикацией задайте собственный origin в `.env.local` или окружении сборки:
+The portfolio now showcases five real projects in place of the earlier demos. They are Shopify Theme, Vision VPN, Range Rover HMI, Zoe Admin, and Get content. Include only verified achievements, contact details, and client work.
+
+Set the name, role, description, language, contact details, and links in `src/content/site.ts`. The email address, localized CV URLs, and portrait are optional. Supply verified information for any fields you use. To enable the CV download button, add your PDFs to `public/`, set the URL for each language in `cvUrls`, and set `showCvButton` to `true`. Set it to `false` to hide the button. Replace the sample CVs in `public/cv/` before publishing. For photos, provide the actual image dimensions and meaningful `alt` text.
+
+Before publishing, set the site's origin in `.env.local` or in the build environment.
 
 ```dotenv
 NEXT_PUBLIC_SITE_URL=https://your-domain.example
 ```
 
-Без настройки используется `https://example.com`; это адрес-заглушка, а не опубликованный сайт. URL участвует в metadata и sitemap, поэтому после изменения необходима новая сборка.
+The default is the placeholder `https://example.com`. Rebuild after changing this URL so the metadata and sitemap use the new origin.
 
-Чтобы добавить проект:
+To add a project, follow these steps.
 
-1. Добавьте запись в `src/content/projects.ts`: уникальный `slug`, заголовок, описание, роль, период, массив `cover`, `skillIds` и оформление из предусмотренных вариантов. Каждый элемент `cover` задаёт изображение, заголовок, описание и собственные ссылки hero-слайда. При нескольких элементах включается Embla Carousel с официальным плагином Fade. Необязательный `coverAutoplay` настраивает `delay`, `disableOnInteraction` и `pauseOnMouseEnter`; без него autoplay выключен. Фокус внутри hero приостанавливает автопрокрутку до выхода из блока. При `prefers-reduced-motion` автопрокрутка и анимация переключения отключены.
-2. Заполните `caseStudy`: составной заголовок overview, краткий outcome, desktop/mobile showcase и четыре результата. Showcase-изображения выводятся отдельной Embla-каруселью с горизонтальным переключением и привязкой к слайдам после короткого свайпа. Ширина каждого слайда определяется пропорциями изображения при общей высоте галереи; соотношение сторон области просмотра — 3172/992 на десктопе и 16/15 на мобильных экранах, промежутки — 24 и 16 px соответственно. У демонстрационных проектов результаты должны иметь `kind: "target"`, чтобы целевые значения не выглядели измеренными достижениями.
-3. Добавьте изображения в `public/images/` и укажите размеры и альтернативные описания. Showcase-ассеты проекта храните в `public/images/projects/<slug>/`.
-4. Создайте английский `src/content/case-studies/<slug>.mdx` и русский `src/content/case-studies/<slug>.ru.mdx`. Рекомендуемые разделы: задача, роль и ограничения, решения, результат, выводы. Заголовки `h1` и overview создаёт общий шаблон кейса; в MDX начинайте с вводного абзаца и `h3`.
-5. Добавьте slug в `src/content/case-studies/registry.ts` и зарегистрируйте обе версии MDX явными импортами в `src/lib/content.ts`. Тип реестра проверяет полноту загрузчиков при компиляции.
-6. Выполните `npm run check` и `npm run test:e2e` (он включает production-сборку).
+1. Add an entry to `src/content/projects.ts` with a unique `slug`, title, summary, role, time period, `cover` array, `skillIds`, and one of the supported presentation variants. Each `cover` item defines a hero slide with an image, title, summary, and its own links. Multiple slides enable Embla Carousel with its official Fade plugin. Autoplay is off by default. The optional `coverAutoplay` object controls `delay`, `disableOnInteraction`, and `pauseOnMouseEnter`. Focusing an element inside the hero pauses autoplay until focus leaves the hero. When `prefers-reduced-motion` is set to `reduce`, the carousel disables autoplay and animated slide transitions.
+2. Fill in `caseStudy` with a two-part overview heading, a brief outcome, desktop and mobile showcase images, and four results. The showcase uses a separate horizontal Embla carousel that snaps to a slide after a short swipe. Slides share a height, and each image's aspect ratio determines its slide width. On desktop, the viewport aspect ratio is 3172/992, with a 24 px gap between slides. On mobile, the ratio is 16/15 and the gap is 16 px. For demo projects, set each result to `kind: "target"` to identify the value as a goal.
+3. Add images to `public/images/` and supply their dimensions and alt text. Store each project's showcase images in `public/images/projects/<slug>/`.
+4. Create the English case study at `src/content/case-studies/<slug>.mdx` and the Russian version at `src/content/case-studies/<slug>.ru.mdx`. Suggested sections cover the challenge, your role and constraints, the decisions you made, the outcome, and lessons learned. The shared layout supplies the `h1` and overview heading. Start the MDX with an introductory paragraph and use an `h3` for the first section.
+5. Add the slug to `src/content/case-studies/registry.ts` and register both MDX versions with explicit imports in `src/lib/content.ts`. The registry type checks at compile time that every case study has the required loaders.
+6. Run `npm run check` and `npm run test:e2e`. The latter includes a production build.
 
-Общие переводы интерфейса находятся в `src/content/i18n.ts`, а русские версии метаданных и кратких описаний проектов — в `src/content/project-translations.ts`. Названия технологий и продуктов можно оставлять без перевода. При добавлении нового проекта заполните обе языковые версии. Загрузчик отклоняет отсутствующий перевод и несовпадающее число обложек, подписей ссылок или элементов галереи; обе локали проходят проверку контента при сборке.
+Shared interface translations live in `src/content/i18n.ts`. Russian versions of project metadata and summaries live in `src/content/project-translations.ts`. Technology and product names can keep their original spelling. Provide both language versions for each new project. The loader rejects missing translations and mismatched counts of cover slides, link labels, or gallery items. The build validates content in both locales.
 
-Чтобы скрыть проект только из сетки на главной, задайте `presentation.showInGrid: false`. Его страницы, sitemap и связи с навыками сохранятся. После видимых проектов выводится отдельная карточка-призыв `ProjectContactCard` со ссылкой на `#contact`; её тексты для обеих локалей находятся в `projects.contactCard` словаря интерфейса.
+Set `presentation.showInGrid: false` to hide a project from the home page grid while keeping its pages, sitemap entries, and skill associations. A separate `ProjectContactCard` follows the visible projects and links to `#contact`. Its text for both locales lives under `projects.contactCard` in the interface dictionary.
 
-Навыки и категории редактируются в `src/content/skills.ts`. Связь с проектами задаётся только через `Project.skillIds`. Правая композиция секции Skills хранится одним изображением в `public/images/skills-mosaic-reference-v3.png`; при изменении набора показанных технологий обновите этот файл и его альтернативное описание.
+Edit skills and categories in `src/content/skills.ts`. Define project-to-skill relationships only through `Project.skillIds`. The right side of the Skills section uses a single image, `public/images/skills-mosaic-reference-v3.png`. When the featured technologies change, update the image and its alt text together.
 
-MDX — доверенный исходный код репозитория. Не используйте загрузку произвольного пользовательского MDX без отдельного безопасного механизма обработки.
+Treat MDX as trusted source code in this repository. Accepting arbitrary user-submitted MDX would require a separate way to process it safely.
 
-## Дизайн и доступность
+## Design and accessibility
 
-Основной контейнер имеет ширину около 1000 px; секции Projects и Skills используют отдельные широкие контейнеры, а страницы кейсов — общий тёмный контейнер до 1440 px. Текст кейсов — около 68 символов. Общие цвета и стили определяются в `src/styles/globals.css`, оформление первого экрана, карточек и кейсов — в `src/styles/hero.css`, `src/styles/projects.css` и `src/styles/case-study.css`, секции Skills — в `src/components/skills/skills.css`. Варианты оформления карточек ограничены типами; контент не содержит CSS-классов.
+The main container is about 1000 px wide. The Projects and Skills sections have their own wider containers. Case study pages share a dark container up to 1440 px wide, with body text set to about 68 characters per line. Shared colors and styles live in `src/styles/globals.css`. The hero, project cards, and case studies use `src/styles/hero.css`, `src/styles/projects.css`, and `src/styles/case-study.css`, respectively. The Skills section uses `src/components/skills/skills.css`. TypeScript limits cards to the supported presentation variants, keeping CSS classes out of the content.
 
-Секция Skills работает без JavaScript. Правая композиция передаётся одним изображением с альтернативным описанием. Кнопка ведёт к контактной секции; декоративная стрелка скрыта от средств чтения с экрана. `prefers-reduced-motion` отключает переходы.
+The Skills section works without JavaScript. The image on the right has alt text. The button links to the contact section, and screen readers skip its decorative arrow. The `prefers-reduced-motion` setting disables transitions.
 
-Перед публикацией проверьте собственные изображения, контраст, длинные заголовки и управление клавиатурой. Для производительности измерьте главную и типовой кейс Lighthouse на production-сборке; целевой ориентир мобильного Performance — 90 или выше. Результат зависит от содержимого и окружения, поэтому это целевой показатель, а не гарантия.
+Before publishing, check your images, color contrast, long headings, and keyboard navigation. Run Lighthouse against a production build of the home page and a representative case study. Aim for a mobile Performance score of 90 or higher. Actual scores depend on the content and test environment.
 
-## Проверки перед изменением основной ветки
+## Checks before merging to main
 
-Workflow `.github/workflows/ci.yml` выполняет `npm ci`, `npm run check`, аудит зависимостей и весь Playwright-прогон на production-сборке. При падении сохраняются HTML-отчёт и traces. Случайный `test.only` запрещён в CI. Локально тот же набор запускается так:
+The workflow in `.github/workflows/ci.yml` runs `npm ci`, `npm run check`, the dependency audit, and the full Playwright suite against a production build. On failure, it saves the HTML report and traces. CI rejects accidental uses of `test.only`. Run the same checks locally with the following commands.
 
 ```bash
 npm ci
@@ -126,20 +132,20 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Unit-тесты проверяют контракты данных и ошибки: дубли, неизвестные навыки, недостающие переводы, ссылки, размеры изображений, локальные файлы и запрет измеренных результатов у демонстрационных проектов. Изменение редакционного текста или порядка карточек само по себе не должно ломать проверки навигации.
+Unit tests check the content model and catch duplicate entries, unknown skills, missing translations, invalid links, incorrect image dimensions, and missing local files. They also enforce the rule that demo projects can report only targets. Navigation tests should keep passing when the wording or card order changes.
 
-Браузерные сценарии также покрывают все кейсы на двух языках, ошибки копирования и повторную попытку, недоступный sessionStorage, отключённые API анимаций, изменение reduced motion, изоляцию фокуса мобильного меню и его прокрутку на низком экране. Скринридер и фактические показатели производительности требуют отдельной ручной проверки.
+Browser tests cover every case study in both languages, clipboard failures and retries, unavailable `sessionStorage`, disabled animation APIs, and changes to reduced-motion preferences. They also check that focus stays inside the open mobile menu and that the menu scrolls on short screens. Screen reader behavior and actual performance require separate manual checks.
 
-## Решения по реализации
+## Implementation notes
 
-- `PortfolioDocument.tsx` описывает HTML-документ. `BrowserScripts.tsx` через `useServerInsertedHTML` однократно подключает `/scripts/locale-scroll.js` и `/scripts/portfolio-bootstrap.js` только в серверный HTML, без вставки исполняемых тегов при клиентской смене языка. Исходники ранней браузерной логики находятся в `src/lib/browser-bootstrap/`: TypeScript проверяет их вместе с остальным приложением. Шапка до и после гидратации использует один контроллер, а появление элементов — общую функцию из `src/lib/scroll-reveal.ts`. Преобразования функций в строки и inline-кода в JSX нет.
-- `npm run dev` и `npm run build` сначала собирают оба скрипта через esbuild; в dev изменения исходников пересобираются автоматически. Сгенерированные файлы в `public/scripts/` не коммитятся. Запускайте проект через npm-команды, чтобы скрипты были собраны. В production используется минификация; esbuild нужен только на этапе разработки и сборки.
-- Небольшой `locale-scroll.js` подключён синхронно: до первого показа страницы он проверяет сохранённую позицию в sessionStorage для смены языка или перезагрузки и при необходимости скрывает содержимое до восстановления прокрутки и состояния шапки. Позиция для перезагрузки сохраняется на `pagehide` для всех страниц, даже без React. Восстановление выполняется после разбора HTML, без ожидания отложенных скриптов; время скрытия ограничено. При перезагрузке нативное восстановление временно приостанавливается до загрузки документа, чтобы поздняя загрузка ресурсов не отменяла последующую прокрутку посетителя. `portfolio-bootstrap.js` подключён с `defer`, независимо от React запускает шапку и анимации и подстраховывает восстановление прокрутки. Если отдельные скрипты недоступны, позицию восстанавливает React. Общие контроллеры не дублируются при любом порядке загрузки.
-- Начальное появление `[data-reveal]` выполняет CSS даже без JavaScript. После загрузки JS IntersectionObserver приостанавливает и сбрасывает только CSS-анимации ниже начального экрана, а при прокрутке продолжает их. Видимый контент и содержимое выше него не скрываются повторно, в том числе при открытии якоря или восстановлении прокрутки. Отключение наблюдателя завершает оставшиеся анимации; reduced motion отключает их полностью. Playwright проверяет зависшие картинки, задержанный bootstrap, передачу управления между ним и React, а также перезагрузку `/#work`.
-- `src/lib/fonts.ts` подключает локальные Manrope и Onest через `next/font/local`: латиница и кириллица предзагружаются из серверного HTML, `font-display: block` предотвращает краткий показ системного шрифта, а автоматически подобранные метрики запасного шрифта уменьшают сдвиги при недоступности файлов. Отображение не зависит от JavaScript; после ограниченного ожидания браузер может показать запасной шрифт.
-- Lenis загружается только на подходящих устройствах без reduced motion. Нативная прокрутка остаётся запасным вариантом; переход по якорю переносит клавиатурный фокус к целевой секции.
-- `src/lib/locales.ts` формирует адреса и языковые альтернативы для metadata и sitemap. Статический PNG для социальных сетей создаётся в `src/app/opengraph-image/route.tsx`; сетевые шрифты для сборки не нужны.
-- Используется обычная production-сборка Next.js, совместимая с `npm run start`. Для будущего контейнерного размещения режим `standalone` и копирование статических файлов следует настроить вместе с контейнером.
-- В `package.json` есть два временных адресных `overrides`: `minimatch` для typescript-eslint и `postcss-selector-parser` для typography. Их upstream-диапазоны пока не включают исправления [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) и [GHSA-rj75-hqrm-r3gf](https://github.com/advisories/GHSA-rj75-hqrm-r3gf). После обновления upstream эти overrides нужно пересмотреть; совместимость проверяется линтером и production-сборкой.
+- `PortfolioDocument.tsx` defines the HTML document. `BrowserScripts.tsx` uses `useServerInsertedHTML` to include `/scripts/locale-scroll.js` and `/scripts/portfolio-bootstrap.js` once in the server-rendered HTML. Client-side language switches reuse those scripts. The early browser code lives in `src/lib/browser-bootstrap/`, where TypeScript checks it alongside the rest of the app. The header uses the same controller before and after hydration, and reveal animations share the helper in `src/lib/scroll-reveal.ts`. This keeps executable code in modules and avoids serializing functions or embedding inline scripts in JSX.
+- `npm run dev` and `npm run build` bundle both scripts with esbuild before starting Next.js. Development mode rebuilds them when their source changes. Git ignores the generated files in `public/scripts/`, so use the npm commands to build them. Production bundles are minified. The project needs esbuild only during development and at build time.
+- The small, synchronous `locale-scroll.js` script checks `sessionStorage` before the first paint for a scroll position saved before a language change or reload. If needed, it briefly hides the content while restoring the scroll position and header state. Every page saves its reload position on `pagehide`, even without React. Restoration runs after HTML parsing, independently of deferred scripts, with a time limit on hiding content. On reload, the script suspends native scroll restoration until the document finishes loading so late-loading resources cannot undo the visitor's next scroll. The `portfolio-bootstrap.js` script loads with `defer`, initializes the header and animations independently of React, and provides a fallback for scroll restoration. React can restore the position if the standalone scripts are unavailable. The scripts and React share controllers regardless of load order.
+- CSS handles the initial reveal of `[data-reveal]` elements even without JavaScript. Once JavaScript loads, `IntersectionObserver` pauses and resets only the CSS animations below the initial viewport, then resumes them as the visitor scrolls to them. Elements in or above the viewport stay visible, including after anchor navigation or scroll restoration. Disconnecting the observer finishes the remaining animations. Reduced motion disables them entirely. Playwright covers stalled image requests, a delayed bootstrap script, the handoff between the script and React, and reloading `/#work`.
+- `src/lib/fonts.ts` loads local copies of Manrope and Onest through `next/font/local`. The server-rendered HTML preloads the Latin and Cyrillic subsets. `font-display: block` prevents a flash of the system font, and automatically adjusted fallback font metrics reduce layout shifts if a font file is unavailable. Fonts render without JavaScript, and the browser can show a fallback after a short wait.
+- Lenis loads only on supported devices when the visitor allows motion. Native scrolling provides the fallback. Following an anchor link moves keyboard focus to the target section.
+- `src/lib/locales.ts` builds URLs and language alternates for the metadata and sitemap. `src/app/opengraph-image/route.tsx` generates the static PNG for social sharing. The build uses local fonts.
+- The standard Next.js production build runs with `npm run start`. For a future container deployment, configure `standalone` output and copy the static files as part of the container setup.
+- Two temporary, scoped `overrides` in `package.json` pin `minimatch` for typescript-eslint and `postcss-selector-parser` for `@tailwindcss/typography`. Revisit the overrides when the upstream version ranges change, and verify compatibility with the linter and a production build. The current upstream ranges exclude the fixes for [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) and [GHSA-rj75-hqrm-r3gf](https://github.com/advisories/GHSA-rj75-hqrm-r3gf).
 
-ESLint закреплён на 9.39.5: текущие `eslint-plugin-react`, `eslint-plugin-import` и `eslint-plugin-jsx-a11y` из конфигурации Next.js объявляют совместимость только до ESLint 9. `npm ci` сообщает о прекращении поддержки этой ветки. Переход на ESLint 10 следует делать после обновления этих плагинов; `--force` и `--legacy-peer-deps` не используются.
+The project pins ESLint to 9.39.5 because the versions of `eslint-plugin-react`, `eslint-plugin-import`, and `eslint-plugin-jsx-a11y` in the Next.js configuration declare support only through ESLint 9. `npm ci` reports that the ESLint 9 release line has reached end of support. Upgrade to ESLint 10 once those plugins support it. The project installs dependencies without `--force` or `--legacy-peer-deps`.
